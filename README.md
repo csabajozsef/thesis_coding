@@ -13,6 +13,12 @@ The other citations can be found at the end of the Hungarian version of the thes
 
 ## How to use this repo
 
-The code can be run with Python 3.10.4.
-The current version runs on CPU, the CUDA version of the code is yet to be added.
+The environment is managed with [uv](https://docs.astral.sh/uv/) (Python 3.12, PyTorch 2.12, PyTorch Geometric 2.8):
+
+```bash
+uv sync
+```
+
+The code runs on CPU. The thesis itself used Python 3.10.4 and PyG 2.6.1; the original Windows `pip freeze` is kept
+in `legacy/requirements-thesis-windows.txt` for reference. The exact thesis version is the tag `v1.0-thesis`.
 The /src folder contains modules that were used to work with graph data. These files are stil WIP.

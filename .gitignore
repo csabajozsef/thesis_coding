@@ -13,3 +13,12 @@ experiment_two/er_graphs/
 experiment_two/er_data/
 docs/
 
+
+# Python / tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# macOS
+.DS_Store
