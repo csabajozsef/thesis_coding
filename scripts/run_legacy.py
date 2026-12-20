@@ -24,7 +24,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--quick", action="store_true", help="node2vec 3 epochs; writes legacy_thesis_quick.csv")
     ap.add_argument("--methods", nargs="+", choices=METHODS, default=METHODS)
-    ap.add_argument("--threads", type=int, default=4, help="torch CPU threads (fixed for comparable runtimes)")
+    ap.add_argument("--threads", type=int, default=1, help="torch CPU threads; 1 = bit-reproducible GNN training")
     args = ap.parse_args()
 
     torch.set_num_threads(args.threads)
