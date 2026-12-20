@@ -141,12 +141,23 @@ def train_n2v(model, loader, optimizer, device):
 
 @torch.no_grad()
 def test_n2v(model, data):
+    """Logistic-regression accuracy of the embeddings on the *test* mask. Report once, never select on it."""
     model.eval()
     z = model()
     acc = model.test(z[data.train_mask], data.y[data.train_mask],
                      z[data.test_mask], data.y[data.test_mask],
                      max_iter=150)
     return acc
+
+
+@torch.no_grad()
+def val_n2v(model, data):
+    """Logistic-regression accuracy of the embeddings on the *validation* mask: used to pick the best epoch."""
+    model.eval()
+    z = model()
+    return model.test(z[data.train_mask], data.y[data.train_mask],
+                      z[data.val_mask], data.y[data.val_mask],
+                      max_iter=150)
 
 def model_training_n2v(model, model_init_params, data, loader, optimizer, num_epochs, device, all_plots:bool = False, model_save_path=None):
     """
@@ -177,10 +188,10 @@ def model_training_n2v(model, model_init_params, data, loader, optimizer, num_ep
     epoch_times = []
     best_acc = 0.0
     best_model_state = None
+    best_epoch = 1  # was reset inside the loop in the thesis code
 
     print(f"Starting training for {num_epochs} epochs...")
     for epoch in range(1, num_epochs + 1):
-        best_epoch = 1
 
         epoch_start_time = time.time()
 
@@ -198,15 +209,15 @@ def model_training_n2v(model, model_init_params, data, loader, optimizer, num_ep
         losses.append(avg_loss)
         # --- End Training Step ---
 
-        # --- Testing Step ---
-        acc = test_n2v(model, data) # Call the provided test function
+        # --- Validation Step (roadmap 1.5: the thesis selected the epoch on the test mask) ---
+        acc = val_n2v(model, data)
         accuracies.append(acc)
-        # --- End Testing Step ---
+        # --- End Validation Step ---
 
         epoch_duration = time.time() - epoch_start_time
         epoch_times.append(epoch_duration)
 
-        print(f'Epoch: {epoch:03d}, Loss: {avg_loss:.4f}, Acc: {acc:.4f}, Duration: {epoch_duration:.2f}s')
+        print(f'Epoch: {epoch:03d}, Loss: {avg_loss:.4f}, Val acc: {acc:.4f}, Duration: {epoch_duration:.2f}s')
         
         # Save the best model
         # best_acc_from_models = get_best_acc_from_models()
@@ -232,12 +243,15 @@ def model_training_n2v(model, model_init_params, data, loader, optimizer, num_ep
             torch.save(best_model_state, model_save_path + file_name_generator(model_init_params, model_name, dataset_name_str,best_acc_str) + '.pth')
             
             best_epoch = epoch
-            print(f'    New best model saved with accuracy: {best_acc:.4f}')
+            print(f'    New best model saved with validation accuracy: {best_acc:.4f}')
 
     elapsed_time = time.time() - start_time
     print(f'\nTraining finished.')
     print(f'Total elapsed time: {elapsed_time:.2f} seconds')
-    print(f'Best test accuracy: {best_acc:.4f}')
+    print(f'Best validation accuracy: {best_acc:.4f} (epoch {best_epoch})')
+    if best_model_state is not None:
+        model.load_state_dict(best_model_state)
+    print(f'Test accuracy of the selected epoch (reported once): {test_n2v(model, data):.4f}')
     print(f"Best model state saved to '{model_save_path}'")
 
     # --- Plotting ---
