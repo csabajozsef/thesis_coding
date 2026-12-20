@@ -52,3 +52,56 @@ def summary_markdown(summary: pd.DataFrame, title: str, source: str) -> str:
             "used validation only; test was scored once per run. Best mean per split in bold.", "",
             "| Method | Classifier | " + " | ".join(schemes) + " |", "|---|---|" + "---|" * len(schemes)]
     return "\n".join(head + rows) + "\n"
+
+
+# Headline view: one classifier per method, fixed in advance. Feature/embedding methods use logistic regression;
+# picking each method's best classifier by its test score would be selection on test.
+HEADLINE = {  # method -> (display label, classifier)
+    "bow": ("Bag-of-words features", "Logistic Regression"),
+    "bow_trainnbr_labels": ("BoW + training-neighbour label counts", "Logistic Regression"),
+    "label_propagation": ("Label propagation", "(none)"),
+    "node2vec": ("node2vec embeddings", "Logistic Regression"),
+    "graphsage_unsup": ("GraphSAGE embeddings (unsupervised)", "Logistic Regression"),
+    "graphsage_sup": ("GraphSAGE (supervised, end-to-end)", "(end-to-end)"),
+    "correct_and_smooth": ("Correct & Smooth (on LR)", "Logistic Regression + C&S"),
+}
+SCHEME_LABELS = {"public": "Public split (140 labels)", "random_60_20_20": "Random 60/20/20"}
+README_START, README_END = "<!-- cora-table:start -->", "<!-- cora-table:end -->"
+
+
+def headline(summary: pd.DataFrame) -> pd.DataFrame:
+    """Test-accuracy rows of the HEADLINE (method, classifier) pairs, in HEADLINE order."""
+    acc = summary[summary["metric"] == "accuracy"]
+    rows = [acc[(acc["method"] == m) & (acc["classifier"] == c)] for m, (_, c) in HEADLINE.items()]
+    return pd.concat(rows, ignore_index=True)
+
+
+def readme_table(summary: pd.DataFrame, source: str = "results/cora_summary.csv") -> str:
+    """Markdown block for the README, generated from the summary CSV (scripts/update_readme.py writes it)."""
+    h = headline(summary)
+    schemes = [s for s in SCHEME_LABELS if s in set(h["split_scheme"])]
+    best = h.groupby("split_scheme")["mean"].max()
+    seeds = sorted(set(h["n_seeds"]))
+    commits = sorted(set(" ".join(h["git_commits"]).split()))
+    lines = ["| Method | " + " | ".join(SCHEME_LABELS[s] for s in schemes) + " |", "|---" * (len(schemes) + 1) + "|"]
+    for m, (label, _) in HEADLINE.items():
+        cells = []
+        for s in schemes:
+            r = h[(h["method"] == m) & (h["split_scheme"] == s)]
+            if r.empty:
+                cells.append("–")
+                continue
+            r = r.iloc[0]
+            cell = f"{r['mean']:.3f} ± {r['std']:.3f}" + ("" if len(seeds) == 1 else f" (n={r['n_seeds']})")
+            cells.append(f"**{cell}**" if r["mean"] == best[s] else cell)
+        lines.append(f"| {label} | " + " | ".join(cells) + " |")
+    n = f"{seeds[0]} seeds" if len(seeds) == 1 else "n seeds per cell"
+    note = (f"Test accuracy on Cora, mean ± std over {n}; best per split in bold. Generated from `{source}` "
+            f"(commit {', '.join(commits)}) by `scripts/update_readme.py`.")
+    return "\n".join([README_START, note, "", *lines, README_END])
+
+
+def replace_block(text: str, block: str) -> str:
+    """Swap the README_START..README_END block in text for block."""
+    start, end = text.index(README_START), text.index(README_END) + len(README_END)
+    return text[:start] + block + text[end:]

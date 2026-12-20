@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Shallow vs deep node embeddings under a fair evaluation protocol"
+abstract: >-
+  node2vec vs GraphSAGE on Cora node classification under a fair, multi-seed evaluation protocol,
+  plus a runtime-scaling study. Upgraded from the author's 2025 ELTE Mathematics BSc thesis.
+type: software
+authors:
+  - given-names: Csaba
+    family-names: József
+    affiliation: "Eötvös Loránd University (ELTE), Faculty of Science"
+repository-code: "https://github.com/csabajozsef/thesis_coding"
+license: MIT
+version: 1.1.0
+keywords:
+  - graph embeddings
+  - node2vec
+  - GraphSAGE
+  - graph neural networks
+  - node classification
+  - reproducibility
+references:
+  - type: thesis
+    title: "Gráfbeágyazások és alkalmazásaik (Graph embeddings and their applications)"
+    authors:
+      - given-names: Csaba
+        family-names: József
+    thesis-type: "BSc thesis (Mathematics)"
+    institution:
+      name: "Eötvös Loránd University (ELTE), Faculty of Science"
+    year: 2025

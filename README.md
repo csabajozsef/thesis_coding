@@ -1,39 +1,147 @@
-# Graph embeddings and their applications - Matematics BSc thesis
+# Shallow vs deep node embeddings under a fair evaluation protocol
+
+**node2vec vs GraphSAGE on Cora node classification, plus a runtime-scaling study. Upgraded from my 2025 ELTE
+Mathematics BSc thesis into a reproducible research repo.**
 
 [![CI](https://github.com/csabajozsef/thesis_coding/actions/workflows/ci.yml/badge.svg)](https://github.com/csabajozsef/thesis_coding/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
+[![Code licence: MIT](https://img.shields.io/badge/code%20licence-MIT-green)](LICENSE)
+[![Thesis licence: CC BY 4.0](https://img.shields.io/badge/thesis%20licence-CC%20BY%204.0-lightgrey)](#citation-and-licence)
 
-## Content
+The thesis ([PDF, Hungarian](/Full%20thesis%20-%20Gráfbeágyazások%20és%20alkalmazásaik.pdf);
+[one-page English summary](/Thesis%20summary%20(English).pdf)) compared a *shallow* embedding (node2vec: random
+walks + skip-gram, structure only) with a *deep* one (GraphSAGE: a graph neural network that also reads node
+features). This repo re-runs that comparison under a protocol that fixes the original's weaknesses: shared splits,
+model selection on validation only, no label leakage, 10 seeds, and every number written to `results/` by a script.
+The thesis as submitted is tagged [`v1.0-thesis`](https://github.com/csabajozsef/thesis_coding/releases/tag/v1.0-thesis).
 
-This repo contains all the code used in the thesis.
-The thesis includes two tasks, the first one is a node classification using node2vec and GraphSage, the second one is testing the runtimes of the algorithms on artifically created graphs. The original notebooks are in `legacy/` (`experiment_one/`, `experiment_two/`, `unfinished_experiments/`, and the front-page `demos/`).
-The [thesis](/Full%20thesis%20-%20Gráfbeágyazások%20és%20alkalmazásaik.pdf) is written in Hungarian; however, an English [summary](/Thesis%20summary%20(English).pdf) is also available.
+## Results
+
+![Test accuracy per method and seed on both Cora splits](results/figures/cora_accuracy.png)
+
+<!-- cora-table:start -->
+Test accuracy on Cora, mean ± std over 10 seeds; best per split in bold. Generated from `results/cora_summary.csv` (commit 0e714dc) by `scripts/update_readme.py`.
+
+| Method | Public split (140 labels) | Random 60/20/20 |
+|---|---|---|
+| Bag-of-words features | 0.576 ± 0.000 | 0.751 ± 0.011 |
+| BoW + training-neighbour label counts | 0.594 ± 0.000 | 0.847 ± 0.021 |
+| Label propagation | 0.713 ± 0.000 | 0.851 ± 0.016 |
+| node2vec embeddings | 0.713 ± 0.009 | 0.807 ± 0.017 |
+| GraphSAGE embeddings (unsupervised) | 0.775 ± 0.011 | 0.832 ± 0.022 |
+| GraphSAGE (supervised, end-to-end) | **0.790 ± 0.006** | 0.881 ± 0.018 |
+| Correct & Smooth (on LR) | 0.782 ± 0.000 | **0.886 ± 0.009** |
+<!-- cora-table:end -->
+
+Feature and embedding methods are scored with logistic regression, fixed in advance. The other five classifiers
+(decision tree, random forest, gradient boosting, k-NN, MLP) are in
+[`results/cora_summary.md`](results/cora_summary.md); the story notebook
+[`notebooks/01_cora_results.ipynb`](notebooks/01_cora_results.ipynb) plots everything from `results/`.
+
+**TL;DR**
+- **The thesis's ranking holds:** GraphSAGE embeddings beat node2vec, which beats bag-of-words, on both splits.
+- **Classic baselines are as strong as the GNN.** Correct & Smooth (logistic regression on bag-of-words, then two
+  rounds of label propagation over the graph) ties supervised GraphSAGE on the random split (within one standard
+  deviation) and is a close second on the public split.
+- **The thesis's neighbour-label feature leaked test labels.** Rebuilt from training labels only it is valid. With
+  many training labels (random split) it lifts bag-of-words to about the level of label propagation; with only 140
+  labels it barely helps ([thesis-protocol version: `results/label_leak_fix.md`](results/label_leak_fix.md)).
 
 ## Quick start
 
 ```bash
 git clone https://github.com/csabajozsef/thesis_coding.git && cd thesis_coding
-uv sync                                         # Python 3.12 environment from uv.lock
+uv sync                                         # Python 3.12 environment from uv.lock (uv fetches Python if needed)
 uv run pytest                                   # tests (~5 s)
 uv run python scripts/run_cora.py --quick       # Cora table, 3 seeds (~8 min on a laptop CPU)
 uv run python scripts/run_cora.py               # full table, 10 seeds (~70 min)
 ```
 
-The table lands in `results/cora_summary.md` (`results/cora_summary_quick.md` with `--quick`);
-`notebooks/01_cora_results.ipynb` reads `results/` and plots it.
+Needs only [uv](https://docs.astral.sh/uv/); everything runs on CPU. `--quick` writes `results/*_quick.*`
+(git-ignored), so it never overwrites the committed results.
 
-## The sources
+## Repository structure
 
-The two main papers I used for the thesis are the introductory paper on [node2vec](https://arxiv.org/abs/1607.00653) and [GraphSAGE](https://arxiv.org/abs/1706.02216)
-The other citations can be found at the end of the Hungarian version of the thesis.
-
-## How to use this repo
-
-The environment is managed with [uv](https://docs.astral.sh/uv/) (Python 3.12, PyTorch 2.12, PyTorch Geometric 2.8):
-
-```bash
-uv sync
+```
+src/thesis_embeddings/   the package
+  splits.py              make_splits(data, seed, scheme): the one source of train/val/test masks
+  models.py              node2vec, GraphSAGE (unsupervised and supervised), selection on validation
+  label_methods.py       label propagation, Correct & Smooth
+  features.py            leak-free neighbour-label feature (training labels only)
+  evaluate.py            the one classifier/evaluation loop
+  pipeline.py            the Cora fair-protocol run for one seed
+  legacy_protocol.py     the thesis's own protocol, for the re-run
+  results.py, summary.py CSV rows (with git commit) and mean ± std summaries
+scripts/                 everything that produces results/ (see Experiments)
+configs/default.yaml     seeds, split schemes, epochs, paths
+results/                 committed CSV/Markdown outputs and figures
+notebooks/               story notebooks: read results/, never train
+legacy/                  the original thesis notebooks (import and path fixes only)
+tests/                   pytest, run by CI on every pull request
 ```
 
-The code runs on CPU. The thesis itself used Python 3.10.4 and PyG 2.6.1; the original Windows `pip freeze` is kept
-in `legacy/requirements-thesis-windows.txt` for reference. The exact thesis version is the tag `v1.0-thesis`.
-The helper modules are in the `thesis_embeddings` package under `src/`.
+## Experiments
+
+**Cora under the fair protocol.** Every method gets the same masks from `make_splits`: the Planetoid public split
+(140 / 500 / 1000 labelled nodes) and a stratified random 60/20/20 split. Embedding epochs are chosen by validation
+accuracy, supervised GraphSAGE early-stops on validation, and test is scored once per run. 10 seeds.
+`uv run python scripts/run_cora.py` → `results/cora_runs.csv` (one row per method × classifier × split × seed ×
+metric) and `results/cora_summary.csv` / `.md`.
+
+**Thesis re-run.** The original protocol (one seed, random 80/20 split, scikit-learn defaults), re-run with today's
+stack and compared with the thesis's Table 2.1, column by column.
+`uv run python scripts/run_legacy.py` → `results/legacy_thesis.csv`;
+`uv run python scripts/compare_legacy.py` → [`results/legacy_vs_thesis.md`](results/legacy_vs_thesis.md).
+
+**Neighbour-label leak fix.** The same protocol with the neighbour-label feature rebuilt from training labels only,
+plus label propagation and Correct & Smooth. `uv run python scripts/run_label_leak_fix.py` →
+[`results/label_leak_fix.md`](results/label_leak_fix.md).
+
+**Runtime scaling on Erdős–Rényi graphs.** Still the thesis version, in `legacy/experiment_two/`; it will be
+redone (see *Changes since the thesis*).
+
+## Reproducibility
+
+- **Seeds:** `configs/default.yaml` (0–9; 0–2 with `--quick`), applied through `thesis_embeddings.utils.set_seed`.
+- **Splits:** only `make_splits`; the same masks go to every method and classifier.
+- **Determinism:** torch runs on **one CPU thread** by default (`--threads 1`). With more threads, full-batch
+  GraphSAGE is not bit-reproducible; `tests/test_determinism.py` guards this. On a fixed thread setting, re-runs
+  reproduce exactly.
+- **Provenance:** every result row records the git commit it was produced at (`-dirty` if there were uncommitted
+  changes). The README table is generated from `results/cora_summary.csv`, and a test fails if the two disagree.
+- **Environment:** Python 3.12, PyTorch 2.12.1, PyTorch Geometric 2.8.1, pyg-lib 0.7.0, pinned in `uv.lock` for
+  macOS (Apple silicon) and Linux. The committed results were produced on a MacBook CPU.
+- **Known limitation:** PyG's `Node2Vec` currently supports only unbiased walks (p = q = 1). A test documents this
+  and will start checking biased walks once PyG supports them.
+
+## Changes since the thesis
+
+An honest changelog. The thesis version stays available as `v1.0-thesis`.
+
+- **Label leak removed.** The thesis's neighbour-label feature averaged the *true* labels of all neighbours, test
+  nodes included, and treated class IDs as numbers. It is now a count of each class among *training* neighbours. A
+  test scrambles the test labels and checks that the feature doesn't change.
+- **No selection on test.** The thesis kept node2vec's epoch with the best *test* accuracy. Epochs and early
+  stopping now use a validation set.
+- **One protocol, repeated.** The thesis trained the GNNs on the public split and then scored their embeddings on a
+  different random 80/20 split, with one seed. Now one split function feeds every method, there are two standard
+  schemes, and results are 10 seeds with mean ± std.
+- **Stronger baselines.** Label propagation, Correct & Smooth and supervised GraphSAGE were added.
+- **Runtime study confound (still to fix).** The Erdős–Rényi graphs used a fixed edge probability p = 0.1, so graphs
+  got denser as they grew and node count was confounded with edge count. The redo will vary one factor at a time.
+- **Engineering.** Notebooks became a package plus scripts, the environment is pinned with uv, tests run in CI, and
+  Windows-only paths are gone.
+
+## Citation and licence
+
+If you use this code, please cite it via GitHub's **"Cite this repository"** button (from
+[`CITATION.cff`](CITATION.cff)). The code is licensed under the [MIT licence](LICENSE). The thesis PDFs are licensed
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Acknowledgements
+
+This repo builds on my BSc thesis *Gráfbeágyazások és alkalmazásaik* (*Graph embeddings and their applications*),
+Eötvös Loránd University (ELTE), Faculty of Science, 2025, supervised by **Dr. András Lukács** (Department of
+Computer Science). The core methods are from [node2vec](https://arxiv.org/abs/1607.00653) (Grover & Leskovec, 2016)
+and [GraphSAGE](https://arxiv.org/abs/1706.02216) (Hamilton, Ying & Leskovec, 2017); the full bibliography is at the
+end of the thesis.

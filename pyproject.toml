@@ -1,6 +1,6 @@
 [project]
 name = "thesis-embeddings"
-version = "1.1.0.dev0"
+version = "1.1.0"
 description = "node2vec vs GraphSAGE node embeddings under a fair evaluation protocol (upgraded from a 2025 ELTE BSc thesis)"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
