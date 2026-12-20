@@ -21,12 +21,11 @@ METHODS = ["bow", "bow_trainnbr_labels", "node2vec", "graphsage_unsup", "graphsa
            "label_propagation", "correct_and_smooth"]
 
 
-def run_cora(data, seed: int, schemes: list[str], methods: list[str] = METHODS, quick: bool = False,
+def run_cora(data, seed: int, schemes: list[str], methods: list[str] = METHODS, n2v_epochs: int = 40,
              log=print) -> list[dict]:
     """Return rows with keys method, classifier, split_scheme, seed, metric, value, runtime_s, params."""
     y = data.y.cpu().numpy()
     num_classes = int(y.max()) + 1
-    n2v_epochs = 10 if quick else 40
     rows: list[dict] = []
 
     def emit(method, scheme, classifier, val, test, runtime, params):

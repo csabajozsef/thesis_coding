@@ -31,7 +31,8 @@ def test_default_config():
     assert len(cfg["seeds"]) >= 10
     assert len(cfg["quick_seeds"]) == 3
     assert cfg["legacy_seed"] == 42
-    assert cfg["split_scheme"] in {"public", "random_60_20_20"}
+    assert set(cfg["split_schemes"]) <= {"public", "random_60_20_20"}
+    assert cfg["cora"]["node2vec_epochs"] > cfg["cora"]["quick_node2vec_epochs"] > 0
 
 
 def _draws():
