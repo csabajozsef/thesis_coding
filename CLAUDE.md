@@ -77,21 +77,29 @@ docs/                    THESIS_MAP.md, ROADMAP.md, and the GitHub Pages site (l
 
 ## Commands
 
-Filled in by roadmap item 1.1; keep this section current.
+Keep this section current.
 
 ```bash
-# uv sync                     # create/refresh the environment from uv.lock
-# uv run pytest               # run tests
-# uv run python scripts/...   # run an experiment
+uv sync                       # create/refresh .venv from uv.lock (Python 3.12 is fetched by uv if missing)
+uv lock                       # re-resolve after editing dependencies in pyproject.toml; commit uv.lock
+uv run python -c "import torch_geometric"   # run anything inside the environment
+uv run pytest                 # run tests (tests/ arrives in item 2.3)
+uv run python scripts/...     # run an experiment (scripts/ arrives in item 2.2)
 ```
 
 ## Tech notes
 
-- Target stack: Python 3.12, PyTorch Geometric 2.8.x, PyTorch 2.12.x (PyG 2.8 supports PyTorch 2.9–2.12), pyg-lib,
-  scikit-learn, managed with **uv** (`pyproject.toml` + `uv.lock`). **Check the latest compatible versions on PyPI
-  and the PyG install docs at install time**; these pins come from research done in December 2026.
-- **Open question to verify early:** whether PyG's built-in `Node2Vec` still honours p, q ≠ 1 after the move from
-  torch-cluster to pyg-lib random walks. Roadmap item 2.3 adds a test. Until it passes, use PecanPy for biased walks.
+- Stack (pinned in `pyproject.toml`, verified 2026-12-20): Python 3.12, PyTorch 2.12.1, PyG 2.8.1, pyg-lib 0.7.0,
+  NumPy 2, managed with **uv**. PyG 2.8 supports PyTorch 2.9–2.12 even though PyPI has newer torch; pyg-lib has macOS
+  arm64 wheels only for torch 2.12. pyg-lib is **not on PyPI**: it comes from `https://data.pyg.org/whl/` via
+  `[tool.uv] find-links`. On Linux (CI) torch comes from the PyTorch CPU index. Re-check PyG's install docs before
+  bumping torch.
+- **Biased walks: PyG `Node2Vec` does NOT support p, q ≠ 1** (verified 2026-12-20): in PyG 2.8.1 it only uses
+  pyg-lib, which raises `Uniform sampling required for now`; torch-cluster has no wheel for torch 2.12. Use PyG
+  `Node2Vec` only with p = q = 1. For biased walks use PecanPy or a hand-written walker. Roadmap item 2.3 keeps a
+  test that flips when this changes.
+- PecanPy is **not installed**: it imports `nptyping`, which breaks on NumPy 2 (`np.bool8`). Decide at roadmap item
+  3.5 (or sooner if biased walks are needed): a separate small environment, a NumPy<2 constraint, or own walker.
 - I work on a **MacBook (macOS, zsh terminal)**, CPU only. Install CLI tools with Homebrew. Check the PyG install
   docs for macOS support of `pyg-lib` before pinning; if a wheel is missing for my Python/PyTorch combination, say so
   and propose the nearest working combination rather than building from source. Don't rely on Apple's MPS GPU backend
