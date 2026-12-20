@@ -7,6 +7,7 @@ With --quick the files are *_quick.* (git-ignored).
     uv run python scripts/run_cora.py --quick                   # quick_seeds from the config, node2vec 10 epochs
     uv run python scripts/run_cora.py                           # all 10 seeds (~80 min on a laptop CPU)
     uv run python scripts/run_cora.py --summary-only            # just recompute the summary from the CSV
+    uv run python scripts/run_cora.py --config configs/my.yaml  # seeds, schemes, epochs from another config
 """
 from __future__ import annotations
 
@@ -25,11 +26,11 @@ from thesis_embeddings.summary import summarize, summary_markdown
 
 
 def main() -> None:
-    cfg = load_config()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--quick", action="store_true", help="quick_seeds, node2vec 10 epochs, *_quick.csv")
+    ap.add_argument("--config", default="configs/default.yaml", help="YAML config (relative to the repo root)")
+    ap.add_argument("--quick", action="store_true", help="quick_seeds and quick_node2vec_epochs; *_quick.csv")
     ap.add_argument("--seeds", type=int, nargs="+", help="default: seeds (or quick_seeds) from the config")
-    ap.add_argument("--schemes", nargs="+", choices=SCHEMES, default=list(SCHEMES))
+    ap.add_argument("--schemes", nargs="+", choices=SCHEMES, help="default: split_schemes from the config")
     ap.add_argument("--methods", nargs="+", choices=METHODS, default=METHODS)
     ap.add_argument("--threads", type=int, default=1, help="torch CPU threads; 1 = bit-reproducible GNN training")
     ap.add_argument("--summary-only", action="store_true", help="skip running; recompute the summary files")
@@ -40,17 +41,21 @@ def main() -> None:
         return
 
     torch.set_num_threads(args.threads)
+    cfg = load_config(args.config)
     seeds = args.seeds or (cfg["quick_seeds"] if args.quick else cfg["seeds"])
+    schemes = args.schemes or cfg["split_schemes"]
+    n2v_epochs = cfg["cora"]["quick_node2vec_epochs" if args.quick else "node2vec_epochs"]
     out = f"cora_runs{suffix}.csv"
     run_id, commit = new_run_id(), git_commit()
     _, data = training.load_dataset("Cora")
-    print(f"run {run_id} at {commit}: seeds {seeds}, schemes {args.schemes}, quick={args.quick}", flush=True)
+    print(f"run {run_id} at {commit}: config {args.config}, seeds {seeds}, schemes {schemes}, "
+          f"node2vec epochs {n2v_epochs}, quick={args.quick}", flush=True)
     for seed in seeds:
         t0 = time.perf_counter()
-        rows = run_cora(data, seed, args.schemes, args.methods, quick=args.quick, log=lambda m: print(m, flush=True))
+        rows = run_cora(data, seed, schemes, args.methods, n2v_epochs=n2v_epochs, log=lambda m: print(m, flush=True))
         for r in rows:
             r.update(run_id=run_id, dataset="Cora", git_commit=commit)
-            r["params"] = {**r["params"], "quick": args.quick, "torch_threads": args.threads}
+            r["params"] = {**r["params"], "quick": args.quick, "torch_threads": args.threads, "config": args.config}
         path = append_rows(out, rows)
         print(f"seed {seed} finished in {time.perf_counter() - t0:.0f}s -> {path}", flush=True)
     write_summary(suffix)
