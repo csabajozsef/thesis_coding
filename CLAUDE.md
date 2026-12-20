@@ -89,6 +89,7 @@ uv run python scripts/compare_legacy.py         # -> results/legacy_vs_thesis.md
 uv run python scripts/run_label_leak_fix.py     # 1.4: leak-free neighbour labels, LP, C&S (~20 s)
 uv run python scripts/run_cora.py [--quick] [--seeds 0 1] [--schemes public]   # fair protocol, 10 seeds (~80 min)
                               #   -> results/cora_runs.csv + cora_summary.csv/.md (--summary-only to just re-summarise)
+uv run python scripts/update_readme.py         # README results table from results/cora_summary.csv (a test checks it)
 ```
 
 Notebooks: pick the `.venv` Python as the Jupyter kernel (ipykernel is in the dev group). Legacy notebooks import

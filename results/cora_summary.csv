@@ -1,125 +1,125 @@
 method,classifier,split_scheme,metric,mean,std,n_seeds,seeds,git_commits
-bow,Decision Tree,public,accuracy,0.4992,0.0038,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,Decision Tree,public,val_accuracy,0.4916,0.0111,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,Decision Tree,random_60_20_20,accuracy,0.6384,0.0147,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,Decision Tree,random_60_20_20,val_accuracy,0.6452,0.0195,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,Gradient Boosting,public,accuracy,0.5346,0.0075,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,Gradient Boosting,public,val_accuracy,0.4926,0.0056,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,Gradient Boosting,random_60_20_20,accuracy,0.7358,0.0127,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,Gradient Boosting,random_60_20_20,val_accuracy,0.7397,0.0099,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,KNN,public,accuracy,0.251,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,KNN,public,val_accuracy,0.26,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,KNN,random_60_20_20,accuracy,0.4572,0.0202,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,KNN,random_60_20_20,val_accuracy,0.4683,0.0244,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,Logistic Regression,public,accuracy,0.576,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,Logistic Regression,public,val_accuracy,0.522,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,Logistic Regression,random_60_20_20,accuracy,0.7511,0.0109,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,Logistic Regression,random_60_20_20,val_accuracy,0.7568,0.0121,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,MLP,public,accuracy,0.5072,0.0114,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,MLP,public,val_accuracy,0.5292,0.0171,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,MLP,random_60_20_20,accuracy,0.7452,0.0085,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,MLP,random_60_20_20,val_accuracy,0.7454,0.0207,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,Random Forest,public,accuracy,0.5691,0.0072,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,Random Forest,public,val_accuracy,0.5342,0.0068,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,Random Forest,random_60_20_20,accuracy,0.7469,0.0119,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,Random Forest,random_60_20_20,val_accuracy,0.7491,0.0107,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,SVM,public,accuracy,0.56,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,SVM,public,val_accuracy,0.546,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,SVM,random_60_20_20,accuracy,0.7149,0.0159,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow,SVM,random_60_20_20,val_accuracy,0.7229,0.0144,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Decision Tree,public,accuracy,0.4882,0.0088,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Decision Tree,public,val_accuracy,0.4722,0.0098,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Decision Tree,random_60_20_20,accuracy,0.7699,0.0218,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Decision Tree,random_60_20_20,val_accuracy,0.7618,0.0109,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Gradient Boosting,public,accuracy,0.525,0.0069,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Gradient Boosting,public,val_accuracy,0.492,0.0046,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Gradient Boosting,random_60_20_20,accuracy,0.843,0.0165,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Gradient Boosting,random_60_20_20,val_accuracy,0.8336,0.0137,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,KNN,public,accuracy,0.248,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,KNN,public,val_accuracy,0.248,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,KNN,random_60_20_20,accuracy,0.6882,0.0236,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,KNN,random_60_20_20,val_accuracy,0.6875,0.028,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Logistic Regression,public,accuracy,0.594,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Logistic Regression,public,val_accuracy,0.538,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Logistic Regression,random_60_20_20,accuracy,0.8474,0.0207,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Logistic Regression,random_60_20_20,val_accuracy,0.8463,0.0124,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,MLP,public,accuracy,0.5257,0.0115,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,MLP,public,val_accuracy,0.5384,0.0111,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,MLP,random_60_20_20,accuracy,0.8247,0.0139,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,MLP,random_60_20_20,val_accuracy,0.8303,0.0152,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Random Forest,public,accuracy,0.5906,0.0092,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Random Forest,public,val_accuracy,0.5592,0.0079,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Random Forest,random_60_20_20,accuracy,0.8568,0.0139,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,Random Forest,random_60_20_20,val_accuracy,0.8491,0.014,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,SVM,public,accuracy,0.581,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,SVM,public,val_accuracy,0.542,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,SVM,random_60_20_20,accuracy,0.8435,0.0179,10,0 1 2 3 4 5 6 7 8 9,312ab13
-bow_trainnbr_labels,SVM,random_60_20_20,val_accuracy,0.843,0.0096,10,0 1 2 3 4 5 6 7 8 9,312ab13
-correct_and_smooth,Logistic Regression + C&S,public,accuracy,0.782,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-correct_and_smooth,Logistic Regression + C&S,public,val_accuracy,0.774,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-correct_and_smooth,Logistic Regression + C&S,random_60_20_20,accuracy,0.8865,0.009,10,0 1 2 3 4 5 6 7 8 9,312ab13
-correct_and_smooth,Logistic Regression + C&S,random_60_20_20,val_accuracy,0.8884,0.0057,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_sup,(end-to-end),public,accuracy,0.7897,0.0064,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_sup,(end-to-end),public,val_accuracy,0.7794,0.0044,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_sup,(end-to-end),random_60_20_20,accuracy,0.881,0.0185,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_sup,(end-to-end),random_60_20_20,val_accuracy,0.8934,0.009,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Decision Tree,public,accuracy,0.5728,0.0476,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Decision Tree,public,val_accuracy,0.5524,0.0443,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Decision Tree,random_60_20_20,accuracy,0.7511,0.0165,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Decision Tree,random_60_20_20,val_accuracy,0.745,0.0207,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Gradient Boosting,public,accuracy,0.691,0.0295,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Gradient Boosting,public,val_accuracy,0.6636,0.0333,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Gradient Boosting,random_60_20_20,accuracy,0.8365,0.016,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Gradient Boosting,random_60_20_20,val_accuracy,0.8419,0.0137,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,KNN,public,accuracy,0.7324,0.0231,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,KNN,public,val_accuracy,0.7158,0.019,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,KNN,random_60_20_20,accuracy,0.8389,0.0171,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,KNN,random_60_20_20,val_accuracy,0.843,0.0128,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Logistic Regression,public,accuracy,0.7746,0.0108,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Logistic Regression,public,val_accuracy,0.7732,0.011,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Logistic Regression,random_60_20_20,accuracy,0.8315,0.0218,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Logistic Regression,random_60_20_20,val_accuracy,0.8415,0.0113,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,MLP,public,accuracy,0.7657,0.0171,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,MLP,public,val_accuracy,0.7516,0.0207,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,MLP,random_60_20_20,accuracy,0.8616,0.0226,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,MLP,random_60_20_20,val_accuracy,0.8587,0.0132,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Random Forest,public,accuracy,0.7677,0.0185,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Random Forest,public,val_accuracy,0.7562,0.0117,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Random Forest,random_60_20_20,accuracy,0.8635,0.0219,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,Random Forest,random_60_20_20,val_accuracy,0.8613,0.0118,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,SVM,public,accuracy,0.7882,0.0122,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,SVM,public,val_accuracy,0.771,0.0142,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,SVM,random_60_20_20,accuracy,0.8566,0.0161,10,0 1 2 3 4 5 6 7 8 9,312ab13
-graphsage_unsup,SVM,random_60_20_20,val_accuracy,0.8563,0.0095,10,0 1 2 3 4 5 6 7 8 9,312ab13
-label_propagation,(none),public,accuracy,0.713,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-label_propagation,(none),public,val_accuracy,0.694,0.0,10,0 1 2 3 4 5 6 7 8 9,312ab13
-label_propagation,(none),random_60_20_20,accuracy,0.8511,0.0164,10,0 1 2 3 4 5 6 7 8 9,312ab13
-label_propagation,(none),random_60_20_20,val_accuracy,0.8483,0.0117,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Decision Tree,public,accuracy,0.4076,0.029,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Decision Tree,public,val_accuracy,0.4018,0.0244,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Decision Tree,random_60_20_20,accuracy,0.6035,0.0216,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Decision Tree,random_60_20_20,val_accuracy,0.6096,0.0256,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Gradient Boosting,public,accuracy,0.5643,0.0241,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Gradient Boosting,public,val_accuracy,0.5506,0.0195,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Gradient Boosting,random_60_20_20,accuracy,0.8116,0.0128,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Gradient Boosting,random_60_20_20,val_accuracy,0.8039,0.0114,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,KNN,public,accuracy,0.5446,0.0319,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,KNN,public,val_accuracy,0.5638,0.0274,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,KNN,random_60_20_20,accuracy,0.7923,0.0101,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,KNN,random_60_20_20,val_accuracy,0.7946,0.0106,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Logistic Regression,public,accuracy,0.713,0.0088,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Logistic Regression,public,val_accuracy,0.71,0.0125,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Logistic Regression,random_60_20_20,accuracy,0.8068,0.017,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Logistic Regression,random_60_20_20,val_accuracy,0.8074,0.0117,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,MLP,public,accuracy,0.6925,0.008,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,MLP,public,val_accuracy,0.686,0.0083,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,MLP,random_60_20_20,accuracy,0.8157,0.0221,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,MLP,random_60_20_20,val_accuracy,0.8077,0.0125,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Random Forest,public,accuracy,0.6674,0.0105,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Random Forest,public,val_accuracy,0.6688,0.0143,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Random Forest,random_60_20_20,accuracy,0.8264,0.0151,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,Random Forest,random_60_20_20,val_accuracy,0.8229,0.0161,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,SVM,public,accuracy,0.7157,0.011,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,SVM,public,val_accuracy,0.7074,0.014,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,SVM,random_60_20_20,accuracy,0.8149,0.0154,10,0 1 2 3 4 5 6 7 8 9,312ab13
-node2vec,SVM,random_60_20_20,val_accuracy,0.8162,0.0152,10,0 1 2 3 4 5 6 7 8 9,312ab13
+bow,Decision Tree,public,accuracy,0.4992,0.0038,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,Decision Tree,public,val_accuracy,0.4916,0.0111,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,Decision Tree,random_60_20_20,accuracy,0.6384,0.0147,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,Decision Tree,random_60_20_20,val_accuracy,0.6452,0.0195,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,Gradient Boosting,public,accuracy,0.5346,0.0075,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,Gradient Boosting,public,val_accuracy,0.4926,0.0056,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,Gradient Boosting,random_60_20_20,accuracy,0.7358,0.0127,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,Gradient Boosting,random_60_20_20,val_accuracy,0.7397,0.0099,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,KNN,public,accuracy,0.251,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,KNN,public,val_accuracy,0.26,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,KNN,random_60_20_20,accuracy,0.4572,0.0202,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,KNN,random_60_20_20,val_accuracy,0.4683,0.0244,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,Logistic Regression,public,accuracy,0.576,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,Logistic Regression,public,val_accuracy,0.522,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,Logistic Regression,random_60_20_20,accuracy,0.7511,0.0109,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,Logistic Regression,random_60_20_20,val_accuracy,0.7568,0.0121,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,MLP,public,accuracy,0.5072,0.0114,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,MLP,public,val_accuracy,0.5292,0.0171,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,MLP,random_60_20_20,accuracy,0.7452,0.0085,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,MLP,random_60_20_20,val_accuracy,0.7454,0.0207,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,Random Forest,public,accuracy,0.5691,0.0072,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,Random Forest,public,val_accuracy,0.5342,0.0068,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,Random Forest,random_60_20_20,accuracy,0.7469,0.0119,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,Random Forest,random_60_20_20,val_accuracy,0.7491,0.0107,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,SVM,public,accuracy,0.56,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,SVM,public,val_accuracy,0.546,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,SVM,random_60_20_20,accuracy,0.7149,0.0159,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow,SVM,random_60_20_20,val_accuracy,0.7229,0.0144,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Decision Tree,public,accuracy,0.4882,0.0088,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Decision Tree,public,val_accuracy,0.4722,0.0098,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Decision Tree,random_60_20_20,accuracy,0.7699,0.0218,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Decision Tree,random_60_20_20,val_accuracy,0.7618,0.0109,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Gradient Boosting,public,accuracy,0.525,0.0069,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Gradient Boosting,public,val_accuracy,0.492,0.0046,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Gradient Boosting,random_60_20_20,accuracy,0.843,0.0165,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Gradient Boosting,random_60_20_20,val_accuracy,0.8336,0.0137,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,KNN,public,accuracy,0.248,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,KNN,public,val_accuracy,0.248,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,KNN,random_60_20_20,accuracy,0.6882,0.0236,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,KNN,random_60_20_20,val_accuracy,0.6875,0.028,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Logistic Regression,public,accuracy,0.594,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Logistic Regression,public,val_accuracy,0.538,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Logistic Regression,random_60_20_20,accuracy,0.8474,0.0207,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Logistic Regression,random_60_20_20,val_accuracy,0.8463,0.0124,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,MLP,public,accuracy,0.5257,0.0115,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,MLP,public,val_accuracy,0.5384,0.0111,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,MLP,random_60_20_20,accuracy,0.8247,0.0139,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,MLP,random_60_20_20,val_accuracy,0.8303,0.0152,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Random Forest,public,accuracy,0.5906,0.0092,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Random Forest,public,val_accuracy,0.5592,0.0079,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Random Forest,random_60_20_20,accuracy,0.8568,0.0139,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,Random Forest,random_60_20_20,val_accuracy,0.8491,0.014,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,SVM,public,accuracy,0.581,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,SVM,public,val_accuracy,0.542,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,SVM,random_60_20_20,accuracy,0.8435,0.0179,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+bow_trainnbr_labels,SVM,random_60_20_20,val_accuracy,0.843,0.0096,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+correct_and_smooth,Logistic Regression + C&S,public,accuracy,0.782,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+correct_and_smooth,Logistic Regression + C&S,public,val_accuracy,0.774,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+correct_and_smooth,Logistic Regression + C&S,random_60_20_20,accuracy,0.8865,0.009,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+correct_and_smooth,Logistic Regression + C&S,random_60_20_20,val_accuracy,0.8884,0.0057,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_sup,(end-to-end),public,accuracy,0.7897,0.0064,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_sup,(end-to-end),public,val_accuracy,0.7794,0.0044,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_sup,(end-to-end),random_60_20_20,accuracy,0.881,0.0185,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_sup,(end-to-end),random_60_20_20,val_accuracy,0.8934,0.009,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Decision Tree,public,accuracy,0.5728,0.0476,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Decision Tree,public,val_accuracy,0.5522,0.0443,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Decision Tree,random_60_20_20,accuracy,0.7482,0.0187,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Decision Tree,random_60_20_20,val_accuracy,0.7482,0.0199,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Gradient Boosting,public,accuracy,0.6935,0.0305,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Gradient Boosting,public,val_accuracy,0.667,0.0361,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Gradient Boosting,random_60_20_20,accuracy,0.8384,0.017,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Gradient Boosting,random_60_20_20,val_accuracy,0.8415,0.0141,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,KNN,public,accuracy,0.7323,0.023,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,KNN,public,val_accuracy,0.7156,0.0191,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,KNN,random_60_20_20,accuracy,0.8386,0.0168,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,KNN,random_60_20_20,val_accuracy,0.8417,0.0124,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Logistic Regression,public,accuracy,0.7746,0.0108,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Logistic Regression,public,val_accuracy,0.7732,0.011,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Logistic Regression,random_60_20_20,accuracy,0.8315,0.022,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Logistic Regression,random_60_20_20,val_accuracy,0.8417,0.0114,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,MLP,public,accuracy,0.7656,0.0171,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,MLP,public,val_accuracy,0.7516,0.0207,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,MLP,random_60_20_20,accuracy,0.86,0.0213,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,MLP,random_60_20_20,val_accuracy,0.8601,0.0123,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Random Forest,public,accuracy,0.7679,0.018,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Random Forest,public,val_accuracy,0.7568,0.0108,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Random Forest,random_60_20_20,accuracy,0.8618,0.0199,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,Random Forest,random_60_20_20,val_accuracy,0.8605,0.0108,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,SVM,public,accuracy,0.7882,0.0122,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,SVM,public,val_accuracy,0.771,0.0142,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,SVM,random_60_20_20,accuracy,0.8565,0.0158,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_unsup,SVM,random_60_20_20,val_accuracy,0.8566,0.0098,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+label_propagation,(none),public,accuracy,0.713,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+label_propagation,(none),public,val_accuracy,0.694,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+label_propagation,(none),random_60_20_20,accuracy,0.8511,0.0164,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+label_propagation,(none),random_60_20_20,val_accuracy,0.8483,0.0117,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Decision Tree,public,accuracy,0.4076,0.029,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Decision Tree,public,val_accuracy,0.4018,0.0244,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Decision Tree,random_60_20_20,accuracy,0.6035,0.0216,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Decision Tree,random_60_20_20,val_accuracy,0.6096,0.0256,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Gradient Boosting,public,accuracy,0.5643,0.0241,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Gradient Boosting,public,val_accuracy,0.5506,0.0195,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Gradient Boosting,random_60_20_20,accuracy,0.8109,0.0129,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Gradient Boosting,random_60_20_20,val_accuracy,0.8031,0.0117,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,KNN,public,accuracy,0.5446,0.0319,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,KNN,public,val_accuracy,0.5638,0.0274,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,KNN,random_60_20_20,accuracy,0.7923,0.0101,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,KNN,random_60_20_20,val_accuracy,0.7946,0.0106,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Logistic Regression,public,accuracy,0.713,0.0088,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Logistic Regression,public,val_accuracy,0.71,0.0125,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Logistic Regression,random_60_20_20,accuracy,0.8068,0.017,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Logistic Regression,random_60_20_20,val_accuracy,0.8074,0.0117,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,MLP,public,accuracy,0.6925,0.008,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,MLP,public,val_accuracy,0.6858,0.0079,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,MLP,random_60_20_20,accuracy,0.8155,0.0222,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,MLP,random_60_20_20,val_accuracy,0.8079,0.0125,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Random Forest,public,accuracy,0.6674,0.0105,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Random Forest,public,val_accuracy,0.6688,0.0143,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Random Forest,random_60_20_20,accuracy,0.8264,0.0151,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,Random Forest,random_60_20_20,val_accuracy,0.8229,0.0161,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,SVM,public,accuracy,0.7157,0.011,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,SVM,public,val_accuracy,0.7074,0.014,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,SVM,random_60_20_20,accuracy,0.8149,0.0154,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+node2vec,SVM,random_60_20_20,val_accuracy,0.8162,0.0152,10,0 1 2 3 4 5 6 7 8 9,0e714dc
