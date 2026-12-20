@@ -1,0 +1,15 @@
+# Default experiment configuration. Paths are relative to the repository root.
+paths:
+  data_dir: data            # downloaded datasets (data/Cora, ...) and generated graphs; git-ignored
+  models_dir: data/models   # saved model weights; git-ignored
+  results_dir: results      # CSV/JSON results; committed
+  plots_dir: plots          # figures from legacy notebooks; git-ignored
+
+# Seeds for headline results (CLAUDE.md: >= 10; --quick uses the first 3).
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+quick_seeds: [0, 1, 2]
+# The thesis used one seed everywhere; legacy reproduction (roadmap 1.3) uses it.
+legacy_seed: 42
+
+# Split scheme for make_splits (roadmap 1.5): public (Planetoid) | random_60_20_20
+split_scheme: public

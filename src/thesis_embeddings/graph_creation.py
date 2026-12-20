@@ -23,6 +23,8 @@ import copy
 import os.path as osp
 from pprint import pprint
 
+from thesis_embeddings import paths
+
 def y_label_maker(graph:nx.Graph) -> nx.Graph:
     '''
     This function creates the y labels for the nodes in the graph.
@@ -68,8 +70,9 @@ def graph_with_communities_generator_sb(num_of_communities:int = 10, nodes_per_c
     if save_to_file:
         # Save the graph to a file
 
-        # os.makedirs("graphs", exist_ok=True)
-        path = f"training_data/datasets/graphs/community_graph_{str(num_of_communities)}_{str(nodes_per_community)}.gpickle"
+        graphs_dir = paths.data_dir() / "graphs"
+        graphs_dir.mkdir(parents=True, exist_ok=True)
+        path = graphs_dir / f"community_graph_{str(num_of_communities)}_{str(nodes_per_community)}.gpickle"
 
         with open(path, "wb") as f:
             pickle.dump(G, f)

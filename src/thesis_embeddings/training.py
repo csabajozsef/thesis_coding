@@ -18,6 +18,7 @@ from datetime import datetime
 
 from thesis_embeddings.utils import file_name_generator
 from thesis_embeddings.utils import get_best_acc_from_models
+from thesis_embeddings import paths
 
 import os
 import time
@@ -59,12 +60,14 @@ def save_model(model: torch.nn.Module, filename: str) -> None:
         filename = f"model_{model.__class__.__name__}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.pth"
     else:
         filename = f"model_{filename}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.pth"
-    torch.save(model.state_dict(), filename)
+    torch.save(model.state_dict(), paths.models_dir() / filename)
 
 def load_dataset(dataset_str = 'Cora', path = None): 
     dataset_str = dataset_str
+    # Default: <repo>/data, whatever the working directory (Planetoid then uses data/<name>/raw and /processed).
+    # The thesis used ./training_data/datasets/<name> relative to the notebook's folder.
     if path is None:
-        path = osp.join('.', 'training_data', 'datasets', dataset_str)
+        path = paths.data_dir()
     else:
         path = osp.join(path, dataset_str)
     dataset = Planetoid(path, dataset_str)
@@ -145,7 +148,7 @@ def test_n2v(model, data):
                      max_iter=150)
     return acc
 
-def model_training_n2v(model, model_init_params, data, loader, optimizer, num_epochs, device, all_plots:bool = False, model_save_path='node2vec_best_model_00'):
+def model_training_n2v(model, model_init_params, data, loader, optimizer, num_epochs, device, all_plots:bool = False, model_save_path=None):
     """
     Trains the Node2Vec model, saves the best state, and plots metrics.
 
@@ -156,13 +159,16 @@ def model_training_n2v(model, model_init_params, data, loader, optimizer, num_ep
         test_func: The function to evaluate the model (e.g., the test() function).
         num_epochs (int): The number of epochs to train for.
         device: The device ('cuda' or 'cpu') to train on.
-        model_save_path (str): Path to save the best model state dictionary.
+        model_save_path (str): Path prefix for the best model files; defaults to <repo>/data/models/node2vec_.
 
     Returns:
         tuple: A tuple containing:
             - dict: The state dictionary of the best performing model.
             - dict: A dictionary containing lists of losses, accuracies, and epoch times.
     """
+    if model_save_path is None:
+        model_save_path = str(paths.models_dir() / 'node2vec_')
+
     # TODO: make plotting optional with a flag
     
     start_time = time.time()
