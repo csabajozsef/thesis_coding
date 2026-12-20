@@ -22,3 +22,7 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# development-only runs (scripts --quick)
+results/*_quick.csv
+results/*_quick.md

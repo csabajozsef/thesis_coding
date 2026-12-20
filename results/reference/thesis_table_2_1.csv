@@ -1,0 +1,10 @@
+# Thesis Table 2.1 ("A Cora adathalmazon elért, kategóriákon átlagolt pontosságok"), transcribed from
+# "Full thesis - Gráfbeágyazások és alkalmazásaik.pdf", PDF page 30 (printed page 27). Reference values, not produced
+# by code in this repo. 20 % test split, seed 42. Column names map to scripts/run_legacy.py methods.
+classifier,bow,bow_structural,structural,bow_neighbor_labels_LEAKY,node2vec,graphsage_unsup_mean
+Logistic Regression,0.7657,0.7638,0.3229,0.8100,0.7970,0.8782
+SVM,0.7528,0.6845,0.3026,0.8339,0.8265,0.8708
+Decision Tree,0.6458,0.6347,0.4686,0.7546,0.6365,0.7656
+Random Forest,0.7657,0.7638,0.5185,0.8321,0.8394,0.8782
+Gradient Boosting,0.7362,0.7399,0.5258,0.8247,0.8321,0.8579
+MLP,0.7638,0.7675,0.3985,0.8118,0.8118,0.8487
