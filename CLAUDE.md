@@ -83,13 +83,17 @@ Keep this section current.
 uv sync                       # create/refresh .venv from uv.lock (Python 3.12 is fetched by uv if missing)
 uv lock                       # re-resolve after editing dependencies in pyproject.toml; commit uv.lock
 uv run python -c "import thesis_embeddings"  # run anything inside the environment (package is installed editable)
-uv run pytest                 # run tests (tests/ arrives in item 2.3)
+uv run pytest                 # run tests
 uv run python scripts/...     # run an experiment (scripts/ arrives in item 2.2)
 ```
 
 Notebooks: pick the `.venv` Python as the Jupyter kernel (ipykernel is in the dev group). Legacy notebooks import
 `from thesis_embeddings import ...`; their data/figure paths are still the thesis originals until item 1.2.
 Dependency groups: `dev` (pytest, ipykernel) and `legacy` (python-louvain), both installed by default.
+
+In code, never hard-code paths or seeds: use `thesis_embeddings.paths` (`data_dir()`, `models_dir()`,
+`results_dir()`, `plots_dir()`, all relative to the repo root), `thesis_embeddings.config.load_config()` for
+`configs/default.yaml` (seeds, quick_seeds, legacy_seed, split_scheme) and `thesis_embeddings.utils.set_seed(seed)`.
 
 ## Tech notes
 

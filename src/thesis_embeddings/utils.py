@@ -25,23 +25,25 @@ import copy
 import os.path as osp
 from pprint import pprint
 
+def set_seed(seed: int) -> None:
+    """Seed every random number generator the experiments use: Python, NumPy, PyTorch (CPU and CUDA) and PyG.
+
+    The one place seeds are set (CLAUDE.md: "seed everything through one helper").
+    """
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)  # no-op without CUDA
+    torch_geometric.seed_everything(seed)
+
+
 def set_seeds_and_device():
-    """Set the random seed for reproducibility."""
-    # Set the random seed for reproducibility
-    # https://pytorch.org/docs/stable/generated/torch.manual_seed.html#torch.manual_seed
-    # https://pytorch.org/docs/stable/cuda.html#torch.cuda.manual_seed_all
-    # https://pytorch.org/docs/stable/generated/torch.cuda.html#torch.cuda.manual_seed_all
-    # https://pytorch.org/docs/stable/generated/torch.random.html#torch.random.seed
-    
+    """Thesis-era helper: seed everything with 42 and return 'cuda' or 'cpu'. Kept for the legacy notebooks."""
     SEED = 42
-    random.seed(SEED)
-    np.random.seed(SEED)
-    torch.manual_seed(SEED)
+    set_seed(SEED)
 
     if torch.cuda.is_available():
         device = 'cuda'
-        torch.cuda.manual_seed(SEED)
-        torch.cuda.manual_seed_all(SEED)
     else:
         device = 'cpu'
     print(f"Using device: {device}")

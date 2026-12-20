@@ -23,6 +23,8 @@ import json
 import pickle
 import copy
 import os.path as osp
+
+from thesis_embeddings import paths
 from pprint import pprint
 
 def print_graph_info_basic(data: Data|Dataset|nx.Graph)->None:
@@ -307,8 +309,9 @@ def graph_visualizer(G: nx.Graph, layout:str ="spring" "", save_to_file:bool= Fa
     plt.axis("off")
 
     if save_to_file:
-        plt.savefig("graphs/community_graph.png", dpi=300)
-        print("Graph saved to graphs/community_graph.png")
+        out = paths.plots_dir() / "community_graph.png"
+        plt.savefig(out, dpi=300)
+        print(f"Graph saved to {out}")
     plt.show()
 
     # torch_geometric.utils.visualize.draw(data, show=True, node_size=50, edge_width=1, font_size=10)

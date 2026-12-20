@@ -21,6 +21,7 @@ from thesis_embeddings.training import set_loader_and_optimizer
 from thesis_embeddings.training import model_init
 from thesis_embeddings.training import model_training_n2v
 from thesis_embeddings.training import create_parameters_dict
+from thesis_embeddings import paths
 
 import os
 import time
@@ -64,10 +65,10 @@ def _train_node2vec_grid(data_list, num_training_epochs, parameter_dicts, device
 
 
 def train_node2vecs(data_list:list, num_training_epochs:int = 6, parameter_dicts = None, device = None):
-    """Train node2vec over the p/q grid for each graph; saves models under ../training_data/models/."""
-    _train_node2vec_grid(data_list, num_training_epochs, parameter_dicts, device, '../training_data/models/')
+    """Train node2vec over the p/q grid for each graph; saves models under <repo>/data/models/."""
+    _train_node2vec_grid(data_list, num_training_epochs, parameter_dicts, device, str(paths.models_dir()) + '/')
 
 
-def train_node2vec(data_list:list, num_training_epochs:int = 6, parameter_dicts = None, device = None):
-    """Same as train_node2vecs, but saves models under ./training_data/models/."""
-    _train_node2vec_grid(data_list, num_training_epochs, parameter_dicts, device, './training_data/models/')
+# The thesis had two copies that differed only in a relative save path ('../' vs './'); with repo-relative paths
+# they are identical, so the second name is kept as an alias for the legacy notebooks.
+train_node2vec = train_node2vecs
