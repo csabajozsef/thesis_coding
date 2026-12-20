@@ -51,6 +51,19 @@ def legacy_classifiers() -> dict:
     }
 
 
+def legacy_split_masks(y) -> tuple[torch.Tensor, torch.Tensor]:
+    """The thesis's 80/20 stratified split (random_state=42) as boolean train/test masks over all nodes.
+
+    ``train_test_split`` shuffles by ``y`` and ``random_state`` only, so this is the same partition that
+    ``evaluate_legacy`` uses for any feature matrix.
+    """
+    y = np.asarray(y)
+    idx_train, idx_test = train_test_split(np.arange(len(y)), test_size=0.2, random_state=42, stratify=y)
+    train = torch.zeros(len(y), dtype=torch.bool)
+    train[idx_train] = True
+    return train, ~train
+
+
 def evaluate_legacy(X, y, seed: int = LEGACY_SEED) -> list[dict]:
     """80/20 stratified split (random_state=42), fit each classifier, score once on the 20 %.
 
