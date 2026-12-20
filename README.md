@@ -135,8 +135,9 @@ An honest changelog. The thesis version stays available as `v1.0-thesis`.
 ## Citation and licence
 
 If you use this code, please cite it via GitHub's **"Cite this repository"** button (from
-[`CITATION.cff`](CITATION.cff)). The code is licensed under the [MIT licence](LICENSE). The thesis PDFs are licensed
-under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[`CITATION.cff`](CITATION.cff)). The code is licensed under the [MIT licence](LICENSE). The thesis PDFs in the repository
+root (`Full thesis - Gráfbeágyazások és alkalmazásaik.pdf`, `Thesis summary (English).pdf`) are not covered by the MIT
+licence; they are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Acknowledgements
 
