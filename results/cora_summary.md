@@ -1,0 +1,37 @@
+# Cora under the fair protocol
+
+Generated from `results/cora_runs.csv` by `scripts/run_cora.py` (or `--summary-only`). Test accuracy, mean ± sample std over seeds; n = number of seeds. Selection (epochs, early stopping) used validation only; test was scored once per run. Best mean per split in bold.
+
+| Method | Classifier | public | random_60_20_20 |
+|---|---|---|---|
+| bow | Decision Tree | 0.499 ± 0.004 (n=10) | 0.638 ± 0.015 (n=10) |
+| bow | Gradient Boosting | 0.535 ± 0.007 (n=10) | 0.736 ± 0.013 (n=10) |
+| bow | KNN | 0.251 ± 0.000 (n=10) | 0.457 ± 0.020 (n=10) |
+| bow | Logistic Regression | 0.576 ± 0.000 (n=10) | 0.751 ± 0.011 (n=10) |
+| bow | MLP | 0.507 ± 0.011 (n=10) | 0.745 ± 0.009 (n=10) |
+| bow | Random Forest | 0.569 ± 0.007 (n=10) | 0.747 ± 0.012 (n=10) |
+| bow | SVM | 0.560 ± 0.000 (n=10) | 0.715 ± 0.016 (n=10) |
+| bow_trainnbr_labels | Decision Tree | 0.488 ± 0.009 (n=10) | 0.770 ± 0.022 (n=10) |
+| bow_trainnbr_labels | Gradient Boosting | 0.525 ± 0.007 (n=10) | 0.843 ± 0.017 (n=10) |
+| bow_trainnbr_labels | KNN | 0.248 ± 0.000 (n=10) | 0.688 ± 0.024 (n=10) |
+| bow_trainnbr_labels | Logistic Regression | 0.594 ± 0.000 (n=10) | 0.847 ± 0.021 (n=10) |
+| bow_trainnbr_labels | MLP | 0.526 ± 0.011 (n=10) | 0.825 ± 0.014 (n=10) |
+| bow_trainnbr_labels | Random Forest | 0.591 ± 0.009 (n=10) | 0.857 ± 0.014 (n=10) |
+| bow_trainnbr_labels | SVM | 0.581 ± 0.000 (n=10) | 0.844 ± 0.018 (n=10) |
+| correct_and_smooth | Logistic Regression + C&S | 0.782 ± 0.000 (n=10) | **0.886 ± 0.009 (n=10)** |
+| graphsage_sup | (end-to-end) | **0.790 ± 0.006 (n=10)** | 0.881 ± 0.018 (n=10) |
+| graphsage_unsup | Decision Tree | 0.573 ± 0.048 (n=10) | 0.751 ± 0.017 (n=10) |
+| graphsage_unsup | Gradient Boosting | 0.691 ± 0.029 (n=10) | 0.837 ± 0.016 (n=10) |
+| graphsage_unsup | KNN | 0.732 ± 0.023 (n=10) | 0.839 ± 0.017 (n=10) |
+| graphsage_unsup | Logistic Regression | 0.775 ± 0.011 (n=10) | 0.832 ± 0.022 (n=10) |
+| graphsage_unsup | MLP | 0.766 ± 0.017 (n=10) | 0.862 ± 0.023 (n=10) |
+| graphsage_unsup | Random Forest | 0.768 ± 0.018 (n=10) | 0.864 ± 0.022 (n=10) |
+| graphsage_unsup | SVM | 0.788 ± 0.012 (n=10) | 0.857 ± 0.016 (n=10) |
+| label_propagation | (none) | 0.713 ± 0.000 (n=10) | 0.851 ± 0.016 (n=10) |
+| node2vec | Decision Tree | 0.408 ± 0.029 (n=10) | 0.604 ± 0.022 (n=10) |
+| node2vec | Gradient Boosting | 0.564 ± 0.024 (n=10) | 0.812 ± 0.013 (n=10) |
+| node2vec | KNN | 0.545 ± 0.032 (n=10) | 0.792 ± 0.010 (n=10) |
+| node2vec | Logistic Regression | 0.713 ± 0.009 (n=10) | 0.807 ± 0.017 (n=10) |
+| node2vec | MLP | 0.693 ± 0.008 (n=10) | 0.816 ± 0.022 (n=10) |
+| node2vec | Random Forest | 0.667 ± 0.011 (n=10) | 0.826 ± 0.015 (n=10) |
+| node2vec | SVM | 0.716 ± 0.011 (n=10) | 0.815 ± 0.015 (n=10) |
