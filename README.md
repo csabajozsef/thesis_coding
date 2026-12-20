@@ -1,5 +1,7 @@
 # Graph embeddings and their applications - Matematics BSc thesis
 
+[![CI](https://github.com/csabajozsef/thesis_coding/actions/workflows/ci.yml/badge.svg)](https://github.com/csabajozsef/thesis_coding/actions/workflows/ci.yml)
+
 ## Content
 
 This repo contains all the code used in the thesis.

@@ -28,7 +28,11 @@ def correct_and_smooth(x: np.ndarray, edge_index: Tensor, y: Tensor, train_mask:
     """
     tr = train_mask.numpy()
     base = LogisticRegression(max_iter=1000).fit(x[tr], y.numpy()[tr])
-    y_soft = torch.tensor(base.predict_proba(x), dtype=torch.float)
+    # predict_proba has one column per class *seen in training* (base.classes_); place them in a full
+    # [num_nodes, num_classes] matrix so a class missing from the training nodes can't shift the columns.
+    num_classes = int(y.max()) + 1
+    y_soft = torch.zeros(x.shape[0], num_classes)
+    y_soft[:, torch.as_tensor(base.classes_)] = torch.tensor(base.predict_proba(x), dtype=torch.float)
     cs = CorrectAndSmooth(**CS_PARAMS)
     y_train = y[train_mask]
     y_soft_cs = cs.correct(y_soft, y_train, train_mask, edge_index)

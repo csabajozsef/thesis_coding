@@ -83,7 +83,7 @@ Keep this section current.
 uv sync                       # create/refresh .venv from uv.lock (Python 3.12 is fetched by uv if missing)
 uv lock                       # re-resolve after editing dependencies in pyproject.toml; commit uv.lock
 uv run python -c "import thesis_embeddings"  # run anything inside the environment (package is installed editable)
-uv run pytest                 # run tests
+uv run pytest                 # run tests (~5 s; CI runs the same on every PR: .github/workflows/ci.yml)
 uv run python scripts/run_legacy.py [--quick]   # thesis protocol re-run -> results/legacy_thesis.csv (~8-25 min, mostly node2vec)
 uv run python scripts/compare_legacy.py         # -> results/legacy_vs_thesis.md
 uv run python scripts/run_label_leak_fix.py     # 1.4: leak-free neighbour labels, LP, C&S (~20 s)

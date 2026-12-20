@@ -71,3 +71,12 @@ def test_legacy_masks_match_the_classifier_split(graph):
     ids = np.arange(data.num_nodes).reshape(-1, 1)          # feature matrix = node ids, to see where rows go
     ids_train, _, _, _ = train_test_split(ids, data.y.numpy(), test_size=0.2, random_state=42, stratify=data.y.numpy())
     assert set(ids_train.ravel()) == set(np.flatnonzero(train.numpy()))
+
+
+def test_correct_and_smooth_when_a_class_has_no_training_nodes():
+    """Few labels can leave a class without training nodes; C&S must still return one score per class."""
+    data = KarateClub()[0]
+    train = torch.zeros(data.num_nodes, dtype=torch.bool)
+    train[(data.y != 3).nonzero().view(-1)[:10]] = True          # class 3 absent from training
+    base, cs = correct_and_smooth(data.x.numpy(), data.edge_index, data.y, train)
+    assert base.shape == cs.shape == (data.num_nodes,)
