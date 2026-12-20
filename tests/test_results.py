@@ -25,3 +25,15 @@ def test_unknown_column_rejected(tmp_path):
 def test_git_commit_looks_like_a_hash():
     c = git_commit()
     assert c == "unknown" or len(c.split("-")[0]) >= 7
+
+
+def test_one_evaluation_function_keeps_index_order_and_handles_no_val():
+    """evaluate_embeddings accepts masks or ordered index arrays; without 'val' it reports NaN for val."""
+    import math
+    import numpy as np
+    from thesis_embeddings.evaluate import evaluate_embeddings
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(60, 3)); y = (X[:, 0] > 0).astype(int)
+    split = {"train": rng.permutation(40), "test": np.arange(40, 60)}
+    out = evaluate_embeddings(X, y, split, seed=0, only=["Logistic Regression"], legacy=True)
+    assert len(out) == 1 and math.isnan(out[0]["val_accuracy"]) and out[0]["accuracy"] > 0.8

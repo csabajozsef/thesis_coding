@@ -10,23 +10,15 @@ regenerated and compared. Sources:
 """
 from __future__ import annotations
 
-import time
-
 import networkx as nx
 import numpy as np
 import pandas as pd
 import torch
-from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, balanced_accuracy_score
 from sklearn.model_selection import train_test_split
-from sklearn.neighbors import KNeighborsClassifier
-from sklearn.neural_network import MLPClassifier
-from sklearn.svm import SVC
-from sklearn.tree import DecisionTreeClassifier
 from torch_geometric.nn import GraphSAGE, Node2Vec
 from torch_geometric.utils import to_networkx
 
+from thesis_embeddings.evaluate import evaluate_embeddings
 from thesis_embeddings.utils import set_seed
 
 LEGACY_SEED = 42
@@ -38,52 +30,35 @@ NODE2VEC_EPOCHS = 40          # n2v_embedding_classification.ipynb
 GRAPHSAGE_EPOCHS = 99         # graphsage_unsup_ham.ipynb loops `range(1, 100)`
 
 
-def legacy_classifiers() -> dict:
-    """The 7 classifiers exactly as in the notebooks (only RandomForest had an explicit random_state)."""
-    return {
-        "Logistic Regression": LogisticRegression(max_iter=1000),
-        "SVM": SVC(),
-        "KNN": KNeighborsClassifier(),
-        "Decision Tree": DecisionTreeClassifier(),
-        "Random Forest": RandomForestClassifier(random_state=42),
-        "Gradient Boosting": GradientBoostingClassifier(),
-        "MLP": MLPClassifier(max_iter=500),
-    }
-
-
 def legacy_split_masks(y) -> tuple[torch.Tensor, torch.Tensor]:
     """The thesis's 80/20 stratified split (random_state=42) as boolean train/test masks over all nodes.
 
     ``train_test_split`` shuffles by ``y`` and ``random_state`` only, so this is the same partition that
     ``evaluate_legacy`` uses for any feature matrix.
     """
-    y = np.asarray(y)
-    idx_train, idx_test = train_test_split(np.arange(len(y)), test_size=0.2, random_state=42, stratify=y)
+    idx_train, _ = legacy_split_indices(y)
     train = torch.zeros(len(y), dtype=torch.bool)
     train[idx_train] = True
     return train, ~train
 
 
-def evaluate_legacy(X, y, seed: int = LEGACY_SEED) -> list[dict]:
-    """80/20 stratified split (random_state=42), fit each classifier, score once on the 20 %.
+def legacy_split_indices(y) -> tuple[np.ndarray, np.ndarray]:
+    """Train/test node indices of the thesis split, in the (shuffled) order ``train_test_split`` returns them."""
+    y = np.asarray(y)
+    return train_test_split(np.arange(len(y)), test_size=0.2, random_state=42, stratify=y)
 
-    Returns one dict per classifier with accuracy, balanced accuracy and fit+predict time. The global seed is reset
-    first so classifiers without a random_state are deterministic (the notebooks relied on the global NumPy seed).
+
+def evaluate_legacy(X, y, seed: int = LEGACY_SEED) -> list[dict]:
+    """Thesis protocol: 80/20 stratified split (random_state=42), the notebooks' classifiers, test scored once.
+
+    Delegates to ``evaluate.evaluate_embeddings`` (the one evaluation function) with the thesis's classifier
+    settings and the split's original row order, so the 2025 numbers reproduce exactly. The global seed is reset
+    first because the unseeded classifiers draw from it.
     """
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+    idx_train, idx_test = legacy_split_indices(y)
     set_seed(seed)
-    out = []
-    for name, clf in legacy_classifiers().items():
-        t0 = time.perf_counter()
-        clf.fit(X_train, y_train)
-        y_pred = clf.predict(X_test)
-        out.append({
-            "classifier": name,
-            "accuracy": accuracy_score(y_test, y_pred),
-            "balanced_accuracy": balanced_accuracy_score(y_test, y_pred),
-            "runtime_s": time.perf_counter() - t0,
-        })
-    return out
+    return evaluate_embeddings(np.asarray(X), np.asarray(y), {"train": idx_train, "test": idx_test}, seed,
+                               legacy=True)
 
 
 def tabular_features(data) -> pd.DataFrame:
