@@ -31,7 +31,7 @@ def main() -> None:
     ap.add_argument("--seeds", type=int, nargs="+", help="default: seeds (or quick_seeds) from the config")
     ap.add_argument("--schemes", nargs="+", choices=SCHEMES, default=list(SCHEMES))
     ap.add_argument("--methods", nargs="+", choices=METHODS, default=METHODS)
-    ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--threads", type=int, default=1, help="torch CPU threads; 1 = bit-reproducible GNN training")
     ap.add_argument("--summary-only", action="store_true", help="skip running; recompute the summary files")
     args = ap.parse_args()
     suffix = "_quick" if args.quick else ""

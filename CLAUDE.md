@@ -110,6 +110,9 @@ In code, never hard-code paths or seeds: use `thesis_embeddings.paths` (`data_di
   pyg-lib, which raises `Uniform sampling required for now`; torch-cluster has no wheel for torch 2.12. Use PyG
   `Node2Vec` only with p = q = 1. For biased walks use PecanPy or a hand-written walker. Roadmap item 2.3 keeps a
   test that flips when this changes.
+- **Reproducibility needs 1 torch thread:** with more CPU threads, full-batch GraphSAGE training is not
+  bit-reproducible (same seed, different embeddings; verified 2026-12-20). node2vec is deterministic either way and
+  no slower on 1 thread. Scripts default to `--threads 1`; `tests/test_determinism.py` guards it.
 - PecanPy is **not installed**: it imports `nptyping`, which breaks on NumPy 2 (`np.bool8`). Decide at roadmap item
   3.5 (or sooner if biased walks are needed): a separate small environment, a NumPy<2 constraint, or own walker.
 - I work on a **MacBook (macOS, zsh terminal)**, CPU only. Install CLI tools with Homebrew. Check the PyG install

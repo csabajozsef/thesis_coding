@@ -26,7 +26,7 @@ OUT = "label_leak_fix.csv"
 
 
 def main() -> None:
-    torch.set_num_threads(4)
+    torch.set_num_threads(1)  # >1 thread makes GNN training non-deterministic on CPU
     run_id, commit = new_run_id(), git_commit()
     _, data = training.load_dataset("Cora")
     y = data.y
