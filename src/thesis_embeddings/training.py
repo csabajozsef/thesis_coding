@@ -16,8 +16,8 @@ import pandas as pd
 import numpy as np
 from datetime import datetime
 
-from modules.utils import file_name_generator
-from modules.utils import get_best_acc_from_models
+from thesis_embeddings.utils import file_name_generator
+from thesis_embeddings.utils import get_best_acc_from_models
 
 import os
 import time

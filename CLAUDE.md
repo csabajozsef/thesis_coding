@@ -82,10 +82,14 @@ Keep this section current.
 ```bash
 uv sync                       # create/refresh .venv from uv.lock (Python 3.12 is fetched by uv if missing)
 uv lock                       # re-resolve after editing dependencies in pyproject.toml; commit uv.lock
-uv run python -c "import torch_geometric"   # run anything inside the environment
+uv run python -c "import thesis_embeddings"  # run anything inside the environment (package is installed editable)
 uv run pytest                 # run tests (tests/ arrives in item 2.3)
 uv run python scripts/...     # run an experiment (scripts/ arrives in item 2.2)
 ```
+
+Notebooks: pick the `.venv` Python as the Jupyter kernel (ipykernel is in the dev group). Legacy notebooks import
+`from thesis_embeddings import ...`; their data/figure paths are still the thesis originals until item 1.2.
+Dependency groups: `dev` (pytest, ipykernel) and `legacy` (python-louvain), both installed by default.
 
 ## Tech notes
 

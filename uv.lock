@@ -772,6 +772,16 @@ wheels = [
 ]
 
 [[package]]
+name = "python-louvain"
+version = "0.16"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "networkx" },
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/7c/0d/8787b021d52eb8764c0bb18ab95f720cf554902044c6a5cb1865daf45763/python-louvain-0.16.tar.gz", hash = "sha256:b7ba2df5002fd28d3ee789a49532baad11fe648e4f2117cf0798e7520a1da56b", size = 204641, upload-time = "2022-01-29T15:53:03.532Z" }
+
+[[package]]
 name = "pyyaml"
 version = "6.0.5"
 source = { registry = "https://pypi.org/simple" }
@@ -924,7 +934,7 @@ wheels = [
 [[package]]
 name = "thesis-embeddings"
 version = "1.1.0.dev0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "gensim" },
     { name = "matplotlib" },
@@ -949,6 +959,9 @@ dependencies = [
 dev = [
     { name = "ipykernel" },
     { name = "pytest" },
+]
+legacy = [
+    { name = "python-louvain" },
 ]
 
 [package.metadata]
@@ -976,6 +989,7 @@ dev = [
     { name = "ipykernel" },
     { name = "pytest" },
 ]
+legacy = [{ name = "python-louvain" }]
 
 [[package]]
 name = "threadpoolctl"
