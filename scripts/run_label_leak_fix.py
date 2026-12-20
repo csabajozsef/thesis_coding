@@ -109,6 +109,18 @@ def write_report() -> None:
         "",
         *md_table(table),
         "",
+        "## Reading the table",
+        "",
+        f"- Mean over the 7 classifiers: leaky {table.iloc[:, 1].mean():.4f}, fixed {table.iloc[:, 2].mean():.4f}. "
+        + ("The fixed feature scores **higher** although it uses less information. The thesis feature's main weakness "
+           "was its encoding: it averaged class *ids* (e.g. classes 2 and 4 average to 3, an unrelated topic), while "
+           "the fixed feature keeps the full distribution. The leak came on top of that."
+           if table.iloc[:, 2].mean() > table.iloc[:, 1].mean() else
+           "The fixed feature scores lower: part of the thesis column's accuracy came from test labels."),
+        "- With an 80/20 split, 80 % of all labels are known, so most nodes have labelled neighbours; Cora's neighbours "
+        "mostly share a topic. Expect these label-based methods to be much weaker with few labels (Planetoid public "
+        "split: 140 training nodes; roadmap 1.5).",
+        "",
         "## Graph-based label baselines (same split)",
         "",
         "| Method | Accuracy |",
