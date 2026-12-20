@@ -21,6 +21,27 @@ COLUMN_TITLES = {
     "bow_structural_6": "Variant: BoW + structural + betweenness + closeness",
 }
 
+# Qualitative notes per column (no numbers here: numbers come only from the CSVs, in the tables).
+NOTES = {
+    "bow": "Exact reproduction: the old protocol carries over unchanged to the new environment.",
+    "bow_structural": "Linear models match exactly; tree/MLP models differ slightly. The four structural columns barely "
+                      "matter next to 1,433 word features, so the 4- and 6-feature versions can't be told apart.",
+    "structural": "Linear models match, tree models fall short by a similar amount: the notebook's default four "
+                  "features are probably not what the thesis table used (see the 6-feature variant).",
+    "structural_6": "Adding betweenness and closeness centrality (off-by-default flags in the notebook) matches the "
+                    "thesis column far better: most likely the configuration behind the thesis numbers.",
+    "bow_structural_6": "Indistinguishable from the 4-feature version (see BoW + structural).",
+    "bow_neighbor_labels_LEAKY": "Reproduced almost exactly, including its flaw: the feature averages the true labels "
+                                 "of all neighbours, test nodes included. Roadmap 1.4 replaces it.",
+    "node2vec": "Close: run with the thesis appendix parameters (p = q = 1, 40 epochs, final-epoch embeddings). "
+                "Remaining gaps are within what one seed and a different random-walk library (pyg-lib instead of "
+                "torch-cluster) can explain.",
+    "graphsage_unsup_mean": "Close for most classifiers, but the thesis's best value (logistic regression) is not "
+                            "reached. The thesis's saved notebook output never showed this run (the last saved run "
+                            "used the LSTM aggregator), so the exact thesis configuration can't be checked. "
+                            "One seed only: roadmap 1.6 adds error bars.",
+}
+
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
@@ -64,6 +85,9 @@ def main() -> None:
             else:
                 rows.append(f"| {clf} | (not in thesis) | {acc:.4f} | | {bal:.4f} | |")
         params = sub["params"].iloc[0]
+        if method in NOTES:
+            rows.append("")
+            rows.append(f"**Note:** {NOTES[method]}")
         lines += rows + ["", f"Run `{sub['run_id'].iloc[0]}`, commit `{sub['git_commit'].iloc[0]}`. Params: `{params}`", ""]
         summary.append(f"| {title} | `{sub['git_commit'].iloc[0]}` | {sum(d_acc)/len(d_acc):.4f} | "
                        f"{sum(d_bal)/len(d_bal):.4f} | {exact}/{len(d_acc)} |")

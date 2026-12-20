@@ -84,7 +84,7 @@ uv sync                       # create/refresh .venv from uv.lock (Python 3.12 i
 uv lock                       # re-resolve after editing dependencies in pyproject.toml; commit uv.lock
 uv run python -c "import thesis_embeddings"  # run anything inside the environment (package is installed editable)
 uv run pytest                 # run tests
-uv run python scripts/run_legacy.py [--quick]   # thesis protocol re-run -> results/legacy_thesis.csv (~20 min)
+uv run python scripts/run_legacy.py [--quick]   # thesis protocol re-run -> results/legacy_thesis.csv (~8-25 min, mostly node2vec)
 uv run python scripts/compare_legacy.py         # -> results/legacy_vs_thesis.md
 ```
 

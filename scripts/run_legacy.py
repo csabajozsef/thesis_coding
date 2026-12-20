@@ -3,7 +3,7 @@
 Writes one row per (method, classifier, metric) to results/legacy_thesis.csv (results/legacy_thesis_quick.csv with
 --quick). Compare with the thesis using scripts/compare_legacy.py.
 
-    uv run python scripts/run_legacy.py            # full: node2vec 40 epochs (~20-25 min on a laptop CPU)
+    uv run python scripts/run_legacy.py            # full: node2vec 40 epochs (~8-25 min on a laptop CPU)
     uv run python scripts/run_legacy.py --quick    # node2vec 3 epochs (~5 min), for development only
 """
 from __future__ import annotations
