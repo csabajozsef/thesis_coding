@@ -45,14 +45,18 @@ Feature and embedding methods are scored with logistic regression, fixed in adva
 
 **Tuned vs default.** Every end-to-end model gets the same tuning budget: 30 Optuna trials per split, chosen on
 validation accuracy only, with trial 0 always the paper default. The tuned settings are then evaluated on all
-10 seeds.
+10 seeds. node2vec never sees labels, so it gets one setting for both splits (mean validation accuracy over the two;
+walks per node capped at the thesis value, so no trial costs more than the original). Its embeddings are scored with
+logistic regression, as in the main table. p and q ≠ 1 use this repo's biased walker (`walks.py`), because PyG's
+`Node2Vec` only samples unbiased walks.
 
 <!-- cora-tuning:start -->
-Test accuracy, mean ± std over 10 seeds. Tuned = best of the same Optuna budget per model, chosen on validation accuracy only (`scripts/tune.py`, configs in `configs/tuned/`). Generated from `results/cora_summary.csv` (commits 0e714dc, 7812fe3, 8f653d3) by `scripts/update_readme.py`.
+Test accuracy, mean ± std over 10 seeds. Tuned = best of the same Optuna budget per model, chosen on validation accuracy only (`scripts/tune.py`, configs in `configs/tuned/`). Generated from `results/cora_summary.csv` (commits 0e714dc, 7812fe3, 8f653d3, e31b429) by `scripts/update_readme.py`.
 
 | Model | Public split (140 labels): default | tuned | Random 60/20/20: default | tuned |
 |---|---|---|---|---|
 | MLP on bag-of-words (end-to-end) | 0.572 ± 0.012 | 0.609 ± 0.014 | 0.761 ± 0.014 | 0.773 ± 0.014 |
+| node2vec embeddings | 0.713 ± 0.009 | 0.705 ± 0.009 | 0.807 ± 0.017 | 0.803 ± 0.020 |
 | SGC | 0.817 ± 0.007 | 0.817 ± 0.004 | 0.872 ± 0.014 | 0.878 ± 0.012 |
 | GCN | 0.803 ± 0.011 | 0.811 ± 0.006 | 0.880 ± 0.013 | 0.875 ± 0.018 |
 | GAT | 0.813 ± 0.010 | 0.804 ± 0.015 | 0.886 ± 0.016 | 0.881 ± 0.014 |
@@ -68,7 +72,11 @@ Test accuracy, mean ± std over 10 seeds. Tuned = best of the same Optuna budget
   standard deviation of each other.
 - **Tuning doesn't change the picture.** With the same 30-trial budget per model, every graph model's test accuracy
   moved by less than one standard deviation (some slightly down: the validation gains were mostly fitting the one
-  validation set used for tuning). Only the features-only MLP improves clearly, on the public split.
+  validation set used for tuning). Only the features-only MLP improves clearly, on the public split. node2vec
+  doesn't improve either: tuning p, q, the walks and the learning rate picked p = q = 0.25 with a 10× learning rate,
+  and its test accuracy stayed within noise of the default. (Caveat: tuning trials ran at most 20 epochs and the
+  evaluation 40; at 40 epochs the default reaches about the tuned setting's validation accuracy, so the apparent
+  tuning gain was mostly faster training.) node2vec's gap to the GNNs comes from the method, not its settings.
 - **The graph is what helps.** Even tuned, an MLP on the same bag-of-words features stays below every method that
   uses the edges. Correct & Smooth (logistic regression plus two rounds of label
   propagation, no GNN at all) ties the GNNs on the random split.
@@ -140,8 +148,8 @@ redone (see *Changes since the thesis*).
   changes). The README table is generated from `results/cora_summary.csv`, and a test fails if the two disagree.
 - **Environment:** Python 3.12, PyTorch 2.12.1, PyTorch Geometric 2.8.1, pyg-lib 0.7.0, pinned in `uv.lock` for
   macOS (Apple silicon) and Linux. The committed results were produced on a MacBook CPU.
-- **Known limitation:** PyG's `Node2Vec` currently supports only unbiased walks (p = q = 1). A test documents this
-  and will start checking biased walks once PyG supports them.
+- **Biased walks:** PyG's `Node2Vec` samples only unbiased walks (p = q = 1), so p, q ≠ 1 use this repo's walker
+  (`walks.py`, tested against PyG's walks at p = q = 1). A test will notice when PyG supports biased walks itself.
 
 ## Changes since the thesis
 
