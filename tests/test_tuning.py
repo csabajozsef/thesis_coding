@@ -27,3 +27,14 @@ def test_search_space_trains(name):
 def test_unknown_hyperparameter_is_an_error():
     with pytest.raises(ValueError):
         hyperparameters("gcn", {"hiden": 32})
+
+
+def test_node2vec_search_space_includes_default_and_never_exceeds_its_cost():
+    from thesis_embeddings.tuning import NODE2VEC_DEFAULTS, suggest_node2vec
+    study = optuna.create_study(sampler=optuna.samplers.RandomSampler(seed=0))
+    study.enqueue_trial(NODE2VEC_DEFAULTS)
+    first = suggest_node2vec(study.ask())
+    assert first == NODE2VEC_DEFAULTS
+    for _ in range(50):
+        hp = suggest_node2vec(study.ask())
+        assert hp["walks_per_node"] * hp["walk_length"] <= NODE2VEC_DEFAULTS["walks_per_node"] * NODE2VEC_DEFAULTS["walk_length"]

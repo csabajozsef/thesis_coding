@@ -24,3 +24,5 @@ tuning:
   trials: 30                  # including trial 0 = the paper default
   quick_trials: 5
   seed: 0                     # masks and training seed used while tuning; evaluation then uses all seeds
+  node2vec_epochs: 20         # max epochs per node2vec trial (epoch still chosen on validation, every 5)
+  quick_node2vec_epochs: 2

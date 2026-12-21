@@ -106,7 +106,38 @@ def readme_table(summary: pd.DataFrame, source: str = "results/cora_summary.csv"
     return "\n".join([README_START, note, "", *lines, README_END])
 
 
-def replace_block(text: str, block: str) -> str:
-    """Swap the README_START..README_END block in text for block."""
-    start, end = text.index(README_START), text.index(README_END) + len(README_END)
+TUNING_START, TUNING_END = "<!-- cora-tuning:start -->", "<!-- cora-tuning:end -->"
+
+
+def readme_tuning_table(summary: pd.DataFrame, source: str = "results/cora_summary.csv") -> str:
+    """Default vs tuned test accuracy for every supervised model that has `<model>_tuned` rows."""
+    acc = summary[(summary["metric"] == "accuracy") & (summary["classifier"] == "(end-to-end)")].set_index(
+        ["method", "split_scheme"])
+    schemes = [s for s in SCHEME_LABELS if s in set(acc.index.get_level_values(1))]
+    head = "| Model | " + " | ".join(f"{SCHEME_LABELS[s]}: default | tuned" for s in schemes) + " |"
+    lines = [head, "|---" * (1 + 2 * len(schemes)) + "|"]
+    seeds, commits = set(), set()
+
+    def cell(key):
+        if key not in acc.index:
+            return "–"
+        r = acc.loc[key]
+        seeds.add(int(r["n_seeds"]))
+        commits.update(r["git_commits"].split())
+        return f"{r['mean']:.3f} ± {r['std']:.3f}"
+
+    for m, (label, clf) in HEADLINE.items():
+        if clf != "(end-to-end)" or not any((f"{m}_tuned", s) in acc.index for s in schemes):
+            continue
+        lines.append(f"| {label} | " + " | ".join(f"{cell((m, s))} | {cell((f'{m}_tuned', s))}" for s in schemes) + " |")
+    n = f"{min(seeds)} seeds" if len(seeds) == 1 else "seeds per cell vary"
+    note = (f"Test accuracy, mean ± std over {n}. Tuned = best of the same Optuna budget per model, chosen on "
+            f"validation accuracy only (`scripts/tune.py`, configs in `configs/tuned/`). Generated from `{source}` "
+            f"(commits {', '.join(sorted(commits))}) by `scripts/update_readme.py`.")
+    return "\n".join([TUNING_START, note, "", *lines, TUNING_END])
+
+
+def replace_block(text: str, block: str, start_marker: str = README_START, end_marker: str = README_END) -> str:
+    """Swap the start_marker..end_marker block in text for block."""
+    start, end = text.index(start_marker), text.index(end_marker) + len(end_marker)
     return text[:start] + block + text[end:]

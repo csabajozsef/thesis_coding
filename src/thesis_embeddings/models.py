@@ -18,14 +18,23 @@ from torch_geometric.nn import APPNP, GATConv, GCNConv, GraphSAGE, Node2Vec, SGC
 from thesis_embeddings.evaluate import val_accuracy_lr
 from thesis_embeddings.legacy_protocol import NODE2VEC_PARAMS, _unsup_loss
 from thesis_embeddings.utils import set_seed
+from thesis_embeddings.walks import BiasedNode2Vec
 
 
-def node2vec_snapshots(data, seed: int, epochs: int = 40, eval_every: int = 5) -> dict[int, np.ndarray]:
-    """Train PyG Node2Vec (thesis parameters, p = q = 1); return {epoch: embeddings} every ``eval_every`` epochs."""
+def node2vec_snapshots(data, seed: int, epochs: int = 40, eval_every: int = 5,
+                       params: dict | None = None) -> dict[int, np.ndarray]:
+    """Train node2vec (thesis parameters, p = q = 1, unless ``params`` overrides walk_length, context_size,
+    walks_per_node, p, q or lr); return {epoch: embeddings} every ``eval_every`` epochs. Biased walks (p or q != 1)
+    come from ``walks.biased_random_walk``; at p = q = 1 this is exactly PyG's Node2Vec."""
+    params = dict(params or {})
+    lr = params.pop("lr", 0.01)
+    unknown = set(params) - set(NODE2VEC_PARAMS)
+    if unknown:
+        raise ValueError(f"node2vec: unknown parameters {sorted(unknown)}")
     set_seed(seed)
-    model = Node2Vec(data.edge_index, **NODE2VEC_PARAMS)
+    model = BiasedNode2Vec(data.edge_index, **{**NODE2VEC_PARAMS, **params})
     loader = model.loader(batch_size=128, shuffle=True, num_workers=0)
-    optimizer = torch.optim.SparseAdam(list(model.parameters()), lr=0.01)
+    optimizer = torch.optim.SparseAdam(list(model.parameters()), lr=lr)
     snaps = {}
     for epoch in range(1, epochs + 1):
         model.train()

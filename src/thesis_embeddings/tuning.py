@@ -37,8 +37,24 @@ def suggest(trial, name: str) -> dict:
     return hp
 
 
+# node2vec (unsupervised): walk settings, p, q and learning rate; the epoch is chosen on validation as always.
+NODE2VEC_DEFAULTS = dict(walk_length=80, context_size=10, walks_per_node=10, p=1.0, q=1.0, lr=0.01)
+PQ = [0.25, 0.5, 1.0, 2.0, 4.0]
+
+
+def suggest_node2vec(trial) -> dict:
+    return {"walk_length": trial.suggest_categorical("walk_length", [20, 40, 80]),
+            "context_size": trial.suggest_categorical("context_size", [5, 10]),
+            # capped at the default (10): no trial may cost more per epoch than the thesis setting (laptop budget)
+            "walks_per_node": trial.suggest_categorical("walks_per_node", [5, 10]),
+            "p": trial.suggest_categorical("p", PQ), "q": trial.suggest_categorical("q", PQ),
+            "lr": trial.suggest_float("lr", 1e-3, 0.1, log=True)}
+
+
 def defaults(name: str) -> dict:
     """The paper-default configuration in the same keys as ``suggest`` (enqueued as trial 0)."""
+    if name == "node2vec":
+        return dict(NODE2VEC_DEFAULTS)
     return {**SUPERVISED[name][1], **COMMON_DEFAULTS}
 
 

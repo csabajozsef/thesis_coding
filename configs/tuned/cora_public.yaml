@@ -1,0 +1,95 @@
+dataset: Cora
+split_scheme: public
+objective: validation accuracy (test never used)
+models:
+  graphsage_sup:
+    params:
+      lr: 0.09700866535699165
+      weight_decay: 0.0021777943455104413
+      normalize_features: true
+      hidden: 128
+      layers: 2
+      dropout: 0.6366137190355547
+    best_val_accuracy: 0.808
+    default_val_accuracy: 0.778
+    trials: 30
+    best_trial: 25
+    tune_seed: 0
+    run_id: 20261221T175339Z
+    git_commit: ae16125
+  mlp:
+    params:
+      lr: 0.011975042027634381
+      weight_decay: 0.0017480023599615946
+      normalize_features: true
+      hidden: 32
+      layers: 2
+      dropout: 0.6464893918989731
+    best_val_accuracy: 0.638
+    default_val_accuracy: 0.596
+    trials: 30
+    best_trial: 28
+    tune_seed: 0
+    run_id: 20261221T175339Z
+    git_commit: ae16125
+  gcn:
+    params:
+      lr: 0.006053581912717737
+      weight_decay: 0.00023948638394880124
+      normalize_features: false
+      hidden: 256
+      layers: 3
+      dropout: 0.044659583024358795
+    best_val_accuracy: 0.818
+    default_val_accuracy: 0.792
+    trials: 30
+    best_trial: 15
+    tune_seed: 0
+    run_id: 20261221T175339Z
+    git_commit: ae16125
+  gat:
+    params:
+      lr: 0.007919493022389396
+      weight_decay: 0.005882829249114925
+      normalize_features: false
+      hidden: 8
+      heads: 8
+      layers: 3
+      dropout: 0.6667804526770161
+    best_val_accuracy: 0.828
+    default_val_accuracy: 0.806
+    trials: 30
+    best_trial: 24
+    tune_seed: 0
+    run_id: 20261221T175339Z
+    git_commit: ae16125
+  sgc:
+    params:
+      lr: 0.2822995971939439
+      weight_decay: 6.4189777022840445e-06
+      normalize_features: true
+      K: 3
+    best_val_accuracy: 0.81
+    default_val_accuracy: 0.792
+    trials: 30
+    best_trial: 23
+    tune_seed: 0
+    run_id: 20261221T175339Z
+    git_commit: ae16125
+  appnp:
+    params:
+      lr: 0.01221127271775879
+      weight_decay: 0.001493728951631481
+      normalize_features: false
+      hidden: 256
+      layers: 2
+      dropout: 0.6598379719430993
+      K: 10
+      alpha: 0.14337147781342355
+    best_val_accuracy: 0.834
+    default_val_accuracy: 0.816
+    trials: 30
+    best_trial: 19
+    tune_seed: 0
+    run_id: 20261221T175339Z
+    git_commit: ae16125
