@@ -12,13 +12,13 @@ import numpy as np
 from thesis_embeddings.evaluate import evaluate_embeddings
 from thesis_embeddings.features import train_neighbor_label_distribution
 from thesis_embeddings.label_methods import correct_and_smooth, label_propagation
-from thesis_embeddings.models import (graphsage_supervised, graphsage_unsup_snapshots, node2vec_snapshots,
+from thesis_embeddings.models import (SUPERVISED, train_supervised, graphsage_unsup_snapshots, node2vec_snapshots,
                                       select_on_val)
 from thesis_embeddings.splits import make_splits
 from thesis_embeddings.utils import set_seed
 
 METHODS = ["bow", "bow_trainnbr_labels", "node2vec", "graphsage_unsup", "graphsage_sup",
-           "label_propagation", "correct_and_smooth"]
+           "label_propagation", "correct_and_smooth", "mlp", "sgc", "gcn", "gat", "appnp"]
 
 
 def run_cora(data, seed: int, schemes: list[str], methods: list[str] = METHODS, n2v_epochs: int = 40,
@@ -61,11 +61,11 @@ def run_cora(data, seed: int, schemes: list[str], methods: list[str] = METHODS, 
             classify(name, scheme, X, masks, {"selected_epoch": epoch, "max_epochs": max(snaps[name]),
                                               "val_curve_lr": {str(k): round(v, 4) for k, v in curve.items()}},
                      embed_time=times[name])
-        if "graphsage_sup" in methods:
+        for name in (m for m in SUPERVISED if m in methods):
             t0 = time.perf_counter()
-            r = graphsage_supervised(data, masks, seed)
-            emit("graphsage_sup", scheme, "(end-to-end)", r["val_accuracy"], r["accuracy"],
-                 time.perf_counter() - t0, {"selected_epoch": r["selected_epoch"], "epochs_run": r["epochs_run"]})
+            r = train_supervised(name, data, masks, seed)
+            emit(name, scheme, "(end-to-end)", r["val_accuracy"], r["accuracy"], time.perf_counter() - t0,
+                 {"selected_epoch": r["selected_epoch"], "epochs_run": r["epochs_run"], "model": SUPERVISED[name][0]})
         if "label_propagation" in methods:
             t0 = time.perf_counter()
             pred = label_propagation(data.edge_index, data.y, masks["train"]).numpy()
