@@ -20,17 +20,22 @@ The thesis as submitted is tagged [`v1.0-thesis`](https://github.com/csabajozsef
 ![Test accuracy per method and seed on both Cora splits](results/figures/cora_accuracy.png)
 
 <!-- cora-table:start -->
-Test accuracy on Cora, mean ± std over 10 seeds; best per split in bold. Generated from `results/cora_summary.csv` (commit 0e714dc) by `scripts/update_readme.py`.
+Test accuracy on Cora, mean ± std over 10 seeds; best per split in bold. Generated from `results/cora_summary.csv` (commit 0e714dc, 8f653d3) by `scripts/update_readme.py`.
 
 | Method | Public split (140 labels) | Random 60/20/20 |
 |---|---|---|
 | Bag-of-words features | 0.576 ± 0.000 | 0.751 ± 0.011 |
+| MLP on bag-of-words (end-to-end) | 0.572 ± 0.012 | 0.761 ± 0.014 |
 | BoW + training-neighbour label counts | 0.594 ± 0.000 | 0.847 ± 0.021 |
 | Label propagation | 0.713 ± 0.000 | 0.851 ± 0.016 |
 | node2vec embeddings | 0.713 ± 0.009 | 0.807 ± 0.017 |
 | GraphSAGE embeddings (unsupervised) | 0.775 ± 0.011 | 0.832 ± 0.022 |
-| GraphSAGE (supervised, end-to-end) | **0.790 ± 0.006** | 0.881 ± 0.018 |
-| Correct & Smooth (on LR) | 0.782 ± 0.000 | **0.886 ± 0.009** |
+| SGC | 0.817 ± 0.007 | 0.872 ± 0.014 |
+| GCN | 0.803 ± 0.011 | 0.880 ± 0.013 |
+| GAT | 0.813 ± 0.010 | 0.886 ± 0.016 |
+| APPNP | **0.827 ± 0.009** | **0.890 ± 0.013** |
+| GraphSAGE (supervised, end-to-end) | 0.790 ± 0.006 | 0.881 ± 0.018 |
+| Correct & Smooth (on LR) | 0.782 ± 0.000 | 0.886 ± 0.009 |
 <!-- cora-table:end -->
 
 Feature and embedding methods are scored with logistic regression, fixed in advance. The other five classifiers
@@ -40,9 +45,13 @@ Feature and embedding methods are scored with logistic regression, fixed in adva
 
 **TL;DR**
 - **The thesis's ranking holds:** GraphSAGE embeddings beat node2vec, which beats bag-of-words, on both splits.
-- **Classic baselines are as strong as the GNN.** Correct & Smooth (logistic regression on bag-of-words, then two
-  rounds of label propagation over the graph) ties supervised GraphSAGE on the random split (within one standard
-  deviation) and is a close second on the public split.
+- **GraphSAGE is not the strongest model; classic GNNs are.** With few labels (public split), APPNP, SGC, GAT and
+  GCN, all with paper-default settings and untuned, beat supervised GraphSAGE by more than one standard deviation.
+  With many labels (random split), APPNP, GAT, Correct & Smooth, supervised GraphSAGE and GCN are all within one
+  standard deviation of each other.
+- **The graph is what helps.** An MLP on the same bag-of-words features does no better than logistic regression;
+  every method that uses the edges does better. Correct & Smooth (logistic regression plus two rounds of label
+  propagation, no GNN at all) ties the GNNs on the random split.
 - **The thesis's neighbour-label feature leaked test labels.** Rebuilt from training labels only it is valid. With
   many training labels (random split) it lifts bag-of-words to about the level of label propagation; with only 140
   labels it barely helps ([thesis-protocol version: `results/label_leak_fix.md`](results/label_leak_fix.md)).

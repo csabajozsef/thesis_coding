@@ -58,10 +58,15 @@ def summary_markdown(summary: pd.DataFrame, title: str, source: str) -> str:
 # picking each method's best classifier by its test score would be selection on test.
 HEADLINE = {  # method -> (display label, classifier)
     "bow": ("Bag-of-words features", "Logistic Regression"),
+    "mlp": ("MLP on bag-of-words (end-to-end)", "(end-to-end)"),
     "bow_trainnbr_labels": ("BoW + training-neighbour label counts", "Logistic Regression"),
     "label_propagation": ("Label propagation", "(none)"),
     "node2vec": ("node2vec embeddings", "Logistic Regression"),
     "graphsage_unsup": ("GraphSAGE embeddings (unsupervised)", "Logistic Regression"),
+    "sgc": ("SGC", "(end-to-end)"),
+    "gcn": ("GCN", "(end-to-end)"),
+    "gat": ("GAT", "(end-to-end)"),
+    "appnp": ("APPNP", "(end-to-end)"),
     "graphsage_sup": ("GraphSAGE (supervised, end-to-end)", "(end-to-end)"),
     "correct_and_smooth": ("Correct & Smooth (on LR)", "Logistic Regression + C&S"),
 }
