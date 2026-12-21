@@ -93,3 +93,27 @@ models:
     tune_seed: 0
     run_id: 20261221T175339Z
     git_commit: ae16125
+  node2vec:
+    params:
+      walk_length: 80
+      context_size: 10
+      walks_per_node: 10
+      p: 0.25
+      q: 0.25
+      lr: 0.09780694024479929
+    shared_across_schemes: true
+    best_mean_val_accuracy: 0.763129
+    default_mean_val_accuracy: 0.718531
+    per_scheme_at_best:
+      public:
+        val_accuracy: 0.696
+        selected_epoch: 20
+      random_60_20_20:
+        val_accuracy: 0.830258
+        selected_epoch: 15
+    trials: 30
+    max_epochs: 20
+    best_trial: 29
+    tune_seed: 0
+    run_id: 20261221T182201Z
+    git_commit: '1624821'
