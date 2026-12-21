@@ -5,6 +5,7 @@ test is scored once per run. Unsupervised embeddings are trained once per seed a
 """
 from __future__ import annotations
 
+import json
 import time
 
 import numpy as np
@@ -19,10 +20,11 @@ from thesis_embeddings.utils import set_seed
 
 METHODS = ["bow", "bow_trainnbr_labels", "node2vec", "graphsage_unsup", "graphsage_sup",
            "label_propagation", "correct_and_smooth", "mlp", "sgc", "gcn", "gat", "appnp"]
+TUNED = [f"{m}_tuned" for m in SUPERVISED] + ["node2vec_tuned"]          # same models with configs/tuned/cora_<scheme>.yaml (3.2)
 
 
 def run_cora(data, seed: int, schemes: list[str], methods: list[str] = METHODS, n2v_epochs: int = 40,
-             log=print) -> list[dict]:
+             log=print, tuned: dict[str, dict[str, dict]] | None = None) -> list[dict]:
     """Return rows with keys method, classifier, split_scheme, seed, metric, value, runtime_s, params."""
     y = data.y.cpu().numpy()
     num_classes = int(y.max()) + 1
@@ -48,6 +50,7 @@ def run_cora(data, seed: int, schemes: list[str], methods: list[str] = METHODS, 
             times[name] = time.perf_counter() - t0
             log(f"  seed {seed}: {name} trained in {times[name]:.0f}s")
 
+    n2v_tuned_cache = {}                    # one training per distinct tuned config (shared across schemes)
     for scheme in schemes:
         masks = make_splits(data, seed, scheme)
         set_seed(seed)
@@ -56,6 +59,23 @@ def run_cora(data, seed: int, schemes: list[str], methods: list[str] = METHODS, 
         if "bow_trainnbr_labels" in methods:
             nbr = train_neighbor_label_distribution(data.edge_index, data.y, masks["train"], num_classes).numpy()
             classify("bow_trainnbr_labels", scheme, np.hstack([data.x.numpy(), nbr]), masks, {})
+        if "node2vec_tuned" in methods:     # tuned walk settings differ per scheme, so train per scheme
+            hp = ((tuned or {}).get(scheme) or {}).get("node2vec")
+            if hp is None:
+                raise ValueError(f"no tuned config for node2vec on {scheme}: run scripts/tune.py --models node2vec")
+            key = json.dumps(hp, sort_keys=True)
+            if key not in n2v_tuned_cache:
+                t0 = time.perf_counter()
+                n2v_tuned_cache[key] = (node2vec_snapshots(data, seed, epochs=n2v_epochs, params=hp),
+                                        time.perf_counter() - t0)
+                log(f"  seed {seed}: node2vec_tuned trained in {n2v_tuned_cache[key][1]:.0f}s")
+            tuned_snaps, t_emb = n2v_tuned_cache[key]
+            epoch, X, curve = select_on_val(tuned_snaps, y, masks)
+            classify("node2vec_tuned", scheme, X, masks, {"selected_epoch": epoch, "max_epochs": max(tuned_snaps),
+                                                         "hyperparameters": hp,
+                                                         "val_curve_lr": {str(k): round(v, 4) for k, v in curve.items()}},
+                     embed_time=t_emb)
+            set_seed(seed)
         for name in snaps:
             epoch, X, curve = select_on_val(snaps[name], y, masks)
             classify(name, scheme, X, masks, {"selected_epoch": epoch, "max_epochs": max(snaps[name]),
@@ -66,6 +86,14 @@ def run_cora(data, seed: int, schemes: list[str], methods: list[str] = METHODS, 
             r = train_supervised(name, data, masks, seed)
             emit(name, scheme, "(end-to-end)", r["val_accuracy"], r["accuracy"], time.perf_counter() - t0,
                  {"selected_epoch": r["selected_epoch"], "epochs_run": r["epochs_run"], "model": SUPERVISED[name][0]})
+        for name in (m for m in SUPERVISED if f"{m}_tuned" in methods):
+            hp = ((tuned or {}).get(scheme) or {}).get(name)
+            if hp is None:
+                raise ValueError(f"no tuned config for {name} on {scheme}: run scripts/tune.py first")
+            t0 = time.perf_counter()
+            r = train_supervised(name, data, masks, seed, hp)
+            emit(f"{name}_tuned", scheme, "(end-to-end)", r["val_accuracy"], r["accuracy"], time.perf_counter() - t0,
+                 {"selected_epoch": r["selected_epoch"], "epochs_run": r["epochs_run"], "hyperparameters": hp})
         if "label_propagation" in methods:
             t0 = time.perf_counter()
             pred = label_propagation(data.edge_index, data.y, masks["train"]).numpy()

@@ -43,14 +43,34 @@ Feature and embedding methods are scored with logistic regression, fixed in adva
 [`results/cora_summary.md`](results/cora_summary.md); the story notebook
 [`notebooks/01_cora_results.ipynb`](notebooks/01_cora_results.ipynb) plots everything from `results/`.
 
+**Tuned vs default.** Every end-to-end model gets the same tuning budget: 30 Optuna trials per split, chosen on
+validation accuracy only, with trial 0 always the paper default. The tuned settings are then evaluated on all
+10 seeds.
+
+<!-- cora-tuning:start -->
+Test accuracy, mean ± std over 10 seeds. Tuned = best of the same Optuna budget per model, chosen on validation accuracy only (`scripts/tune.py`, configs in `configs/tuned/`). Generated from `results/cora_summary.csv` (commits 0e714dc, 7812fe3, 8f653d3) by `scripts/update_readme.py`.
+
+| Model | Public split (140 labels): default | tuned | Random 60/20/20: default | tuned |
+|---|---|---|---|---|
+| MLP on bag-of-words (end-to-end) | 0.572 ± 0.012 | 0.609 ± 0.014 | 0.761 ± 0.014 | 0.773 ± 0.014 |
+| SGC | 0.817 ± 0.007 | 0.817 ± 0.004 | 0.872 ± 0.014 | 0.878 ± 0.012 |
+| GCN | 0.803 ± 0.011 | 0.811 ± 0.006 | 0.880 ± 0.013 | 0.875 ± 0.018 |
+| GAT | 0.813 ± 0.010 | 0.804 ± 0.015 | 0.886 ± 0.016 | 0.881 ± 0.014 |
+| APPNP | 0.827 ± 0.009 | 0.829 ± 0.009 | 0.890 ± 0.013 | 0.892 ± 0.014 |
+| GraphSAGE (supervised, end-to-end) | 0.790 ± 0.006 | 0.791 ± 0.008 | 0.881 ± 0.018 | 0.884 ± 0.022 |
+<!-- cora-tuning:end -->
+
 **TL;DR**
 - **The thesis's ranking holds:** GraphSAGE embeddings beat node2vec, which beats bag-of-words, on both splits.
 - **GraphSAGE is not the strongest model; classic GNNs are.** With few labels (public split), APPNP, SGC, GAT and
   GCN, all with paper-default settings and untuned, beat supervised GraphSAGE by more than one standard deviation.
   With many labels (random split), APPNP, GAT, Correct & Smooth, supervised GraphSAGE and GCN are all within one
   standard deviation of each other.
-- **The graph is what helps.** An MLP on the same bag-of-words features does no better than logistic regression;
-  every method that uses the edges does better. Correct & Smooth (logistic regression plus two rounds of label
+- **Tuning doesn't change the picture.** With the same 30-trial budget per model, every graph model's test accuracy
+  moved by less than one standard deviation (some slightly down: the validation gains were mostly fitting the one
+  validation set used for tuning). Only the features-only MLP improves clearly, on the public split.
+- **The graph is what helps.** Even tuned, an MLP on the same bag-of-words features stays below every method that
+  uses the edges. Correct & Smooth (logistic regression plus two rounds of label
   propagation, no GNN at all) ties the GNNs on the random split.
 - **The thesis's neighbour-label feature leaked test labels.** Rebuilt from training labels only it is valid. With
   many training labels (random split) it lifts bag-of-words to about the level of label propagation; with only 140

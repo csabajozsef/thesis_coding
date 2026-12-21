@@ -26,3 +26,4 @@ __pycache__/
 # development-only runs (scripts --quick)
 results/*_quick.csv
 results/*_quick.md
+configs/tuned/*_quick.yaml
