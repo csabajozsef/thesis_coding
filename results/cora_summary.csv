@@ -1,4 +1,8 @@
 method,classifier,split_scheme,metric,mean,std,n_seeds,seeds,git_commits
+appnp,(end-to-end),public,accuracy,0.8269,0.0095,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+appnp,(end-to-end),public,val_accuracy,0.8114,0.0065,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+appnp,(end-to-end),random_60_20_20,accuracy,0.8899,0.013,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+appnp,(end-to-end),random_60_20_20,val_accuracy,0.9007,0.0071,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 bow,Decision Tree,public,accuracy,0.4992,0.0038,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 bow,Decision Tree,public,val_accuracy,0.4916,0.0111,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 bow,Decision Tree,random_60_20_20,accuracy,0.6384,0.0147,10,0 1 2 3 4 5 6 7 8 9,0e714dc
@@ -59,6 +63,14 @@ correct_and_smooth,Logistic Regression + C&S,public,accuracy,0.782,0.0,10,0 1 2 
 correct_and_smooth,Logistic Regression + C&S,public,val_accuracy,0.774,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 correct_and_smooth,Logistic Regression + C&S,random_60_20_20,accuracy,0.8865,0.009,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 correct_and_smooth,Logistic Regression + C&S,random_60_20_20,val_accuracy,0.8884,0.0057,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+gat,(end-to-end),public,accuracy,0.8129,0.0099,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+gat,(end-to-end),public,val_accuracy,0.802,0.0126,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+gat,(end-to-end),random_60_20_20,accuracy,0.8862,0.0163,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+gat,(end-to-end),random_60_20_20,val_accuracy,0.8948,0.0087,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+gcn,(end-to-end),public,accuracy,0.8027,0.0106,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+gcn,(end-to-end),public,val_accuracy,0.7896,0.0077,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+gcn,(end-to-end),random_60_20_20,accuracy,0.8803,0.0133,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+gcn,(end-to-end),random_60_20_20,val_accuracy,0.8941,0.0082,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 graphsage_sup,(end-to-end),public,accuracy,0.7897,0.0064,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 graphsage_sup,(end-to-end),public,val_accuracy,0.7794,0.0044,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 graphsage_sup,(end-to-end),random_60_20_20,accuracy,0.881,0.0185,10,0 1 2 3 4 5 6 7 8 9,0e714dc
@@ -95,6 +107,10 @@ label_propagation,(none),public,accuracy,0.713,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714d
 label_propagation,(none),public,val_accuracy,0.694,0.0,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 label_propagation,(none),random_60_20_20,accuracy,0.8511,0.0164,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 label_propagation,(none),random_60_20_20,val_accuracy,0.8483,0.0117,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+mlp,(end-to-end),public,accuracy,0.5719,0.0119,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+mlp,(end-to-end),public,val_accuracy,0.5934,0.0053,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+mlp,(end-to-end),random_60_20_20,accuracy,0.7613,0.0139,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+mlp,(end-to-end),random_60_20_20,val_accuracy,0.7806,0.0117,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 node2vec,Decision Tree,public,accuracy,0.4076,0.029,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 node2vec,Decision Tree,public,val_accuracy,0.4018,0.0244,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 node2vec,Decision Tree,random_60_20_20,accuracy,0.6035,0.0216,10,0 1 2 3 4 5 6 7 8 9,0e714dc
@@ -123,3 +139,7 @@ node2vec,SVM,public,accuracy,0.7157,0.011,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 node2vec,SVM,public,val_accuracy,0.7074,0.014,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 node2vec,SVM,random_60_20_20,accuracy,0.8149,0.0154,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 node2vec,SVM,random_60_20_20,val_accuracy,0.8162,0.0152,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+sgc,(end-to-end),public,accuracy,0.8167,0.0073,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+sgc,(end-to-end),public,val_accuracy,0.7918,0.0011,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+sgc,(end-to-end),random_60_20_20,accuracy,0.8723,0.0138,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+sgc,(end-to-end),random_60_20_20,val_accuracy,0.8843,0.0087,10,0 1 2 3 4 5 6 7 8 9,8f653d3
