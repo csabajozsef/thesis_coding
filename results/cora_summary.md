@@ -4,7 +4,8 @@ Generated from `results/cora_runs.csv` by `scripts/run_cora.py` (or `--summary-o
 
 | Method | Classifier | public | random_60_20_20 |
 |---|---|---|---|
-| appnp | (end-to-end) | **0.827 ± 0.009 (n=10)** | **0.890 ± 0.013 (n=10)** |
+| appnp | (end-to-end) | 0.827 ± 0.009 (n=10) | 0.890 ± 0.013 (n=10) |
+| appnp_tuned | (end-to-end) | **0.829 ± 0.009 (n=10)** | **0.892 ± 0.014 (n=10)** |
 | bow | Decision Tree | 0.499 ± 0.004 (n=10) | 0.638 ± 0.015 (n=10) |
 | bow | Gradient Boosting | 0.535 ± 0.007 (n=10) | 0.736 ± 0.013 (n=10) |
 | bow | KNN | 0.251 ± 0.000 (n=10) | 0.457 ± 0.020 (n=10) |
@@ -21,8 +22,11 @@ Generated from `results/cora_runs.csv` by `scripts/run_cora.py` (or `--summary-o
 | bow_trainnbr_labels | SVM | 0.581 ± 0.000 (n=10) | 0.844 ± 0.018 (n=10) |
 | correct_and_smooth | Logistic Regression + C&S | 0.782 ± 0.000 (n=10) | 0.886 ± 0.009 (n=10) |
 | gat | (end-to-end) | 0.813 ± 0.010 (n=10) | 0.886 ± 0.016 (n=10) |
+| gat_tuned | (end-to-end) | 0.804 ± 0.015 (n=10) | 0.881 ± 0.014 (n=10) |
 | gcn | (end-to-end) | 0.803 ± 0.011 (n=10) | 0.880 ± 0.013 (n=10) |
+| gcn_tuned | (end-to-end) | 0.811 ± 0.006 (n=10) | 0.875 ± 0.018 (n=10) |
 | graphsage_sup | (end-to-end) | 0.790 ± 0.006 (n=10) | 0.881 ± 0.018 (n=10) |
+| graphsage_sup_tuned | (end-to-end) | 0.791 ± 0.008 (n=10) | 0.884 ± 0.022 (n=10) |
 | graphsage_unsup | Decision Tree | 0.573 ± 0.048 (n=10) | 0.748 ± 0.019 (n=10) |
 | graphsage_unsup | Gradient Boosting | 0.694 ± 0.030 (n=10) | 0.838 ± 0.017 (n=10) |
 | graphsage_unsup | KNN | 0.732 ± 0.023 (n=10) | 0.839 ± 0.017 (n=10) |
@@ -32,6 +36,7 @@ Generated from `results/cora_runs.csv` by `scripts/run_cora.py` (or `--summary-o
 | graphsage_unsup | SVM | 0.788 ± 0.012 (n=10) | 0.857 ± 0.016 (n=10) |
 | label_propagation | (none) | 0.713 ± 0.000 (n=10) | 0.851 ± 0.016 (n=10) |
 | mlp | (end-to-end) | 0.572 ± 0.012 (n=10) | 0.761 ± 0.014 (n=10) |
+| mlp_tuned | (end-to-end) | 0.609 ± 0.014 (n=10) | 0.773 ± 0.014 (n=10) |
 | node2vec | Decision Tree | 0.408 ± 0.029 (n=10) | 0.604 ± 0.022 (n=10) |
 | node2vec | Gradient Boosting | 0.564 ± 0.024 (n=10) | 0.811 ± 0.013 (n=10) |
 | node2vec | KNN | 0.545 ± 0.032 (n=10) | 0.792 ± 0.010 (n=10) |
@@ -40,3 +45,4 @@ Generated from `results/cora_runs.csv` by `scripts/run_cora.py` (or `--summary-o
 | node2vec | Random Forest | 0.667 ± 0.011 (n=10) | 0.826 ± 0.015 (n=10) |
 | node2vec | SVM | 0.716 ± 0.011 (n=10) | 0.815 ± 0.015 (n=10) |
 | sgc | (end-to-end) | 0.817 ± 0.007 (n=10) | 0.872 ± 0.014 (n=10) |
+| sgc_tuned | (end-to-end) | 0.817 ± 0.004 (n=10) | 0.878 ± 0.012 (n=10) |

@@ -3,6 +3,10 @@ appnp,(end-to-end),public,accuracy,0.8269,0.0095,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 appnp,(end-to-end),public,val_accuracy,0.8114,0.0065,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 appnp,(end-to-end),random_60_20_20,accuracy,0.8899,0.013,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 appnp,(end-to-end),random_60_20_20,val_accuracy,0.9007,0.0071,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+appnp_tuned,(end-to-end),public,accuracy,0.8287,0.0085,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+appnp_tuned,(end-to-end),public,val_accuracy,0.8158,0.0086,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+appnp_tuned,(end-to-end),random_60_20_20,accuracy,0.8923,0.0138,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+appnp_tuned,(end-to-end),random_60_20_20,val_accuracy,0.9026,0.0071,10,0 1 2 3 4 5 6 7 8 9,7812fe3
 bow,Decision Tree,public,accuracy,0.4992,0.0038,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 bow,Decision Tree,public,val_accuracy,0.4916,0.0111,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 bow,Decision Tree,random_60_20_20,accuracy,0.6384,0.0147,10,0 1 2 3 4 5 6 7 8 9,0e714dc
@@ -67,14 +71,26 @@ gat,(end-to-end),public,accuracy,0.8129,0.0099,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 gat,(end-to-end),public,val_accuracy,0.802,0.0126,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 gat,(end-to-end),random_60_20_20,accuracy,0.8862,0.0163,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 gat,(end-to-end),random_60_20_20,val_accuracy,0.8948,0.0087,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+gat_tuned,(end-to-end),public,accuracy,0.8042,0.0146,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+gat_tuned,(end-to-end),public,val_accuracy,0.811,0.0094,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+gat_tuned,(end-to-end),random_60_20_20,accuracy,0.8812,0.0144,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+gat_tuned,(end-to-end),random_60_20_20,val_accuracy,0.897,0.008,10,0 1 2 3 4 5 6 7 8 9,7812fe3
 gcn,(end-to-end),public,accuracy,0.8027,0.0106,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 gcn,(end-to-end),public,val_accuracy,0.7896,0.0077,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 gcn,(end-to-end),random_60_20_20,accuracy,0.8803,0.0133,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 gcn,(end-to-end),random_60_20_20,val_accuracy,0.8941,0.0082,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+gcn_tuned,(end-to-end),public,accuracy,0.8109,0.0059,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+gcn_tuned,(end-to-end),public,val_accuracy,0.8026,0.0075,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+gcn_tuned,(end-to-end),random_60_20_20,accuracy,0.8755,0.0181,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+gcn_tuned,(end-to-end),random_60_20_20,val_accuracy,0.8875,0.0101,10,0 1 2 3 4 5 6 7 8 9,7812fe3
 graphsage_sup,(end-to-end),public,accuracy,0.7897,0.0064,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 graphsage_sup,(end-to-end),public,val_accuracy,0.7794,0.0044,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 graphsage_sup,(end-to-end),random_60_20_20,accuracy,0.881,0.0185,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 graphsage_sup,(end-to-end),random_60_20_20,val_accuracy,0.8934,0.009,10,0 1 2 3 4 5 6 7 8 9,0e714dc
+graphsage_sup_tuned,(end-to-end),public,accuracy,0.7911,0.0083,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+graphsage_sup_tuned,(end-to-end),public,val_accuracy,0.796,0.0068,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+graphsage_sup_tuned,(end-to-end),random_60_20_20,accuracy,0.8838,0.0216,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+graphsage_sup_tuned,(end-to-end),random_60_20_20,val_accuracy,0.8946,0.0073,10,0 1 2 3 4 5 6 7 8 9,7812fe3
 graphsage_unsup,Decision Tree,public,accuracy,0.5728,0.0476,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 graphsage_unsup,Decision Tree,public,val_accuracy,0.5522,0.0443,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 graphsage_unsup,Decision Tree,random_60_20_20,accuracy,0.7482,0.0187,10,0 1 2 3 4 5 6 7 8 9,0e714dc
@@ -111,6 +127,10 @@ mlp,(end-to-end),public,accuracy,0.5719,0.0119,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 mlp,(end-to-end),public,val_accuracy,0.5934,0.0053,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 mlp,(end-to-end),random_60_20_20,accuracy,0.7613,0.0139,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 mlp,(end-to-end),random_60_20_20,val_accuracy,0.7806,0.0117,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+mlp_tuned,(end-to-end),public,accuracy,0.6094,0.0137,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+mlp_tuned,(end-to-end),public,val_accuracy,0.6244,0.0105,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+mlp_tuned,(end-to-end),random_60_20_20,accuracy,0.7732,0.0144,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+mlp_tuned,(end-to-end),random_60_20_20,val_accuracy,0.7893,0.0144,10,0 1 2 3 4 5 6 7 8 9,7812fe3
 node2vec,Decision Tree,public,accuracy,0.4076,0.029,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 node2vec,Decision Tree,public,val_accuracy,0.4018,0.0244,10,0 1 2 3 4 5 6 7 8 9,0e714dc
 node2vec,Decision Tree,random_60_20_20,accuracy,0.6035,0.0216,10,0 1 2 3 4 5 6 7 8 9,0e714dc
@@ -143,3 +163,7 @@ sgc,(end-to-end),public,accuracy,0.8167,0.0073,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 sgc,(end-to-end),public,val_accuracy,0.7918,0.0011,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 sgc,(end-to-end),random_60_20_20,accuracy,0.8723,0.0138,10,0 1 2 3 4 5 6 7 8 9,8f653d3
 sgc,(end-to-end),random_60_20_20,val_accuracy,0.8843,0.0087,10,0 1 2 3 4 5 6 7 8 9,8f653d3
+sgc_tuned,(end-to-end),public,accuracy,0.8165,0.0035,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+sgc_tuned,(end-to-end),public,val_accuracy,0.8062,0.0018,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+sgc_tuned,(end-to-end),random_60_20_20,accuracy,0.878,0.0124,10,0 1 2 3 4 5 6 7 8 9,7812fe3
+sgc_tuned,(end-to-end),random_60_20_20,val_accuracy,0.8871,0.0082,10,0 1 2 3 4 5 6 7 8 9,7812fe3
