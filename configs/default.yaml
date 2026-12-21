@@ -18,3 +18,9 @@ split_schemes: [public, random_60_20_20]
 cora:
   node2vec_epochs: 40         # thesis value; validation often picks the last epoch (roadmap 3.2)
   quick_node2vec_epochs: 10
+
+# Hyperparameter tuning (roadmap 3.2, scripts/tune.py): same budget for every model, validation accuracy only.
+tuning:
+  trials: 30                  # including trial 0 = the paper default
+  quick_trials: 5
+  seed: 0                     # masks and training seed used while tuning; evaluation then uses all seeds
