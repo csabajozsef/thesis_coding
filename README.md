@@ -20,7 +20,7 @@ The thesis as submitted is tagged [`v1.0-thesis`](https://github.com/csabajozsef
 ![Test accuracy per method and seed on both Cora splits](results/figures/cora_accuracy.png)
 
 <!-- cora-table:start -->
-Test accuracy on Cora, mean ± std over 10 seeds; best per split in bold. Generated from `results/cora_summary.csv` (commit 0e714dc, 8f653d3) by `scripts/update_readme.py`.
+Test accuracy on Cora, mean ± std over 10 seeds; best per split in bold. Generated from `results/cora_summary.csv` (commit 0e714dc, 8f653d3, b029dbd) by `scripts/update_readme.py`.
 
 | Method | Public split (140 labels) | Random 60/20/20 |
 |---|---|---|
@@ -29,7 +29,9 @@ Test accuracy on Cora, mean ± std over 10 seeds; best per split in bold. Genera
 | BoW + training-neighbour label counts | 0.594 ± 0.000 | 0.847 ± 0.021 |
 | Label propagation | 0.713 ± 0.000 | 0.851 ± 0.016 |
 | node2vec embeddings | 0.713 ± 0.009 | 0.807 ± 0.017 |
-| GraphSAGE embeddings (unsupervised) | 0.775 ± 0.011 | 0.832 ± 0.022 |
+| GraphSAGE embeddings (unsupervised, thesis 1-hop loss) | 0.775 ± 0.011 | 0.832 ± 0.022 |
+| GraphSAGE embeddings (paper loss, full-batch) | 0.775 ± 0.012 | 0.822 ± 0.015 |
+| GraphSAGE embeddings (paper loss, sampled 25/10) | 0.764 ± 0.014 | 0.823 ± 0.018 |
 | SGC | 0.817 ± 0.007 | 0.872 ± 0.014 |
 | GCN | 0.803 ± 0.011 | 0.880 ± 0.013 |
 | GAT | 0.813 ± 0.010 | 0.886 ± 0.016 |
@@ -77,6 +79,9 @@ Test accuracy, mean ± std over 10 seeds. Tuned = best of the same Optuna budget
   and its test accuracy stayed within noise of the default. (Caveat: tuning trials ran at most 20 epochs and the
   evaluation 40; at 40 epochs the default reaches about the tuned setting's validation accuracy, so the apparent
   tuning gain was mostly faster training.) node2vec's gap to the GNNs comes from the method, not its settings.
+- **The thesis's simplified GraphSAGE loss was fine.** The thesis code trained unsupervised GraphSAGE on 1-hop
+  edges; the paper's loss (random-walk co-occurrence positives, degree-weighted negatives), trained full-batch or
+  with neighbour sampling (fan-outs 25/10), gives the same accuracy within one standard deviation.
 - **The graph is what helps.** Even tuned, an MLP on the same bag-of-words features stays below every method that
   uses the edges. Correct & Smooth (logistic regression plus two rounds of label
   propagation, no GNN at all) ties the GNNs on the random split.

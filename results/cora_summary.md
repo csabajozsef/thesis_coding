@@ -34,6 +34,20 @@ Generated from `results/cora_runs.csv` by `scripts/run_cora.py` (or `--summary-o
 | graphsage_unsup | MLP | 0.766 ± 0.017 (n=10) | 0.860 ± 0.021 (n=10) |
 | graphsage_unsup | Random Forest | 0.768 ± 0.018 (n=10) | 0.862 ± 0.020 (n=10) |
 | graphsage_unsup | SVM | 0.788 ± 0.012 (n=10) | 0.857 ± 0.016 (n=10) |
+| graphsage_unsup_rw | Decision Tree | 0.599 ± 0.032 (n=10) | 0.775 ± 0.018 (n=10) |
+| graphsage_unsup_rw | Gradient Boosting | 0.698 ± 0.024 (n=10) | 0.841 ± 0.013 (n=10) |
+| graphsage_unsup_rw | KNN | 0.716 ± 0.018 (n=10) | 0.840 ± 0.017 (n=10) |
+| graphsage_unsup_rw | Logistic Regression | 0.775 ± 0.012 (n=10) | 0.822 ± 0.015 (n=10) |
+| graphsage_unsup_rw | MLP | 0.765 ± 0.008 (n=10) | 0.858 ± 0.019 (n=10) |
+| graphsage_unsup_rw | Random Forest | 0.777 ± 0.014 (n=10) | 0.863 ± 0.015 (n=10) |
+| graphsage_unsup_rw | SVM | 0.791 ± 0.010 (n=10) | 0.851 ± 0.016 (n=10) |
+| graphsage_unsup_rw_sampled | Decision Tree | 0.554 ± 0.045 (n=10) | 0.731 ± 0.015 (n=10) |
+| graphsage_unsup_rw_sampled | Gradient Boosting | 0.675 ± 0.025 (n=10) | 0.829 ± 0.018 (n=10) |
+| graphsage_unsup_rw_sampled | KNN | 0.692 ± 0.019 (n=10) | 0.830 ± 0.013 (n=10) |
+| graphsage_unsup_rw_sampled | Logistic Regression | 0.764 ± 0.014 (n=10) | 0.823 ± 0.018 (n=10) |
+| graphsage_unsup_rw_sampled | MLP | 0.752 ± 0.013 (n=10) | 0.844 ± 0.018 (n=10) |
+| graphsage_unsup_rw_sampled | Random Forest | 0.751 ± 0.018 (n=10) | 0.851 ± 0.018 (n=10) |
+| graphsage_unsup_rw_sampled | SVM | 0.776 ± 0.010 (n=10) | 0.847 ± 0.017 (n=10) |
 | label_propagation | (none) | 0.713 ± 0.000 (n=10) | 0.851 ± 0.016 (n=10) |
 | mlp | (end-to-end) | 0.572 ± 0.012 (n=10) | 0.761 ± 0.014 (n=10) |
 | mlp_tuned | (end-to-end) | 0.609 ± 0.014 (n=10) | 0.773 ± 0.014 (n=10) |
