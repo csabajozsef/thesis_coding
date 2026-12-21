@@ -46,3 +46,14 @@ def test_q_changes_walks_in_the_expected_direction():
 def test_default_keeps_pyg_sampler():
     m = BiasedNode2Vec(KarateClub()[0].edge_index, embedding_dim=8, walk_length=20, context_size=5)
     assert m.random_walk_fn is not biased_random_walk
+
+
+def test_graphsage_walk_pairs_are_walk_cooccurrences():
+    from thesis_embeddings.models import walk_pairs
+    ei = KarateClub()[0].edge_index
+    torch.manual_seed(0)
+    u, v = walk_pairs(ei, 34, walk_length=1)          # one step: every pair must be an edge
+    edges = set(map(tuple, ei.t().tolist()))
+    assert all((a, b) in edges for a, b in zip(u.tolist(), v.tolist()))
+    u, v = walk_pairs(ei, 34, walk_length=5)
+    assert (u != v).all() and u.numel() <= 34 * 5

@@ -13,12 +13,15 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from torch import Tensor
+from torch_geometric.loader import NeighborLoader
 from torch_geometric.nn import APPNP, GATConv, GCNConv, GraphSAGE, Node2Vec, SGConv
+from torch_geometric.utils import degree, sort_edge_index
+from torch_geometric.utils.sparse import index2ptr
 
 from thesis_embeddings.evaluate import val_accuracy_lr
 from thesis_embeddings.legacy_protocol import NODE2VEC_PARAMS, _unsup_loss
 from thesis_embeddings.utils import set_seed
-from thesis_embeddings.walks import BiasedNode2Vec
+from thesis_embeddings.walks import BiasedNode2Vec, biased_random_walk
 
 
 def node2vec_snapshots(data, seed: int, epochs: int = 40, eval_every: int = 5,
@@ -58,6 +61,69 @@ def graphsage_unsup_snapshots(data, seed: int, epochs: int = 99, eval_every: int
         optimizer.zero_grad()
         _unsup_loss(enc(data.x, data.edge_index), data.edge_index).backward()
         optimizer.step()
+        if epoch % eval_every == 0 or epoch == epochs:
+            enc.eval()
+            with torch.no_grad():
+                snaps[epoch] = enc(data.x, data.edge_index).cpu().numpy()
+    return snaps
+
+
+def walk_pairs(edge_index: Tensor, num_nodes: int, walk_length: int = 5, walks_per_node: int = 1) -> Tensor:
+    """Positive pairs as in the GraphSAGE paper: (start node, node it reaches) along short uniform random walks.
+    Returns [2, P]; pairs of a node with itself are dropped."""
+    row, col = sort_edge_index(edge_index, num_nodes=num_nodes)
+    rowptr = index2ptr(row, num_nodes)
+    start = torch.arange(num_nodes).repeat(walks_per_node)
+    walks = biased_random_walk(rowptr, col, start, walk_length)          # p = q = 1: uniform
+    u = start.repeat_interleave(walk_length)
+    v = walks[:, 1:].reshape(-1)
+    keep = u != v
+    return torch.stack([u[keep], v[keep]])
+
+
+def _paper_unsup_loss(z_u: Tensor, z_v: Tensor, z_neg: Tensor) -> Tensor:
+    """-log sigma(z_u . z_v) - mean over negatives of log sigma(-z_u . z_n) (Hamilton et al. 2017, eq. 1)."""
+    pos = -F.logsigmoid((z_u * z_v).sum(-1)).mean()
+    num_neg = z_neg.size(0) // z_u.size(0)
+    neg = -F.logsigmoid(-(z_u.repeat_interleave(num_neg, 0) * z_neg).sum(-1)).mean()
+    return pos + neg
+
+
+def graphsage_unsup_rw_snapshots(data, seed: int, epochs: int = 99, eval_every: int = 3, sampled: bool = False,
+                                 num_neg: int = 5, batch_size: int = 512,
+                                 fanouts: tuple[int, int] = (25, 10)) -> dict[int, np.ndarray]:
+    """Unsupervised GraphSAGE with the paper's loss: random-walk co-occurrence positives (fresh walks of length 5,
+    one per node, every epoch) and negatives drawn with probability proportional to degree^0.75. Same encoder,
+    optimiser, epochs and number of negatives as the thesis version, so only the loss differs.
+
+    sampled=False: full-batch (one step per epoch). sampled=True: mini-batches of positive pairs, each node's
+    computation graph sampled by NeighborLoader with the paper's fan-outs. Snapshots always use the full graph."""
+    set_seed(seed)
+    n = data.num_nodes
+    enc = GraphSAGE(data.num_features, hidden_channels=64, num_layers=2, out_channels=32, dropout=0.5, aggr="mean")
+    optimizer = torch.optim.Adam(enc.parameters(), lr=0.005)
+    neg_dist = degree(data.edge_index[0], n).clamp(min=1) ** 0.75
+    loader = NeighborLoader(data, num_neighbors=list(fanouts), batch_size=batch_size) if sampled else None
+    snaps = {}
+    for epoch in range(1, epochs + 1):
+        enc.train()
+        pairs = walk_pairs(data.edge_index, n)
+        if not sampled:
+            optimizer.zero_grad()
+            z = enc(data.x, data.edge_index)
+            neg = torch.multinomial(neg_dist, pairs.size(1) * num_neg, replacement=True)
+            _paper_unsup_loss(z[pairs[0]], z[pairs[1]], z[neg]).backward()
+            optimizer.step()
+        else:
+            for chunk in pairs[:, torch.randperm(pairs.size(1))].split(batch_size, dim=1):
+                neg = torch.multinomial(neg_dist, chunk.size(1) * num_neg, replacement=True)
+                nodes, inv = torch.cat([chunk[0], chunk[1], neg]).unique(return_inverse=True)
+                sub = loader(nodes)                           # input nodes come first, in the given order
+                z = enc(sub.x, sub.edge_index)[: nodes.numel()][inv]
+                k = chunk.size(1)
+                optimizer.zero_grad()
+                _paper_unsup_loss(z[:k], z[k:2 * k], z[2 * k:]).backward()
+                optimizer.step()
         if epoch % eval_every == 0 or epoch == epochs:
             enc.eval()
             with torch.no_grad():
