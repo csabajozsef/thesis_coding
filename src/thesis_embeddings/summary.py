@@ -110,9 +110,9 @@ TUNING_START, TUNING_END = "<!-- cora-tuning:start -->", "<!-- cora-tuning:end -
 
 
 def readme_tuning_table(summary: pd.DataFrame, source: str = "results/cora_summary.csv") -> str:
-    """Default vs tuned test accuracy for every supervised model that has `<model>_tuned` rows."""
-    acc = summary[(summary["metric"] == "accuracy") & (summary["classifier"] == "(end-to-end)")].set_index(
-        ["method", "split_scheme"])
+    """Default vs tuned test accuracy for every HEADLINE method that has `<method>_tuned` rows (scored with the
+    method's fixed headline classifier, e.g. logistic regression for node2vec)."""
+    acc = summary[summary["metric"] == "accuracy"].set_index(["method", "split_scheme", "classifier"])
     schemes = [s for s in SCHEME_LABELS if s in set(acc.index.get_level_values(1))]
     head = "| Model | " + " | ".join(f"{SCHEME_LABELS[s]}: default | tuned" for s in schemes) + " |"
     lines = [head, "|---" * (1 + 2 * len(schemes)) + "|"]
@@ -127,9 +127,10 @@ def readme_tuning_table(summary: pd.DataFrame, source: str = "results/cora_summa
         return f"{r['mean']:.3f} ± {r['std']:.3f}"
 
     for m, (label, clf) in HEADLINE.items():
-        if clf != "(end-to-end)" or not any((f"{m}_tuned", s) in acc.index for s in schemes):
+        if not any((f"{m}_tuned", s, clf) in acc.index for s in schemes):
             continue
-        lines.append(f"| {label} | " + " | ".join(f"{cell((m, s))} | {cell((f'{m}_tuned', s))}" for s in schemes) + " |")
+        lines.append(f"| {label} | " + " | ".join(f"{cell((m, s, clf))} | {cell((f'{m}_tuned', s, clf))}"
+                                                  for s in schemes) + " |")
     n = f"{min(seeds)} seeds" if len(seeds) == 1 else "seeds per cell vary"
     note = (f"Test accuracy, mean ± std over {n}. Tuned = best of the same Optuna budget per model, chosen on "
             f"validation accuracy only (`scripts/tune.py`, configs in `configs/tuned/`). Generated from `{source}` "

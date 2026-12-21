@@ -45,7 +45,10 @@ Feature and embedding methods are scored with logistic regression, fixed in adva
 
 **Tuned vs default.** Every end-to-end model gets the same tuning budget: 30 Optuna trials per split, chosen on
 validation accuracy only, with trial 0 always the paper default. The tuned settings are then evaluated on all
-10 seeds.
+10 seeds. node2vec never sees labels, so it gets one setting for both splits (mean validation accuracy over the two;
+walks per node capped at the thesis value, so no trial costs more than the original). Its embeddings are scored with
+logistic regression, as in the main table. p and q ≠ 1 use this repo's biased walker (`walks.py`), because PyG's
+`Node2Vec` only samples unbiased walks.
 
 <!-- cora-tuning:start -->
 Test accuracy, mean ± std over 10 seeds. Tuned = best of the same Optuna budget per model, chosen on validation accuracy only (`scripts/tune.py`, configs in `configs/tuned/`). Generated from `results/cora_summary.csv` (commits 0e714dc, 7812fe3, 8f653d3) by `scripts/update_readme.py`.
