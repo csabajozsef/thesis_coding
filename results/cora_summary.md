@@ -58,6 +58,20 @@ Generated from `results/cora_runs.csv` by `scripts/run_cora.py` (or `--summary-o
 | node2vec | MLP | 0.693 ± 0.008 (n=10) | 0.816 ± 0.022 (n=10) |
 | node2vec | Random Forest | 0.667 ± 0.011 (n=10) | 0.826 ± 0.015 (n=10) |
 | node2vec | SVM | 0.716 ± 0.011 (n=10) | 0.815 ± 0.015 (n=10) |
+| node2vec_pecanpy_precomp | Decision Tree | 0.460 ± 0.018 (n=10) | 0.707 ± 0.017 (n=10) |
+| node2vec_pecanpy_precomp | Gradient Boosting | 0.601 ± 0.036 (n=10) | 0.818 ± 0.017 (n=10) |
+| node2vec_pecanpy_precomp | KNN | 0.670 ± 0.011 (n=10) | 0.812 ± 0.017 (n=10) |
+| node2vec_pecanpy_precomp | Logistic Regression | 0.710 ± 0.018 (n=10) | 0.828 ± 0.019 (n=10) |
+| node2vec_pecanpy_precomp | MLP | 0.690 ± 0.023 (n=10) | 0.835 ± 0.019 (n=10) |
+| node2vec_pecanpy_precomp | Random Forest | 0.705 ± 0.014 (n=10) | 0.852 ± 0.017 (n=10) |
+| node2vec_pecanpy_precomp | SVM | 0.742 ± 0.007 (n=10) | 0.840 ± 0.015 (n=10) |
+| node2vec_pecanpy_sparseotf | Decision Tree | 0.485 ± 0.019 (n=10) | 0.698 ± 0.023 (n=10) |
+| node2vec_pecanpy_sparseotf | Gradient Boosting | 0.593 ± 0.023 (n=10) | 0.824 ± 0.021 (n=10) |
+| node2vec_pecanpy_sparseotf | KNN | 0.666 ± 0.013 (n=10) | 0.812 ± 0.014 (n=10) |
+| node2vec_pecanpy_sparseotf | Logistic Regression | 0.705 ± 0.009 (n=10) | 0.823 ± 0.014 (n=10) |
+| node2vec_pecanpy_sparseotf | MLP | 0.688 ± 0.013 (n=10) | 0.832 ± 0.019 (n=10) |
+| node2vec_pecanpy_sparseotf | Random Forest | 0.706 ± 0.014 (n=10) | 0.856 ± 0.019 (n=10) |
+| node2vec_pecanpy_sparseotf | SVM | 0.736 ± 0.005 (n=10) | 0.838 ± 0.013 (n=10) |
 | node2vec_tuned | Decision Tree | 0.399 ± 0.046 (n=10) | 0.594 ± 0.015 (n=10) |
 | node2vec_tuned | Gradient Boosting | 0.555 ± 0.026 (n=10) | 0.790 ± 0.016 (n=10) |
 | node2vec_tuned | KNN | 0.594 ± 0.020 (n=10) | 0.808 ± 0.016 (n=10) |

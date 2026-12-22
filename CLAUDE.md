@@ -92,6 +92,8 @@ uv run python scripts/run_cora.py [--quick] [--seeds 0 1] [--schemes public]   #
 uv run python scripts/update_readme.py         # README results table from results/cora_summary.csv (a test checks it)
 uv run python scripts/tune.py [--quick] [--models node2vec]   # 3.2: Optuna tuning on validation -> configs/tuned/
 uv run python scripts/run_scaling.py [--quick] [--summary-only] # 3.4: ER runtime study -> results/runtime*.csv/.md (~50 min)
+uv sync --project envs/pecanpy                  # separate PecanPy env (numpy<2), needed by run_pecanpy.py
+uv run python scripts/run_pecanpy.py [--quick]  # 3.5: PecanPy vs ours, timing + Cora accuracy (~25 min AC, ~55 battery)
 ```
 
 Notebooks: pick the `.venv` Python as the Jupyter kernel (ipykernel is in the dev group). Legacy notebooks import
@@ -116,8 +118,11 @@ In code, never hard-code paths or seeds: use `thesis_embeddings.paths` (`data_di
 - **Reproducibility needs 1 torch thread:** with more CPU threads, full-batch GraphSAGE training is not
   bit-reproducible (same seed, different embeddings; verified 2026-12-20). node2vec is deterministic either way and
   no slower on 1 thread. Scripts default to `--threads 1`; `tests/test_determinism.py` guards it.
-- PecanPy is **not installed**: it imports `nptyping`, which breaks on NumPy 2 (`np.bool8`). Decide at roadmap item
-  3.5 (or sooner if biased walks are needed): a separate small environment, a NumPy<2 constraint, or own walker.
+- PecanPy lives in a **separate uv project, `envs/pecanpy`** (numpy<2, because its dependency `nptyping` breaks on
+  NumPy 2). Only `scripts/pecanpy_embed.py` runs there, as a subprocess of `scripts/run_pecanpy.py`; it must not
+  import `thesis_embeddings`.
+- **Timing runs: check the power state.** macOS Low Power Mode (on battery) roughly halves single-thread speed.
+  `thesis_embeddings.utils.power_state()` is recorded in timing rows; compare absolute times only within one run.
 - I work on a **MacBook (macOS, zsh terminal)**, CPU only. Install CLI tools with Homebrew. Check the PyG install
   docs for macOS support of `pyg-lib` before pinning; if a wheel is missing for my Python/PyTorch combination, say so
   and propose the nearest working combination rather than building from source. Don't rely on Apple's MPS GPU backend
