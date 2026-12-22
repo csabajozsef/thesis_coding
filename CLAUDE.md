@@ -90,6 +90,8 @@ uv run python scripts/run_label_leak_fix.py     # 1.4: leak-free neighbour label
 uv run python scripts/run_cora.py [--quick] [--seeds 0 1] [--schemes public]   # fair protocol, 10 seeds (~80 min)
                               #   -> results/cora_runs.csv + cora_summary.csv/.md (--summary-only to just re-summarise)
 uv run python scripts/update_readme.py         # README results table from results/cora_summary.csv (a test checks it)
+uv run python scripts/tune.py [--quick] [--models node2vec]   # 3.2: Optuna tuning on validation -> configs/tuned/
+uv run python scripts/run_scaling.py [--quick] [--summary-only] # 3.4: ER runtime study -> results/runtime*.csv/.md (~50 min)
 ```
 
 Notebooks: pick the `.venv` Python as the Jupyter kernel (ipykernel is in the dev group). Legacy notebooks import
@@ -108,9 +110,9 @@ In code, never hard-code paths or seeds: use `thesis_embeddings.paths` (`data_di
   `[tool.uv] find-links`. On Linux (CI) torch comes from the PyTorch CPU index. Re-check PyG's install docs before
   bumping torch.
 - **Biased walks: PyG `Node2Vec` does NOT support p, q ≠ 1** (verified 2026-12-20): in PyG 2.8.1 it only uses
-  pyg-lib, which raises `Uniform sampling required for now`; torch-cluster has no wheel for torch 2.12. Use PyG
-  `Node2Vec` only with p = q = 1. For biased walks use PecanPy or a hand-written walker. Roadmap item 2.3 keeps a
-  test that flips when this changes.
+  pyg-lib, which raises `Uniform sampling required for now`; torch-cluster has no wheel for torch 2.12. For p, q ≠ 1
+  use `thesis_embeddings.walks.BiasedNode2Vec` (own rejection-sampling walker, added in 3.2; PyG's sampler is kept
+  at p = q = 1). `tests/test_smoke.py` keeps an xfail test that flips when PyG supports it.
 - **Reproducibility needs 1 torch thread:** with more CPU threads, full-batch GraphSAGE training is not
   bit-reproducible (same seed, different embeddings; verified 2026-12-20). node2vec is deterministic either way and
   no slower on 1 thread. Scripts default to `--threads 1`; `tests/test_determinism.py` guards it.

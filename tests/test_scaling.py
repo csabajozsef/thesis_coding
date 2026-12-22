@@ -1,0 +1,24 @@
+"""Roadmap 3.4: the ER generator hits the requested average degree, and slope fitting recovers known exponents."""
+import numpy as np
+
+from thesis_embeddings.scaling import er_graph, loglog_slope, time_graphsage, time_node2vec
+
+
+def test_er_graph_average_degree_and_symmetry():
+    n, c = 5000, 10
+    ei = er_graph(n, c / n, seed=0)
+    assert abs(ei.size(1) / n - c) < 0.5                     # both directions stored: |E_directed| / n ~ c
+    pairs = set(map(tuple, ei.t().tolist()))
+    assert all((b, a) in pairs for a, b in list(pairs)[:1000])
+
+
+def test_loglog_slope_recovers_exponent():
+    x = np.array([1e2, 1e3, 1e4, 1e5])
+    assert abs(loglog_slope(x, 3 * x) - 1) < 1e-9
+    assert abs(loglog_slope(x, 0.5 * x ** 2) - 2) < 1e-9
+
+
+def test_timers_return_one_value_per_repeat():
+    ei = er_graph(200, 5 / 200, seed=0)
+    t = {**time_graphsage(ei, 200, repeats=2, warmup=1, feature_dim=8), **time_node2vec(ei, 200, repeats=2, warmup=0)}
+    assert all(len(v) == 2 and min(v) >= 0 for v in t.values())
