@@ -93,7 +93,9 @@ Test accuracy, mean ± std over 10 seeds. Tuned = best of the same Optuna budget
 
 ![Runtime per phase on Erdős–Rényi graphs, log-log](results/figures/runtime_scaling.png)
 
-Medians of 5 repeats after a warm-up, one CPU thread, each phase timed separately; slopes in
+Medians of 5 repeats after a warm-up, one CPU thread, each phase timed separately. The slopes are the result; the
+absolute seconds depend on the machine (this run was most likely on battery in macOS Low Power Mode, which roughly
+halves single-thread speed; timing rows now record the power state). Slopes in
 [`results/runtime_slopes.md`](results/runtime_slopes.md), plots in
 [`notebooks/02_runtime_scaling.ipynb`](notebooks/02_runtime_scaling.ipynb).
 - **At fixed average degree, both methods are linear in the number of nodes.** A node2vec epoch is dominated by
@@ -104,6 +106,18 @@ Medians of 5 repeats after a warm-up, one CPU thread, each phase timed separatel
   fixed amount of walking per node. Full-batch GraphSAGE's cost follows the number of edges.
 - **This explains the thesis's runtime figure.** With p = 0.1 fixed, edges grow like n², so full-batch GraphSAGE
   looked roughly quadratic in n, while node2vec's "linear in n" was genuine (it ignores density).
+
+### node2vec implementations: PecanPy vs PyG
+
+Same walks (10 per node, length 80), window and dimension, one thread; numbers in
+[`results/pecanpy_summary.md`](results/pecanpy_summary.md).
+- **Per epoch, the two are close.** One PecanPy epoch (walks + one gensim Word2Vec pass) is slightly faster than
+  one PyG `Node2Vec` epoch. Skip-gram training dominates both; PecanPy's walk generation is slower than PyG's.
+- **The real difference is how many epochs are needed.** PecanPy's reference setup trains a single Word2Vec epoch
+  and matches this repo's 40-epoch node2vec on Cora: same accuracy on the public split, slightly higher on the
+  random split. This repo's node2vec usually picked its last epoch on validation, so it was still learning.
+- Biased walks (p = 0.5, q = 2) cost PecanPy almost nothing extra, and this repo a few seconds per epoch (its own
+  walker runs batch by batch inside the training loop). PecanPy's SparseOTF mode needs no preprocessing.
 
 ## Quick start
 
@@ -160,6 +174,11 @@ plus label propagation and Correct & Smooth. `uv run python scripts/run_label_le
 `uv run python scripts/run_scaling.py` → `results/runtime.csv` (every repeat), `results/runtime_summary.csv`
 (median, IQR) and [`results/runtime_slopes.md`](results/runtime_slopes.md). The thesis version is in
 `legacy/experiment_two/`.
+
+**PecanPy comparison.** `uv sync --project envs/pecanpy` (a separate environment: PecanPy needs NumPy < 2), then
+`uv run python scripts/run_pecanpy.py` → `results/pecanpy_timing.csv`, PecanPy rows in `results/cora_runs.csv` and
+[`results/pecanpy_summary.md`](results/pecanpy_summary.md). It replaces the unfinished
+`legacy/experiment_two/time_pecanpy.ipynb`.
 
 ## Reproducibility
 

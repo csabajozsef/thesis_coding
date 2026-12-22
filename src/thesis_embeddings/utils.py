@@ -201,7 +201,8 @@ def add_louvain_community_labels(graph: nx.Graph) -> nx.Graph:
 
 def power_state() -> str:
     """macOS power source and Low Power Mode, e.g. "battery, low power mode on" (timing depends on it: Low Power
-    Mode made CPU work ~2.5x slower, verified 2026-12-22). "unknown" elsewhere."""
+    Mode roughly halves single-thread speed on this MacBook: a node2vec epoch at n = 10^4 took ~38 s in development
+    and ~80 s in the 3.4 run, which was most likely on battery). "unknown" elsewhere."""
     import subprocess
     try:
         batt = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True, timeout=5).stdout
