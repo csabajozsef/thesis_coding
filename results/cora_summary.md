@@ -13,6 +13,22 @@ Generated from `results/cora_runs.csv` by `scripts/run_cora.py` (or `--summary-o
 | bow | MLP | 0.507 ± 0.011 (n=10) | 0.745 ± 0.009 (n=10) |
 | bow | Random Forest | 0.569 ± 0.007 (n=10) | 0.747 ± 0.012 (n=10) |
 | bow | SVM | 0.560 ± 0.000 (n=10) | 0.715 ± 0.016 (n=10) |
+| bow_dgi | Decision Tree | 0.498 ± 0.042 (n=10) | 0.702 ± 0.025 (n=10) |
+| bow_dgi | Gradient Boosting | 0.626 ± 0.041 (n=10) | 0.857 ± 0.015 (n=10) |
+| bow_dgi | KNN | 0.393 ± 0.052 (n=10) | 0.480 ± 0.050 (n=10) |
+| bow_dgi | Logistic Regression | 0.784 ± 0.007 (n=10) | 0.846 ± 0.012 (n=10) |
+| bow_dgi | MLP | 0.727 ± 0.027 (n=10) | 0.830 ± 0.018 (n=10) |
+| bow_dgi | Random Forest | 0.787 ± 0.011 (n=10) | 0.860 ± 0.018 (n=10) |
+| bow_dgi | SVM | 0.752 ± 0.014 (n=10) | 0.801 ± 0.018 (n=10) |
+| bow_node2vec | Decision Tree | 0.412 ± 0.038 (n=10) | 0.662 ± 0.023 (n=10) |
+| bow_node2vec | Gradient Boosting | 0.609 ± 0.018 (n=10) | 0.837 ± 0.014 (n=10) |
+| bow_node2vec | KNN | 0.240 ± 0.018 (n=10) | 0.412 ± 0.043 (n=10) |
+| bow_node2vec | Logistic Regression | 0.681 ± 0.010 (n=10) | 0.823 ± 0.013 (n=10) |
+| bow_node2vec | MLP | 0.561 ± 0.008 (n=10) | 0.785 ± 0.017 (n=10) |
+| bow_node2vec | Random Forest | 0.689 ± 0.011 (n=10) | 0.834 ± 0.013 (n=10) |
+| bow_node2vec | SVM | 0.552 ± 0.022 (n=10) | 0.709 ± 0.019 (n=10) |
+| bow_node2vec_gcn | (end-to-end) | 0.786 ± 0.014 (n=10) | 0.873 ± 0.019 (n=10) |
+| bow_node2vec_mlp | (end-to-end) | 0.677 ± 0.021 (n=10) | 0.826 ± 0.017 (n=10) |
 | bow_trainnbr_labels | Decision Tree | 0.488 ± 0.009 (n=10) | 0.770 ± 0.022 (n=10) |
 | bow_trainnbr_labels | Gradient Boosting | 0.525 ± 0.007 (n=10) | 0.843 ± 0.017 (n=10) |
 | bow_trainnbr_labels | KNN | 0.248 ± 0.000 (n=10) | 0.688 ± 0.024 (n=10) |
