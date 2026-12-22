@@ -97,6 +97,8 @@ uv run python scripts/run_pecanpy.py [--quick]  # 3.5: PecanPy vs ours, timing +
 uv run python scripts/run_bfs_dfs.py [--quick] [--summary-only]  # 3.6: BFS vs DFS on SBM vs role graphs (~30 min)
 uv run python scripts/run_heterophily.py [--quick] [--datasets ...]  # 3.7: roman-empire, amazon-ratings, Cora (~90 min)
 uv run python scripts/run_property_map.py [--quick] [--sweeps ...]   # 3.9: one property at a time (~35 min)
+uv run python scripts/export_site_data.py [--tables-only]  # 4.1: site/data/*.json (+ projector TSVs); ~20 min, tables: seconds
+                              #   re-run --tables-only after any results/ change (tests/test_site_data.py checks it)
 ```
 
 Notebooks: pick the `.venv` Python as the Jupyter kernel (ipykernel is in the dev group). Legacy notebooks import
