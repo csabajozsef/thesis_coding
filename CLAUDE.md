@@ -72,7 +72,8 @@ results/                 CSV/JSON outputs (committed)
 notebooks/               story notebooks that read results/
 legacy/                  original thesis notebooks, moved here unchanged except import fixes
 tests/                   pytest
-docs/                    THESIS_MAP.md, ROADMAP.md, and the GitHub Pages site (later)
+docs/                    THESIS_MAP.md, ROADMAP.md, DECISIONS.md, report.md (public since 2026-12-22)
+site/                    GitHub Pages site (static HTML + site/data/*.json)
 ```
 
 ## Commands

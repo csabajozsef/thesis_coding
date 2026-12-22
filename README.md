@@ -12,6 +12,11 @@ Mathematics BSc thesis into a reproducible research repo.**
 **Interactive site:** <https://csabajozsef.github.io/thesis_coding/>: a p/q random-walk demo, a Cora embedding
 explorer, and charts for every experiment below.
 
+**Full write-up:** [`docs/report.md`](docs/report.md): each thesis conclusion checked under the fair protocol,
+the answers to the thesis's open questions, and the limitations. How the upgrade was planned and done:
+[`docs/ROADMAP.md`](docs/ROADMAP.md) (plan and session log), [`docs/DECISIONS.md`](docs/DECISIONS.md) (decision log),
+[`docs/THESIS_MAP.md`](docs/THESIS_MAP.md) (map of the original repo).
+
 The thesis ([PDF, Hungarian](/Full%20thesis%20-%20Gráfbeágyazások%20és%20alkalmazásaik.pdf);
 [one-page English summary](/Thesis%20summary%20(English).pdf)) compared a *shallow* embedding (node2vec: random
 walks + skip-gram, structure only) with a *deep* one (GraphSAGE: a graph neural network that also reads node
@@ -236,6 +241,8 @@ results/                 committed CSV/Markdown outputs and figures
 notebooks/               story notebooks: read results/, never train
 legacy/                  the original thesis notebooks (import and path fixes only)
 tests/                   pytest, run by CI on every pull request
+site/                    the GitHub Pages site (static; reads site/data/*.json exported from results/)
+docs/                    report.md (write-up), ROADMAP.md, DECISIONS.md, THESIS_MAP.md
 ```
 
 ## Experiments
