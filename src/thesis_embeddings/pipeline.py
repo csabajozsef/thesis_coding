@@ -13,14 +13,14 @@ import numpy as np
 from thesis_embeddings.evaluate import evaluate_embeddings
 from thesis_embeddings.features import train_neighbor_label_distribution
 from thesis_embeddings.label_methods import correct_and_smooth, label_propagation
-from thesis_embeddings.models import (SUPERVISED, graphsage_unsup_rw_snapshots, graphsage_unsup_snapshots,
+from thesis_embeddings.models import (SUPERVISED, dgi_snapshots, graphsage_unsup_rw_snapshots, graphsage_unsup_snapshots,
                                       node2vec_snapshots, select_on_val, train_supervised)
 from thesis_embeddings.splits import make_splits
 from thesis_embeddings.utils import set_seed
 
 METHODS = ["bow", "bow_trainnbr_labels", "node2vec", "graphsage_unsup", "graphsage_sup",
            "label_propagation", "correct_and_smooth", "mlp", "sgc", "gcn", "gat", "appnp",
-           "graphsage_unsup_rw", "graphsage_unsup_rw_sampled"]
+           "graphsage_unsup_rw", "graphsage_unsup_rw_sampled", "dgi"]
 TUNED = [f"{m}_tuned" for m in SUPERVISED] + ["node2vec_tuned"]          # same models with configs/tuned/cora_<scheme>.yaml (3.2)
 
 
@@ -47,7 +47,8 @@ def run_cora(data, seed: int, schemes: list[str], methods: list[str] = METHODS, 
                      ("graphsage_unsup", lambda: graphsage_unsup_snapshots(data, seed)),
                      ("graphsage_unsup_rw", lambda: graphsage_unsup_rw_snapshots(data, seed)),
                      ("graphsage_unsup_rw_sampled",     # ~27 updates per epoch: fewer epochs, a snapshot every epoch
-                      lambda: graphsage_unsup_rw_snapshots(data, seed, epochs=30, eval_every=1, sampled=True))):
+                      lambda: graphsage_unsup_rw_snapshots(data, seed, epochs=30, eval_every=1, sampled=True)),
+                     ("dgi", lambda: dgi_snapshots(data, seed))):
         if name in methods:
             t0 = time.perf_counter()
             snaps[name] = fn()

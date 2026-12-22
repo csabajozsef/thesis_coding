@@ -68,6 +68,40 @@ def graphsage_unsup_snapshots(data, seed: int, epochs: int = 99, eval_every: int
     return snaps
 
 
+def dgi_snapshots(data, seed: int, epochs: int = 300, eval_every: int = 10, hidden: int = 512,
+                  lr: float = 0.001) -> dict[int, np.ndarray]:
+    """Deep Graph Infomax (Velickovic et al., ICLR 2019) with the paper's transductive setup: a 1-layer GCN encoder
+    with ``hidden`` units and PReLU, summary = sigmoid of the mean node embedding, corruption = shuffled feature rows,
+    Adam at ``lr``, full batch. Snapshots every ``eval_every`` epochs; the epoch is chosen on validation by the
+    caller (the paper early-stops on the training loss instead)."""
+    from torch_geometric.nn import DeepGraphInfomax, GCNConv
+
+    class Encoder(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.conv, self.act = GCNConv(data.num_features, hidden), torch.nn.PReLU(hidden)
+
+        def forward(self, x, edge_index):
+            return self.act(self.conv(x, edge_index))
+
+    set_seed(seed)
+    model = DeepGraphInfomax(hidden, encoder=Encoder(), summary=lambda z, *a, **k: torch.sigmoid(z.mean(dim=0)),
+                             corruption=lambda x, edge_index: (x[torch.randperm(x.size(0))], edge_index))
+    optimizer = torch.optim.Adam(model.parameters(), lr=lr)
+    snaps = {}
+    for epoch in range(1, epochs + 1):
+        model.train()
+        optimizer.zero_grad()
+        pos, neg, summary = model(data.x, data.edge_index)
+        model.loss(pos, neg, summary).backward()
+        optimizer.step()
+        if epoch % eval_every == 0 or epoch == epochs:
+            model.eval()
+            with torch.no_grad():
+                snaps[epoch] = model(data.x, data.edge_index)[0].cpu().numpy()
+    return snaps
+
+
 def walk_pairs(edge_index: Tensor, num_nodes: int, walk_length: int = 5, walks_per_node: int = 1) -> Tensor:
     """Positive pairs as in the GraphSAGE paper: (start node, node it reaches) along short uniform random walks.
     Returns [2, P]; pairs of a node with itself are dropped."""

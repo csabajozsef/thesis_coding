@@ -65,6 +65,7 @@ HEADLINE = {  # method -> (display label, classifier)
     "graphsage_unsup": ("GraphSAGE embeddings (unsupervised, thesis 1-hop loss)", "Logistic Regression"),
     "graphsage_unsup_rw": ("GraphSAGE embeddings (paper loss, full-batch)", "Logistic Regression"),
     "graphsage_unsup_rw_sampled": ("GraphSAGE embeddings (paper loss, sampled 25/10)", "Logistic Regression"),
+    "dgi": ("Deep Graph Infomax embeddings (self-supervised)", "Logistic Regression"),
     "sgc": ("SGC", "(end-to-end)"),
     "gcn": ("GCN", "(end-to-end)"),
     "gat": ("GAT", "(end-to-end)"),
