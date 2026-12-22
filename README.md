@@ -119,6 +119,30 @@ Same walks (10 per node, length 80), window and dimension, one thread; numbers i
 - Biased walks (p = 0.5, q = 2) cost PecanPy almost nothing extra, and this repo a few seconds per epoch (its own
   walker runs batch by batch inside the training loop). PecanPy's SparseOTF mode needs no preprocessing.
 
+## BFS vs DFS: which graph property decides?
+
+The thesis left this question open. node2vec's q parameter makes walks stay near the start node (q > 1,
+BFS-like) or move outward (q < 1, DFS-like). The node2vec paper links the first to nodes with similar *roles* and
+the second to nodes in the same *community*. This experiment tests both on synthetic graphs:
+- **community labels:** stochastic block models at four homophily levels;
+- **role labels:** house, fan and star shapes on a cycle, a version with random extra edges, and barbells.
+
+![Balanced accuracy, graph × method](results/figures/bfs_dfs_heatmap.png)
+
+10 seeds, balanced accuracy (chance = 1 / number of classes); numbers in
+[`results/bfs_dfs_summary.md`](results/bfs_dfs_summary.md), plots in
+[`notebooks/03_bfs_dfs.ipynb`](notebooks/03_bfs_dfs.ipynb).
+- **What decides is whether labels follow proximity or position, not q.** On community graphs node2vec works at
+  every q, and its accuracy is set by homophily: near perfect at high homophily, close to chance at the lowest
+  level. The three q values stay within one standard deviation of each other at every level.
+- **On role graphs node2vec fails at every q**: close to chance, far below the role methods, while structural features and GraphWave classify
+  roles well (GraphWave perfectly on the unperturbed graphs, and best with random extra edges too). This holds
+  even for the barbells, whose role labels are fairly homophilous: nodes with the same role sit in different
+  components, and walks never connect them.
+- **BFS-like walks did not capture structural equivalence here.** With a window of 10 on walks of length 80, both
+  settings see roughly the same neighbourhood. A much smaller window might separate them; that was not tested,
+  and neither were tuning or struc2vec (no maintained package runs on NumPy 2).
+
 ## Quick start
 
 ```bash
@@ -179,6 +203,11 @@ plus label propagation and Correct & Smooth. `uv run python scripts/run_label_le
 `uv run python scripts/run_pecanpy.py` → `results/pecanpy_timing.csv`, PecanPy rows in `results/cora_runs.csv` and
 [`results/pecanpy_summary.md`](results/pecanpy_summary.md). It replaces the unfinished
 `legacy/experiment_two/time_pecanpy.ipynb`.
+
+**BFS vs DFS.** `uv run python scripts/run_bfs_dfs.py` (~30 min) → `results/bfs_dfs_runs.csv` and
+[`results/bfs_dfs_summary.md`](results/bfs_dfs_summary.md). Graph generators are in
+`src/thesis_embeddings/synthetic.py`, GraphWave and structural features in `structural.py`, and node2vec
+(own walker + gensim skip-gram) in `walks.py`.
 
 ## Reproducibility
 
