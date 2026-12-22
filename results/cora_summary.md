@@ -21,6 +21,13 @@ Generated from `results/cora_runs.csv` by `scripts/run_cora.py` (or `--summary-o
 | bow_trainnbr_labels | Random Forest | 0.591 ± 0.009 (n=10) | 0.857 ± 0.014 (n=10) |
 | bow_trainnbr_labels | SVM | 0.581 ± 0.000 (n=10) | 0.844 ± 0.018 (n=10) |
 | correct_and_smooth | Logistic Regression + C&S | 0.782 ± 0.000 (n=10) | 0.886 ± 0.009 (n=10) |
+| dgi | Decision Tree | 0.495 ± 0.039 (n=10) | 0.706 ± 0.025 (n=10) |
+| dgi | Gradient Boosting | 0.643 ± 0.037 (n=10) | 0.854 ± 0.015 (n=10) |
+| dgi | KNN | 0.639 ± 0.023 (n=10) | 0.823 ± 0.013 (n=10) |
+| dgi | Logistic Regression | 0.822 ± 0.006 (n=10) | 0.866 ± 0.010 (n=10) |
+| dgi | MLP | 0.805 ± 0.005 (n=10) | 0.857 ± 0.015 (n=10) |
+| dgi | Random Forest | 0.796 ± 0.010 (n=10) | 0.861 ± 0.016 (n=10) |
+| dgi | SVM | 0.820 ± 0.006 (n=10) | 0.873 ± 0.011 (n=10) |
 | gat | (end-to-end) | 0.813 ± 0.010 (n=10) | 0.886 ± 0.016 (n=10) |
 | gat_tuned | (end-to-end) | 0.804 ± 0.015 (n=10) | 0.881 ± 0.014 (n=10) |
 | gcn | (end-to-end) | 0.803 ± 0.011 (n=10) | 0.880 ± 0.013 (n=10) |

@@ -17,3 +17,18 @@ def test_graphsage_training_is_reproducible_with_one_thread():
     finally:
         torch.set_num_threads(old)
     assert np.array_equal(a, b)
+
+
+def test_dgi_snapshots_reproducible():
+    """3.8: same seed, same DGI embeddings (one torch thread, as the scripts use)."""
+    import numpy as np
+    import torch
+    from torch_geometric.data import Data
+    from thesis_embeddings.models import dgi_snapshots
+    torch.set_num_threads(1)
+    g = torch.Generator().manual_seed(0)
+    ei = torch.randint(0, 30, (2, 80), generator=g)
+    data = Data(x=torch.rand(30, 12, generator=g), edge_index=torch.cat([ei, ei.flip(0)], 1), num_nodes=30)
+    a, b = dgi_snapshots(data, 3, epochs=4, eval_every=2, hidden=8), dgi_snapshots(data, 3, epochs=4, eval_every=2, hidden=8)
+    assert sorted(a) == [2, 4] and a[4].shape == (30, 8)
+    assert all(np.array_equal(a[k], b[k]) for k in a)
