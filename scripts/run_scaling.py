@@ -17,7 +17,7 @@ from thesis_embeddings.config import load_config
 from thesis_embeddings.paths import results_dir
 from thesis_embeddings.results import git_commit, new_run_id
 from thesis_embeddings.scaling import PHASES, er_graph, loglog_slope, time_graphsage, time_node2vec
-from thesis_embeddings.utils import set_seed
+from thesis_embeddings.utils import power_state, set_seed
 
 GROUP = ["experiment", "n", "avg_degree", "p", "num_edges", "phase"]
 
@@ -88,6 +88,7 @@ def main() -> None:
         torch.set_num_threads(args.threads)
         repeats = s["quick_repeats" if args.quick else "repeats"]
         run_id, commit = new_run_id(), git_commit()
+        power = power_state()
         print(f"scaling run {run_id} at {commit}: {repeats} repeats + {s['warmup']} warm-up, "
               f"{args.threads} thread(s)", flush=True)
         for exp, n, p, with_n2v in grid(cfg, args.quick):
@@ -98,7 +99,7 @@ def main() -> None:
                 times.update(time_node2vec(ei, n, repeats, s["warmup"]))
             rows = [{"run_id": run_id, "experiment": exp, "n": n, "avg_degree": round(ei.size(1) / n, 3) if exp != "fixed_degree" else round(p * n, 3),
                      "p": p, "num_edges": ei.size(1) // 2, "phase": phase, "repeat": i, "seconds": round(t, 5),
-                     "torch_threads": args.threads, "git_commit": commit}
+                     "torch_threads": args.threads, "power": power, "git_commit": commit}
                     for phase, ts in times.items() for i, t in enumerate(ts)]
             pd.DataFrame(rows).to_csv(raw_csv, mode="a", header=not raw_csv.exists(), index=False)
             med = {ph: np.median(ts) for ph, ts in times.items()}

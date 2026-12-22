@@ -197,3 +197,18 @@ def add_louvain_community_labels(graph: nx.Graph) -> nx.Graph:
 
     nx.set_node_attributes(graph, node_to_comm, 'y')
     return graph
+
+
+def power_state() -> str:
+    """macOS power source and Low Power Mode, e.g. "battery, low power mode on" (timing depends on it: Low Power
+    Mode made CPU work ~2.5x slower, verified 2026-12-22). "unknown" elsewhere."""
+    import subprocess
+    try:
+        batt = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True, timeout=5).stdout
+        conf = subprocess.run(["pmset", "-g"], capture_output=True, text=True, timeout=5).stdout
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+    source = "battery" if "Battery Power" in batt else ("AC" if "AC Power" in batt else "unknown source")
+    low = next((line.split()[-1] for line in conf.splitlines() if "lowpowermode" in line), None)
+    return f"{source}, low power mode {'on' if low == '1' else 'off' if low == '0' else 'unknown'}"
+

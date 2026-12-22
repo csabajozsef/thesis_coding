@@ -1,0 +1,16 @@
+# Separate environment for PecanPy (roadmap 3.5): PecanPy needs nptyping, which requires numpy < 2, while the main
+# project is on NumPy 2. Used only by scripts/pecanpy_embed.py, which does not import thesis_embeddings.
+#   uv run --project envs/pecanpy python scripts/pecanpy_embed.py ...
+[project]
+name = "pecanpy-env"
+version = "0.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pecanpy==2.0.9",
+    "numpy<2",
+    "gensim>=4.3",
+    "pandas",
+]
+
+[tool.uv]
+package = false
