@@ -15,7 +15,7 @@ dependencies = [
     "scikit-learn",
     "networkx",
     "pandas",
-    "gensim",
+    "gensim>=4.4",
     # pecanpy is left out on purpose: it imports nptyping, which breaks on NumPy 2 (np.bool8 was removed).
     # Nothing needs it before roadmap item 3.5; decide there (separate small env, or a NumPy<2 constraint).
     "optuna",

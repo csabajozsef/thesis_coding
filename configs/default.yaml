@@ -46,3 +46,16 @@ scaling:
     p: 0.1
     n: [100, 300, 1000, 3000]
   slope_min_n: 1000           # fit slopes on n >= this (small graphs are dominated by fixed overhead)
+
+# Roadmap 3.6: BFS vs DFS on community- vs role-labelled synthetic graphs (scripts/run_bfs_dfs.py).
+# node2vec = own walker + gensim skip-gram (src/thesis_embeddings/walks.py: node2vec_gensim), fixed reference
+# setup, no tuning. Graphs: thesis_embeddings.synthetic.graph_suite.
+bfs_dfs:
+  p: 1.0
+  qs: [0.25, 1.0, 4.0]
+  dim: 64
+  walks_per_node: 10
+  walk_length: 80
+  window: 10
+  w2v_epochs: 5
+  split_scheme: random_60_20_20

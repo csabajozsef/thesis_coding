@@ -59,3 +59,29 @@ class BiasedNode2Vec(Node2Vec):
         self.p, self.q = p, q
         if p != 1.0 or q != 1.0:
             self.random_walk_fn = biased_random_walk
+
+
+def node2vec_gensim(edge_index: Tensor, num_nodes: int, p: float, q: float, seed: int, dim: int = 64,
+                    walks_per_node: int = 10, walk_length: int = 80, window: int = 10, epochs: int = 1):
+    """node2vec as in the original paper and PecanPy: walks from ``biased_random_walk`` (all at once), then gensim
+    skip-gram with negative sampling. One thread, deterministic for a given seed (gensim's per-word init hash is
+    replaced by a stable one, so PYTHONHASHSEED does not matter). Returns a float32 array [num_nodes, dim]."""
+    import zlib
+
+    import numpy as np
+    from gensim.models import Word2Vec
+    from torch_geometric.utils import sort_edge_index
+
+    from .utils import set_seed
+
+    set_seed(seed)
+    row, col = sort_edge_index(edge_index, num_nodes=num_nodes)
+    rowptr = torch.zeros(num_nodes + 1, dtype=torch.long)
+    rowptr[1:] = torch.bincount(row, minlength=num_nodes).cumsum(0)
+    start = torch.arange(num_nodes).repeat(walks_per_node)
+    start = start[torch.randperm(start.numel())]
+    walks = biased_random_walk(rowptr, col, start, walk_length, p, q).tolist()
+    sentences = [[str(v) for v in w] for w in walks]
+    model = Word2Vec(sentences, vector_size=dim, window=window, sg=1, negative=5, min_count=0, workers=1,
+                     epochs=epochs, seed=seed, hashfxn=lambda s: zlib.crc32(s.encode()))
+    return np.stack([model.wv[str(v)] for v in range(num_nodes)]).astype(np.float32)
