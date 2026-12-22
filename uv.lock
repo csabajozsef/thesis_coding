@@ -1062,7 +1062,7 @@ legacy = [
 
 [package.metadata]
 requires-dist = [
-    { name = "gensim" },
+    { name = "gensim", specifier = ">=4.4" },
     { name = "matplotlib" },
     { name = "networkx" },
     { name = "numpy" },
