@@ -20,7 +20,7 @@ The thesis as submitted is tagged [`v1.0-thesis`](https://github.com/csabajozsef
 ![Test accuracy per method and seed on both Cora splits](results/figures/cora_accuracy.png)
 
 <!-- cora-table:start -->
-Test accuracy on Cora, mean ± std over 10 seeds; best per split in bold. Generated from `results/cora_summary.csv` (commit 0e714dc, 704a2f3, 8f653d3, b029dbd) by `scripts/update_readme.py`.
+Test accuracy on Cora, mean ± std over 10 seeds; best per split in bold. Generated from `results/cora_summary.csv` (commit 0e714dc, 704a2f3, 8f653d3, b029dbd, e35bd60) by `scripts/update_readme.py`.
 
 | Method | Public split (140 labels) | Random 60/20/20 |
 |---|---|---|
@@ -33,6 +33,10 @@ Test accuracy on Cora, mean ± std over 10 seeds; best per split in bold. Genera
 | GraphSAGE embeddings (paper loss, full-batch) | 0.775 ± 0.012 | 0.822 ± 0.015 |
 | GraphSAGE embeddings (paper loss, sampled 25/10) | 0.764 ± 0.014 | 0.823 ± 0.018 |
 | Deep Graph Infomax embeddings (self-supervised) | 0.822 ± 0.006 | 0.866 ± 0.010 |
+| Bag-of-words ‖ node2vec (concatenated) | 0.681 ± 0.010 | 0.823 ± 0.013 |
+| MLP on bag-of-words ‖ node2vec | 0.677 ± 0.021 | 0.826 ± 0.017 |
+| GCN on bag-of-words ‖ node2vec | 0.786 ± 0.014 | 0.873 ± 0.019 |
+| Bag-of-words ‖ DGI (concatenated) | 0.784 ± 0.007 | 0.846 ± 0.012 |
 | SGC | 0.817 ± 0.007 | 0.872 ± 0.014 |
 | GCN | 0.803 ± 0.011 | 0.880 ± 0.013 |
 | GAT | 0.813 ± 0.010 | 0.886 ± 0.016 |
@@ -83,6 +87,12 @@ Test accuracy, mean ± std over 10 seeds. Tuned = best of the same Optuna budget
 - **The thesis's simplified GraphSAGE loss was fine.** The thesis code trained unsupervised GraphSAGE on 1-hop
   edges; the paper's loss (random-walk co-occurrence positives, degree-weighted negatives), trained full-batch or
   with neighbour sampling (fan-outs 25/10), gives the same accuracy within one standard deviation.
+- **Gluing structure onto text helps less than expected.** Concatenating node2vec embeddings with the
+  bag-of-words features (each part standardised) always beats bag-of-words alone, and beats node2vec alone by about
+  one standard deviation with many labels. With only 140 labels, though, the concatenation is clearly *worse* than
+  node2vec alone: the 1,433 word features swamp the 128 embedding dimensions. Methods that already combine both
+  gain nothing from it: GCN on the concatenation is no better than plain GCN, and bag-of-words + DGI is below DGI
+  alone. Letting a GNN combine structure and text works better than gluing the two together.
 - **A modern self-supervised method closes most of the gap.** Deep Graph Infomax (paper settings, no labels until
   the logistic-regression probe) is the best embedding method on both splits. With few labels it is on par with the
   supervised GNNs, within one standard deviation of the best (APPNP). With many labels it stays below them.

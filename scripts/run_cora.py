@@ -18,7 +18,7 @@ import torch
 
 from thesis_embeddings import training
 from thesis_embeddings.config import load_config
-from thesis_embeddings.pipeline import METHODS, TUNED, run_cora
+from thesis_embeddings.pipeline import CONCAT, METHODS, TUNED, run_cora
 from thesis_embeddings.tuning import load_tuned
 from thesis_embeddings.results import append_rows, git_commit, new_run_id
 from thesis_embeddings.paths import results_dir
@@ -32,7 +32,7 @@ def main() -> None:
     ap.add_argument("--quick", action="store_true", help="quick_seeds and quick_node2vec_epochs; *_quick.csv")
     ap.add_argument("--seeds", type=int, nargs="+", help="default: seeds (or quick_seeds) from the config")
     ap.add_argument("--schemes", nargs="+", choices=SCHEMES, help="default: split_schemes from the config")
-    ap.add_argument("--methods", nargs="+", choices=METHODS + TUNED, default=METHODS,
+    ap.add_argument("--methods", nargs="+", choices=METHODS + CONCAT + TUNED, default=METHODS + CONCAT,
                     help="default: all untuned methods; *_tuned use configs/tuned/ (scripts/tune.py)")
     ap.add_argument("--threads", type=int, default=1, help="torch CPU threads; 1 = bit-reproducible GNN training")
     ap.add_argument("--summary-only", action="store_true", help="skip running; recompute the summary files")
