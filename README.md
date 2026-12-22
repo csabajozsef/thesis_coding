@@ -20,7 +20,7 @@ The thesis as submitted is tagged [`v1.0-thesis`](https://github.com/csabajozsef
 ![Test accuracy per method and seed on both Cora splits](results/figures/cora_accuracy.png)
 
 <!-- cora-table:start -->
-Test accuracy on Cora, mean ± std over 10 seeds; best per split in bold. Generated from `results/cora_summary.csv` (commit 0e714dc, 8f653d3, b029dbd) by `scripts/update_readme.py`.
+Test accuracy on Cora, mean ± std over 10 seeds; best per split in bold. Generated from `results/cora_summary.csv` (commit 0e714dc, 704a2f3, 8f653d3, b029dbd) by `scripts/update_readme.py`.
 
 | Method | Public split (140 labels) | Random 60/20/20 |
 |---|---|---|
@@ -32,6 +32,7 @@ Test accuracy on Cora, mean ± std over 10 seeds; best per split in bold. Genera
 | GraphSAGE embeddings (unsupervised, thesis 1-hop loss) | 0.775 ± 0.011 | 0.832 ± 0.022 |
 | GraphSAGE embeddings (paper loss, full-batch) | 0.775 ± 0.012 | 0.822 ± 0.015 |
 | GraphSAGE embeddings (paper loss, sampled 25/10) | 0.764 ± 0.014 | 0.823 ± 0.018 |
+| Deep Graph Infomax embeddings (self-supervised) | 0.822 ± 0.006 | 0.866 ± 0.010 |
 | SGC | 0.817 ± 0.007 | 0.872 ± 0.014 |
 | GCN | 0.803 ± 0.011 | 0.880 ± 0.013 |
 | GAT | 0.813 ± 0.010 | 0.886 ± 0.016 |
@@ -82,6 +83,9 @@ Test accuracy, mean ± std over 10 seeds. Tuned = best of the same Optuna budget
 - **The thesis's simplified GraphSAGE loss was fine.** The thesis code trained unsupervised GraphSAGE on 1-hop
   edges; the paper's loss (random-walk co-occurrence positives, degree-weighted negatives), trained full-batch or
   with neighbour sampling (fan-outs 25/10), gives the same accuracy within one standard deviation.
+- **A modern self-supervised method closes most of the gap.** Deep Graph Infomax (paper settings, no labels until
+  the logistic-regression probe) is the best embedding method on both splits. With few labels it is on par with the
+  supervised GNNs, within one standard deviation of the best (APPNP). With many labels it stays below them.
 - **The graph is what helps.** Even tuned, an MLP on the same bag-of-words features stays below every method that
   uses the edges. Correct & Smooth (logistic regression plus two rounds of label
   propagation, no GNN at all) ties the GNNs on the random split.
@@ -176,7 +180,7 @@ Needs only [uv](https://docs.astral.sh/uv/); everything runs on CPU. `--quick` w
 ```
 src/thesis_embeddings/   the package
   splits.py              make_splits(data, seed, scheme): the one source of train/val/test masks
-  models.py              node2vec, GraphSAGE (unsupervised and supervised), selection on validation
+  models.py              node2vec, GraphSAGE (unsupervised and supervised), DGI, selection on validation
   label_methods.py       label propagation, Correct & Smooth
   features.py            leak-free neighbour-label feature (training labels only)
   evaluate.py            the one classifier/evaluation loop
