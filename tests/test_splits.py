@@ -59,3 +59,17 @@ def test_select_on_val_uses_validation_and_prefers_earliest_tie():
     test_only = bad.copy(); test_only[16:] = good[16:]      # looks great on test, noise on train/val
     epoch, X, curve = select_on_val({1: test_only, 2: good, 3: good.copy()}, y, masks)
     assert epoch == 2 and curve[2] == 1.0
+
+
+def test_public_split_with_several_fixed_splits():
+    """2-D masks (HeterophilousGraphDataset): seed s uses column s % k."""
+    import torch
+    from torch_geometric.data import Data
+    from thesis_embeddings.splits import make_splits
+    n, k = 20, 3
+    cols = [torch.randperm(n, generator=torch.Generator().manual_seed(i)) for i in range(k)]
+    mk = lambda lo, hi: torch.stack([torch.isin(torch.arange(n), c[lo:hi]) for c in cols], dim=1)
+    data = Data(y=torch.arange(n) % 2, num_nodes=n, train_mask=mk(0, 10), val_mask=mk(10, 15), test_mask=mk(15, 20))
+    for seed in (0, 1, 4):
+        m = make_splits(data, seed, "public")
+        assert torch.equal(m["train"], data.train_mask[:, seed % k]) and torch.equal(m["test"], data.test_mask[:, seed % k])

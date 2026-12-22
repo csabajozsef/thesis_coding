@@ -143,6 +143,21 @@ the second to nodes in the same *community*. This experiment tests both on synth
   settings see roughly the same neighbourhood. A much smaller window might separate them; that was not tested,
   and neither were tuning or struc2vec (no maintained package runs on NumPy 2).
 
+## Beyond Cora: heterophilous graphs
+
+Does "GraphSAGE beats node2vec" hold on graphs where neighbours usually have *different* labels? Two PyG
+`HeterophilousGraphDataset` graphs: amazon-ratings (moderately heterophilous) and roman-empire (strongly), with
+Cora as the reference. Each dataset's own fixed splits, 10 seeds, the Cora default settings, no tuning. Numbers in
+[`results/heterophily_summary.md`](results/heterophily_summary.md).
+- **Supervised GraphSAGE beats node2vec on all three graphs**, and is the best method on both heterophilous ones.
+- **Unsupervised GraphSAGE beats node2vec on Cora and roman-empire, but not on amazon-ratings**, where node2vec is
+  slightly ahead and every method stays close to the majority-class baseline.
+- **On roman-empire, structure-only node2vec is no better than the majority class**, and GCN falls below the
+  features-only MLP. GraphSAGE keeps a node's own features separate from its neighbours' average; GCN mixes them,
+  which hurts when most neighbours belong to another class.
+- These are untuned Cora settings. Published results with tuned, deeper models are higher, so read this as
+  "do the Cora conclusions transfer as they are", not as best achievable accuracy.
+
 ## Quick start
 
 ```bash
@@ -203,6 +218,10 @@ plus label propagation and Correct & Smooth. `uv run python scripts/run_label_le
 `uv run python scripts/run_pecanpy.py` → `results/pecanpy_timing.csv`, PecanPy rows in `results/cora_runs.csv` and
 [`results/pecanpy_summary.md`](results/pecanpy_summary.md). It replaces the unfinished
 `legacy/experiment_two/time_pecanpy.ipynb`.
+
+**Heterophily check.** `uv run python scripts/run_heterophily.py` (~90 min; downloads roman-empire and
+amazon-ratings into `data/heterophilous/`) → `results/heterophily_runs.csv` and
+[`results/heterophily_summary.md`](results/heterophily_summary.md).
 
 **BFS vs DFS.** `uv run python scripts/run_bfs_dfs.py` (~30 min) → `results/bfs_dfs_runs.csv` and
 [`results/bfs_dfs_summary.md`](results/bfs_dfs_summary.md). Graph generators are in

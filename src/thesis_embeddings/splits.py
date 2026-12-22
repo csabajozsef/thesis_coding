@@ -12,15 +12,20 @@ SCHEMES = ("public", "random_60_20_20")
 def make_splits(data, seed: int, scheme: str) -> dict[str, Tensor]:
     """Return boolean ``train`` / ``val`` / ``test`` masks over all nodes.
 
-    - ``public``: the Planetoid split shipped with the dataset (Cora: 140 / 500 / 1000 nodes; the remaining 1,068
-      nodes are in no split). Identical for every seed; only model randomness varies.
+    - ``public``: the split shipped with the dataset. Planetoid (Cora: 140 / 500 / 1000 nodes; the remaining 1,068
+      nodes are in no split) has one, identical for every seed; only model randomness varies. Datasets that ship
+      several fixed splits as 2-D masks [num_nodes, k] (``HeterophilousGraphDataset``: 10 splits of 50/25/25) use
+      split ``seed % k``.
     - ``random_60_20_20``: stratified by class, drawn with ``seed``; covers every node.
     """
     n = data.num_nodes
     if scheme == "public":
         if not all(hasattr(data, f"{k}_mask") for k in ("train", "val", "test")):
             raise ValueError("public split needs Planetoid masks on `data`")
-        masks = {k: getattr(data, f"{k}_mask").clone().bool() for k in ("train", "val", "test")}
+        masks = {}
+        for k in ("train", "val", "test"):
+            m = getattr(data, f"{k}_mask")
+            masks[k] = (m[:, seed % m.size(1)] if m.dim() == 2 else m).clone().bool()
     elif scheme == "random_60_20_20":
         y = data.y.cpu().numpy()
         idx = np.arange(n)

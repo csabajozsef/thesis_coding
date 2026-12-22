@@ -59,3 +59,12 @@ bfs_dfs:
   window: 10
   w2v_epochs: 5
   split_scheme: random_60_20_20
+
+# Roadmap 3.7: does "GraphSAGE > node2vec" hold on heterophilous graphs? (scripts/run_heterophily.py)
+# Datasets' own public splits (HeterophilousGraphDataset: split seed % 10). node2vec = own walker + gensim,
+# 1 Word2Vec epoch (matches PyG's 40-epoch node2vec on Cora, see 3.5), p = q = 1.
+heterophily:
+  datasets: [Cora, Roman-empire, Amazon-ratings]
+  split_scheme: public
+  node2vec: {dim: 128, walks_per_node: 10, walk_length: 80, window: 10, epochs: 1}
+  supervised: [mlp, gcn, graphsage_sup]
