@@ -45,3 +45,17 @@ def test_node2vec_gensim_deterministic():
     a = node2vec_gensim(d.edge_index, d.num_nodes, 1.0, 4.0, seed=1, dim=8, walks_per_node=2, walk_length=10)
     assert np.array_equal(a, node2vec_gensim(d.edge_index, d.num_nodes, 1.0, 4.0, seed=1, dim=8, walks_per_node=2,
                                              walk_length=10))
+
+
+def test_property_graph_hits_targets():
+    """3.9: each knob moves its own measured property (others roughly fixed)."""
+    from thesis_embeddings.synthetic import graph_properties, property_graph
+    base = graph_properties(property_graph(0))
+    assert abs(base["edge_homophily"] - 0.7) < 0.03 and base["avg_degree"] == 8.0
+    assert graph_properties(property_graph(0, homophily=0.2))["edge_homophily"] < 0.25
+    assert graph_properties(property_graph(0, avg_degree=16))["avg_degree"] == 16.0
+    assert graph_properties(property_graph(0, degree_sigma=1.5))["degree_cv"] > 3 * base["degree_cv"]
+    tri = graph_properties(property_graph(0, triangle_frac=0.6))
+    assert tri["clustering"] > 5 * base["clustering"] and tri["edge_homophily"] > 0.6
+    assert graph_properties(property_graph(0, feature_signal=0.0))["feature_separation"] < 0.01
+    assert torch.equal(property_graph(3).edge_index, property_graph(3).edge_index)

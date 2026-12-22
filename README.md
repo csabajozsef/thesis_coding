@@ -147,6 +147,35 @@ the second to nodes in the same *community*. This experiment tests both on synth
   settings see roughly the same neighbourhood. A much smaller window might separate them; that was not tested,
   and neither were tuning or struc2vec (no maintained package runs on NumPy 2).
 
+## Which graph properties help which method?
+
+The thesis's second open question. Synthetic graphs (degree-corrected stochastic block model with Gaussian class
+features, 1,000 nodes, 4 classes) change **one property at a time** around a base graph; every graph's properties
+are measured, and the plots use the measured values. 5 seeds per graph, random 60/20/20 split. Numbers in
+[`results/property_map_summary.md`](results/property_map_summary.md), plots in
+[`notebooks/04_property_map.ipynb`](notebooks/04_property_map.ipynb).
+
+![Accuracy against each graph property](results/figures/property_map_lines.png)
+
+- **Homophily is the biggest lever.** Edge-only methods (label propagation, node2vec) go from worse than chance on
+  strongly heterophilous graphs to near perfect on homophilous ones. GCN also falls below the features-only MLP when
+  most neighbours have other labels; supervised GraphSAGE stays at about the MLP's level there, matching the
+  roman-empire result below.
+- **Informative features are what GNNs add.** With uninformative features, GCN and GraphSAGE fall well below label
+  propagation and node2vec, which ignore features. Once features carry moderate signal, the GNNs win.
+- **Density helps every graph method.** node2vec suffers most on very sparse graphs; at high average degree,
+  structure alone is enough.
+- **Heterogeneous degrees hurt edge-only methods most.** Label propagation and node2vec lose more than GCN as the
+  degree spread grows, more than the slight drop in homophily that comes with it explains.
+- **Clustering: inconclusive.** Raising clustering lowered every graph method a little, but the rewiring also
+  lowered homophily slightly, and that alone could explain the drop.
+- **A role method doesn't help with community labels.** Structural features stay near chance throughout, which
+  confirms the BFS vs DFS result: role and community information are different things.
+- So "GraphSAGE won on Cora" becomes: **GNNs win when features are informative and homophily is moderate to high;
+  structure-only methods hold up when features are weak; under strong heterophily, only methods that keep a node's
+  own features separate from its neighbours' (MLP, GraphSAGE) survive.** One base graph, untuned defaults, many
+  training labels: a map of tendencies, not a law.
+
 ## Beyond Cora: heterophilous graphs
 
 Does "GraphSAGE beats node2vec" hold on graphs where neighbours usually have *different* labels? Two PyG
@@ -226,6 +255,10 @@ plus label propagation and Correct & Smooth. `uv run python scripts/run_label_le
 **Heterophily check.** `uv run python scripts/run_heterophily.py` (~90 min; downloads roman-empire and
 amazon-ratings into `data/heterophilous/`) → `results/heterophily_runs.csv` and
 [`results/heterophily_summary.md`](results/heterophily_summary.md).
+
+**Property map.** `uv run python scripts/run_property_map.py` (~35 min) → `results/property_map.csv` (one row
+per graph × method × seed, with the graph's measured properties) and
+[`results/property_map_summary.md`](results/property_map_summary.md).
 
 **BFS vs DFS.** `uv run python scripts/run_bfs_dfs.py` (~30 min) → `results/bfs_dfs_runs.csv` and
 [`results/bfs_dfs_summary.md`](results/bfs_dfs_summary.md). Graph generators are in
