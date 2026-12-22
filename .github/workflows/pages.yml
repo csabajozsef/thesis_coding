@@ -1,13 +1,13 @@
 # Deploys site/ (static HTML + JSON, no build step) to GitHub Pages.
-# Manual trigger only until Pages is enabled for this repository (Settings -> Pages -> Source: GitHub Actions);
-# after that, add the push trigger below so every merge to main that touches site/ redeploys.
+# Pages source: GitHub Actions (enabled 2026-12-22). Every merge to main that touches site/ redeploys;
+# it can also be run by hand from the Actions tab.
 name: pages
 
 on:
   workflow_dispatch:
-  # push:
-  #   branches: [main]
-  #   paths: ["site/**", ".github/workflows/pages.yml"]
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/pages.yml"]
 
 permissions:
   contents: read

@@ -7,6 +7,10 @@ Mathematics BSc thesis into a reproducible research repo.**
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
 [![Code licence: MIT](https://img.shields.io/badge/code%20licence-MIT-green)](LICENSE)
 [![Thesis licence: CC BY 4.0](https://img.shields.io/badge/thesis%20licence-CC%20BY%204.0-lightgrey)](#citation-and-licence)
+[![Site](https://img.shields.io/badge/site-interactive%20results-1f6fd1)](https://csabajozsef.github.io/thesis_coding/)
+
+**Interactive site:** <https://csabajozsef.github.io/thesis_coding/>: a p/q random-walk demo, a Cora embedding
+explorer, and charts for every experiment below.
 
 The thesis ([PDF, Hungarian](/Full%20thesis%20-%20Gráfbeágyazások%20és%20alkalmazásaik.pdf);
 [one-page English summary](/Thesis%20summary%20(English).pdf)) compared a *shallow* embedding (node2vec: random
