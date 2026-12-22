@@ -2,7 +2,7 @@
 .venv-thesis_coding-py3.10/
 .venv-pecanpy-py3.10/
 .ipynb_checkpoints/
-data/
+/data/
 dataset/
 archive/
 graphs/
