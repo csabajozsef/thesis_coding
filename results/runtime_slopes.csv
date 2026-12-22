@@ -1,0 +1,21 @@
+experiment,phase,held_fixed,x,x_range,slope,points
+fixed_degree,n2v_epoch,average degree 5,|V|,1000–30000,1.03,4
+fixed_degree,n2v_epoch,average degree 20,|V|,1000–30000,1.03,4
+fixed_degree,n2v_skipgram,average degree 5,|V|,1000–30000,1.03,4
+fixed_degree,n2v_skipgram,average degree 20,|V|,1000–30000,1.03,4
+fixed_degree,n2v_walks,average degree 5,|V|,1000–30000,1.11,4
+fixed_degree,n2v_walks,average degree 20,|V|,1000–30000,1.12,4
+fixed_degree,sage_full_epoch,average degree 5,|V|,1000–100000,1.07,5
+fixed_degree,sage_full_epoch,average degree 20,|V|,1000–100000,1.07,5
+fixed_degree,sage_sampled_epoch,average degree 5,|V|,1000–100000,1.37,5
+fixed_degree,sage_sampled_epoch,average degree 20,|V|,1000–100000,1.52,5
+fixed_n,n2v_epoch,n = 3000,|E|,2946–299829,0.01,7
+fixed_n,n2v_skipgram,n = 3000,|E|,2946–299829,0.01,7
+fixed_n,n2v_walks,n = 3000,|E|,2946–299829,0.09,7
+fixed_n,sage_full_epoch,n = 3000,|E|,2946–299829,0.94,7
+fixed_n,sage_sampled_epoch,n = 3000,|E|,2946–299829,0.45,7
+thesis_fixed_p,n2v_epoch,p = 0.1,|V|,100–3000,1.05,4
+thesis_fixed_p,n2v_skipgram,p = 0.1,|V|,100–3000,1.05,4
+thesis_fixed_p,n2v_walks,p = 0.1,|V|,100–3000,1.12,4
+thesis_fixed_p,sage_full_epoch,p = 0.1,|V|,100–3000,1.86,4
+thesis_fixed_p,sage_sampled_epoch,p = 0.1,|V|,100–3000,1.44,4

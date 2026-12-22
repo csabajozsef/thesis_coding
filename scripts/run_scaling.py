@@ -50,10 +50,13 @@ def summarize(raw: pd.DataFrame, min_n: int) -> tuple[pd.DataFrame, pd.DataFrame
             fit = dd[dd.n >= min_n] if exp == "fixed_degree" else dd
             if len(fit) < 3:
                 continue
-            rows.append({"experiment": exp, "phase": phase,
-                         "held_fixed": {"fixed_degree": f"average degree {key[0] if isinstance(key, tuple) else key:g}",
-                                        "fixed_n": f"n = {int(dd.n.iloc[0])}",
-                                        "thesis_fixed_p": f"p = {dd.p.iloc[0]:g}"}[exp],
+            if exp == "fixed_degree":
+                held = f"average degree {dd.avg_degree.iloc[0]:g}"
+            elif exp == "fixed_n":
+                held = f"n = {int(dd.n.iloc[0])}"
+            else:
+                held = f"p = {dd.p.iloc[0]:g}"
+            rows.append({"experiment": exp, "phase": phase, "held_fixed": held,
                          "x": "|E|" if x_name == "num_edges" else "|V|",
                          "x_range": f"{int(fit[x_name].min())}–{int(fit[x_name].max())}",
                          "slope": round(loglog_slope(fit[x_name], fit.median_s), 2), "points": len(fit)})
