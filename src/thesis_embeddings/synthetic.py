@@ -106,3 +106,88 @@ def graph_suite(seed: int) -> dict[str, tuple[str, Data]]:
                                                              name="shapes_mixed_perturbed"))
     out["barbells"] = ("role", barbells(12, 8, 6, seed))
     return out
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# 3.9: one generator whose properties can be varied one at a time, with features.
+
+PROPERTY_BASE = dict(n=1000, classes=4, avg_degree=8.0, homophily=0.7, degree_sigma=0.0, triangle_frac=0.0,
+                     feature_signal=0.5, feature_dim=32)
+
+
+def property_graph(seed: int, n: int = 1000, classes: int = 4, avg_degree: float = 8.0, homophily: float = 0.7,
+                   degree_sigma: float = 0.0, triangle_frac: float = 0.0, feature_signal: float = 0.5,
+                   feature_dim: int = 32) -> Data:
+    """Degree-corrected stochastic block model with node features.
+
+    - ``homophily``: each edge joins two nodes of the same class with this probability.
+    - ``avg_degree``: n * avg_degree / 2 edges.
+    - ``degree_sigma``: node weights theta ~ LogNormal(0, sigma); endpoints are drawn proportional to theta
+      (sigma = 0: roughly Poisson degrees; larger: heavier-tailed).
+    - ``triangle_frac``: afterwards, this share of edges is rewired to close a triangle (u -> a neighbour of a
+      neighbour, of u's class with probability ``homophily``), which raises clustering at a fixed edge count and
+      roughly the same homophily.
+    - ``feature_signal``: x = feature_signal * mu[y] + N(0, I), with class means mu ~ N(0, I / feature_dim) * sqrt(d)
+      scaled to unit norm; 0 = features carry no label information.
+    Classes are equal-sized. Target values are not guaranteed: measure the result with ``graph_properties``."""
+    rng = np.random.default_rng(seed)
+    y = np.arange(n) % classes
+    rng.shuffle(y)
+    theta = rng.lognormal(0.0, degree_sigma, n) if degree_sigma > 0 else np.ones(n)
+    by_class = [np.flatnonzero(y == c) for c in range(classes)]
+    p_in_class = [theta[ix] / theta[ix].sum() for ix in by_class]
+    m_target = int(round(n * avg_degree / 2))
+    edges: set[tuple[int, int]] = set()
+    p_all = theta / theta.sum()
+    while len(edges) < m_target:
+        k = m_target - len(edges)
+        u = rng.choice(n, size=k, p=p_all)
+        same = rng.random(k) < homophily
+        cv = np.where(same, y[u], (y[u] + rng.integers(1, classes, k)) % classes)
+        v = np.array([rng.choice(by_class[c], p=p_in_class[c]) for c in cv])
+        for a, b in zip(u.tolist(), v.tolist()):
+            if a != b:
+                edges.add((min(a, b), max(a, b)))
+    edges_l = list(edges)
+    if triangle_frac > 0:
+        adj = [set() for _ in range(n)]
+        for a, b in edges_l:
+            adj[a].add(b); adj[b].add(a)
+        for i in rng.permutation(len(edges_l))[: int(triangle_frac * len(edges_l))]:
+            a, b = edges_l[i]
+            if len(adj[a]) < 2 or len(adj[b]) < 2:          # keep everyone connected-ish
+                continue
+            u = a if rng.random() < 0.5 else b
+            nbrs = list(adj[u])
+            v = nbrs[rng.integers(len(nbrs))]
+            cand = [w for w in adj[v] if w != u and w not in adj[u]]
+            same_c = [w for w in cand if y[w] == y[u]]                 # keep edge homophily near its target:
+            other_c = [w for w in cand if y[w] != y[u]]                # same class with probability `homophily`
+            pool = same_c if (rng.random() < homophily and same_c) or not other_c else other_c
+            if not pool:
+                continue
+            w = pool[rng.integers(len(pool))]
+            adj[a].discard(b); adj[b].discard(a)
+            adj[u].add(w); adj[w].add(u)
+            edges_l[i] = (min(u, w), max(u, w))
+        edges_l = sorted({(a, b) for a in range(n) for b in adj[a] if a < b})
+    mu = rng.normal(size=(classes, feature_dim))
+    mu /= np.linalg.norm(mu, axis=1, keepdims=True)
+    x = feature_signal * mu[y] * np.sqrt(feature_dim) / 2 + rng.normal(size=(n, feature_dim))
+    ei = to_undirected(torch.tensor(edges_l, dtype=torch.long).t().contiguous(), num_nodes=n)
+    return Data(x=torch.tensor(x, dtype=torch.float), edge_index=ei, y=torch.tensor(y), num_nodes=n,
+                role_names=[f"class_{c}" for c in range(classes)])
+
+
+def graph_properties(data: Data) -> dict[str, float]:
+    """Measured properties: edge homophily, average degree, average clustering, degree coefficient of variation,
+    and feature separation (between-class over within-class variance of the features, trace ratio)."""
+    from torch_geometric.utils import degree, homophily, to_networkx
+    g = to_networkx(data, to_undirected=True)
+    deg = degree(data.edge_index[0], data.num_nodes).numpy()
+    x, y = data.x.numpy(), data.y.numpy()
+    means = np.stack([x[y == c].mean(0) for c in np.unique(y)])
+    within = np.mean([x[y == c].var(0).sum() for c in np.unique(y)])
+    return {"edge_homophily": float(homophily(data.edge_index, data.y, method="edge")),
+            "avg_degree": float(deg.mean()), "clustering": float(nx.average_clustering(g)),
+            "degree_cv": float(deg.std() / deg.mean()), "feature_separation": float(means.var(0).sum() / within)}
