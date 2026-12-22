@@ -126,7 +126,7 @@ def main():
             emit("majority", "majority", (y[va] == c).mean(), (y[te] == c).mean(), 0.0, {})
             append_rows(f"heterophily_runs{sfx}.csv", rows)
             acc = {row["method"]: row["value"] for row in rows if row["metric"] == "accuracy"}
-            print(f"  {name} seed {seed}: " + "  ".join(f"{m} {acc[m]:.3f} ({times[m]:.0f}s)" for m in acc), flush=True)
+            print(f"  {name} seed {seed}: " + "  ".join(f"{m} {acc[m]:.3f} ({times.get(m, 0):.0f}s)" for m in acc), flush=True)
     summarize(sfx)
 
 
