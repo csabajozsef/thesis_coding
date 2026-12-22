@@ -39,13 +39,16 @@ dev = [
 legacy = [
     "python-louvain",
 ]
+site = [
+    "umap-learn>=0.6.1",
+]
 
 [build-system]
 requires = ["uv_build>=0.11,<0.12"]
 build-backend = "uv_build"
 
 [tool.uv]
-default-groups = ["dev", "legacy"]
+default-groups = ["dev", "legacy", "site"]
 # Lock only for the platforms we use: Apple-silicon Macs (development) and Linux x86_64 (CI).
 environments = [
     "sys_platform == 'darwin' and platform_machine == 'arm64'",
