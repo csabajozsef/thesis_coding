@@ -8,7 +8,8 @@
   public split's training nodes) classifies the node correctly. One seed (the first in configs/default.yaml).
   Planetoid stores Cora's classes as integers only, so classes are "class 0" ... "class 6".
 - results_summary.json (Cora headline table), runtime.json, bfs_dfs.json, heterophily.json, property_map.json:
-  straight copies of the summary CSVs in results/, as records. Nothing is recomputed.
+  straight copies of the summary CSVs in results/, as records. Nothing is recomputed. karate.json: Zachary's karate
+  club (networkx) with a fixed spring layout, for the site's random-walk demo.
 - projector/vectors.tsv + projector/metadata.tsv: node2vec embeddings for projector.tensorflow.org.
 """
 import argparse
@@ -54,6 +55,12 @@ def export_tables(meta: dict) -> None:
         "heterophily.json": {"summary": records(pd.read_csv(R / "heterophily_summary.csv"))},
         "property_map.json": {"summary": records(pd.read_csv(R / "property_map_summary.csv"))},
     }
+    import networkx as nx                                   # the walk demo's graph: Zachary's karate club
+    g = nx.karate_club_graph()
+    pos = nx.spring_layout(g, seed=0)
+    tables["karate.json"] = {"nodes": [{"id": v, "x": round(float(pos[v][0]), 4), "y": round(float(pos[v][1]), 4),
+                                        "club": g.nodes[v]["club"]} for v in g.nodes],
+                             "edges": [[int(a), int(b)] for a, b in g.edges()]}
     for name, body in tables.items():
         (SITE / name).write_text(json.dumps({"meta": meta, **body}, ensure_ascii=False), encoding="utf-8")
         print(f"wrote site/data/{name}")

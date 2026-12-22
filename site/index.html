@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shallow vs deep node embeddings: node2vec vs GraphSAGE</title>
+  <meta name="description" content="node2vec vs GraphSAGE under a fair evaluation protocol, upgraded from a 2025 ELTE BSc thesis.">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.plot.ly/plotly-3.7.0.min.js" charset="utf-8" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Upgraded from a 2025 ELTE Mathematics BSc thesis</p>
+    <h1>Shallow vs deep node embeddings</h1>
+    <p class="lede">node2vec and GraphSAGE, re-run under a fair protocol: fixed splits, 10 seeds, choices made on
+      validation only, and every number generated from the repository's <code>results/</code> files.</p>
+    <nav>
+      <a href="#results">Results</a><a href="#walks">Random walks</a><a href="#explorer">Cora explorer</a>
+      <a href="#bfsdfs">BFS vs DFS</a><a href="#properties">Which method wins?</a><a href="#runtime">Runtime</a>
+      <a href="#reproduce">Reproduce</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="results">
+    <h2>Cora node classification</h2>
+    <p>Test accuracy, mean ± standard deviation over 10 seeds; the best per split in bold. Embedding and feature
+      methods are scored with logistic regression; the GNNs are trained end to end with early stopping on validation.</p>
+    <div id="results-table" class="table-wrap" aria-live="polite">Loading…</div>
+    <p class="note">The full write-up, with the reasons behind each choice, is in the
+      <a href="https://github.com/csabajozsef/thesis_coding#readme">README</a>.</p>
+  </section>
+
+  <section id="embeddings">
+    <h2>What is a node embedding?</h2>
+    <p>A node embedding is a short vector for every node of a graph, learned so that nodes that are related in the
+      graph get similar vectors. A standard classifier can then work on the vectors. <strong>node2vec</strong>
+      learns one free vector per node from random walks: nodes that often appear close together on walks get similar
+      vectors; it uses only the graph. <strong>GraphSAGE</strong> learns a function that builds a node's vector from
+      its own features and its neighbours' features, so it uses the text of each paper as well as the citations, and
+      it can embed nodes it has never seen.</p>
+    <p>Good introductions: Distill's <a href="https://distill.pub/2021/gnn-intro/">A Gentle Introduction to Graph
+      Neural Networks</a> and <a href="https://distill.pub/2021/understanding-gnns/">Understanding Convolutions on
+      Graphs</a>.</p>
+  </section>
+
+  <section id="walks">
+    <h2>Random walks with p and q</h2>
+    <p>node2vec's walks have two knobs. After stepping from node <em>t</em> to node <em>v</em>, the next step goes
+      back to <em>t</em> with weight 1/p, to a neighbour of <em>t</em> (same distance from <em>t</em>) with weight 1,
+      and further away with weight 1/q. A small q pushes walks outward (DFS-like); a large q keeps them near where
+      they came from (BFS-like). Try it on Zachary's karate club.</p>
+    <div class="demo">
+      <svg id="walk-svg" viewBox="0 0 520 420" role="img" aria-label="Karate club graph with a random walker"></svg>
+      <div class="controls">
+        <label>p (return) <output id="p-out">1</output>
+          <input id="p" type="range" min="0" max="4" step="1" value="2"></label>
+        <label>q (in–out) <output id="q-out">1</output>
+          <input id="q" type="range" min="0" max="4" step="1" value="2"></label>
+        <div class="buttons">
+          <button id="step">Step</button><button id="run10">10 steps</button><button id="reset">Reset</button>
+        </div>
+        <button id="run1000" class="primary">Run 1,000 walks</button>
+        <div id="walk-bars" class="chart small"></div>
+        <p class="note">Bars: share of steps (after the first step of each walk of length 20) that return, stay at the
+          same distance, or move outward. Computed in your browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="explorer">
+    <h2>Cora embedding explorer</h2>
+    <p>Each point is a paper, placed by a 2-D projection of its embedding. Colour by class or by whether logistic
+      regression (trained on the 140 public training labels) classifies it correctly. One seed.</p>
+    <div class="controls row">
+      <label>Embedding <select id="emb-method"></select></label>
+      <label>Projection <select id="emb-proj"><option value="umap">UMAP</option><option value="tsne">t-SNE</option></select></label>
+      <label>Colour <select id="emb-colour"><option value="class">class</option><option value="correct">correct / incorrect</option></select></label>
+    </div>
+    <p id="emb-caption" class="note"></p>
+    <div id="emb-plot" class="chart tall"></div>
+  </section>
+
+  <section id="bfsdfs">
+    <h2>BFS vs DFS: which graph property decides?</h2>
+    <p>Synthetic graphs whose labels follow either communities (stochastic block models, at four homophily levels)
+      or structural roles (shapes on a cycle, barbells). Balanced accuracy over 10 seeds; chance is 1 / number of
+      classes. node2vec works on community labels at every q and fails on role labels at every q; role-aware methods
+      (structural features, GraphWave) do the opposite.</p>
+    <div id="bfs-heat" class="chart tall"></div>
+  </section>
+
+  <section id="properties">
+    <h2>Which method wins on which graph?</h2>
+    <p>One property of a synthetic graph changes at a time while the others stay fixed. Pick a property to see
+      how each method's test accuracy responds (5 seeds; the x-axis is the measured property).</p>
+    <div class="controls row">
+      <label>Property <select id="prop-select"></select></label>
+    </div>
+    <div id="prop-plot" class="chart"></div>
+    <h3>Beyond Cora: heterophilous graphs</h3>
+    <p>Real graphs where neighbours often have different labels (edge homophily h), with Cora as the reference.
+      Test accuracy, 10 seeds, the Cora default settings.</p>
+    <div id="hetero-table" class="table-wrap"></div>
+  </section>
+
+  <section id="runtime">
+    <h2>Runtime scaling</h2>
+    <p>Erdős–Rényi graphs, one factor at a time, one CPU thread; median of 5 repeats, band = interquartile range.
+      At a fixed average degree both methods grow linearly with the number of nodes. The thesis's fixed p = 0.1 made
+      edges grow like n², which is what made full-batch GraphSAGE look super-linear.</p>
+    <div class="controls row">
+      <label>Experiment <select id="rt-select"></select></label>
+    </div>
+    <div id="rt-plot" class="chart"></div>
+  </section>
+
+  <section id="reproduce">
+    <h2>Reproduce it</h2>
+<pre><code>git clone https://github.com/csabajozsef/thesis_coding.git
+cd thesis_coding
+uv sync                                   # Python 3.12 + pinned PyTorch / PyG
+uv run pytest                             # ~10 s
+uv run python scripts/run_cora.py --quick # 3 seeds; drop --quick for the full 10-seed run</code></pre>
+    <p>Every experiment has one script in <code>scripts/</code> that writes CSVs to <code>results/</code>; this page
+      reads JSON exported from those CSVs by <code>scripts/export_site_data.py</code>.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Csaba József · <a href="https://github.com/csabajozsef/thesis_coding">github.com/csabajozsef/thesis_coding</a> ·
+    MIT licence · <span id="data-commit"></span></p>
+</footer>
+</body>
+</html>
