@@ -9,6 +9,8 @@ import json
 import time
 
 import numpy as np
+import torch
+from sklearn.preprocessing import StandardScaler
 
 from thesis_embeddings.evaluate import evaluate_embeddings
 from thesis_embeddings.features import train_neighbor_label_distribution
@@ -21,6 +23,7 @@ from thesis_embeddings.utils import set_seed
 METHODS = ["bow", "bow_trainnbr_labels", "node2vec", "graphsage_unsup", "graphsage_sup",
            "label_propagation", "correct_and_smooth", "mlp", "sgc", "gcn", "gat", "appnp",
            "graphsage_unsup_rw", "graphsage_unsup_rw_sampled", "dgi"]
+CONCAT = ["bow_node2vec", "bow_node2vec_mlp", "bow_node2vec_gcn", "bow_dgi"]    # 3.10: structure + text
 TUNED = [f"{m}_tuned" for m in SUPERVISED] + ["node2vec_tuned"]          # same models with configs/tuned/cora_<scheme>.yaml (3.2)
 
 
@@ -49,7 +52,8 @@ def run_cora(data, seed: int, schemes: list[str], methods: list[str] = METHODS, 
                      ("graphsage_unsup_rw_sampled",     # ~27 updates per epoch: fewer epochs, a snapshot every epoch
                       lambda: graphsage_unsup_rw_snapshots(data, seed, epochs=30, eval_every=1, sampled=True)),
                      ("dgi", lambda: dgi_snapshots(data, seed))):
-        if name in methods:
+        needed = name in methods or any(c in methods and c.split("_")[1] == name for c in CONCAT)
+        if needed:
             t0 = time.perf_counter()
             snaps[name] = fn()
             times[name] = time.perf_counter() - t0
@@ -81,8 +85,12 @@ def run_cora(data, seed: int, schemes: list[str], methods: list[str] = METHODS, 
                                                          "val_curve_lr": {str(k): round(v, 4) for k, v in curve.items()}},
                      embed_time=t_emb)
             set_seed(seed)
+        selected = {}
         for name in snaps:
             epoch, X, curve = select_on_val(snaps[name], y, masks)
+            selected[name] = (epoch, X)
+            if name not in methods:          # trained only as an input for a CONCAT method
+                continue
             classify(name, scheme, X, masks, {"selected_epoch": epoch, "max_epochs": max(snaps[name]),
                                               "val_curve_lr": {str(k): round(v, 4) for k, v in curve.items()}},
                      embed_time=times[name])
@@ -99,6 +107,22 @@ def run_cora(data, seed: int, schemes: list[str], methods: list[str] = METHODS, 
             r = train_supervised(name, data, masks, seed, hp)
             emit(f"{name}_tuned", scheme, "(end-to-end)", r["val_accuracy"], r["accuracy"], time.perf_counter() - t0,
                  {"selected_epoch": r["selected_epoch"], "epochs_run": r["epochs_run"], "hyperparameters": hp})
+        for name in (c for c in CONCAT if c in methods):
+            emb = name.split("_")[1]
+            epoch, E = selected[emb]
+            tr = masks["train"].numpy()
+            Z = np.hstack([StandardScaler().fit(B[tr]).transform(B) for B in (data.x.numpy(), E)]).astype(np.float32)
+            params = {"embedding": emb, "embedding_epoch": epoch, "blocks_standardised_on": "train"}
+            set_seed(seed)
+            if name.endswith(("_mlp", "_gcn")):
+                model = name.rsplit("_", 1)[1]
+                t0 = time.perf_counter()
+                r = train_supervised(model, data.clone().update({"x": torch.from_numpy(Z)}), masks, seed)
+                emit(name, scheme, "(end-to-end)", r["val_accuracy"], r["accuracy"], time.perf_counter() - t0,
+                     {**params, "selected_epoch": r["selected_epoch"], "model": SUPERVISED[model][0]})
+            else:
+                classify(name, scheme, Z, masks, params, embed_time=times[emb])
+            set_seed(seed)
         if "label_propagation" in methods:
             t0 = time.perf_counter()
             pred = label_propagation(data.edge_index, data.y, masks["train"]).numpy()
