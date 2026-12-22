@@ -26,3 +26,23 @@ tuning:
   seed: 0                     # masks and training seed used while tuning; evaluation then uses all seeds
   node2vec_epochs: 20         # max epochs per node2vec trial (epoch still chosen on validation, every 5)
   quick_node2vec_epochs: 2
+
+# Runtime scaling on Erdős–Rényi graphs (roadmap 3.4, scripts/run_scaling.py). One factor varied at a time.
+scaling:
+  seed: 0
+  warmup: 1
+  repeats: 5
+  quick_repeats: 3
+  quick_max_n: 10000
+  feature_dim: 128            # random GNN input features (cost only)
+  fixed_degree:               # p = c / n: average degree fixed while n grows
+    degrees: [5, 20]
+    n: [100, 300, 1000, 3000, 10000, 30000, 100000]
+    node2vec_max_n: 30000     # node2vec is ~3.8 ms per node per epoch; 1e5 would add ~1.5 h (decided 2026-12-22)
+  fixed_n:                    # n fixed, density varied
+    n: 3000
+    degrees: [2, 5, 10, 20, 50, 100, 200]
+  thesis_fixed_p:             # the thesis design: p = 0.1 for every n (density grows with n)
+    p: 0.1
+    n: [100, 300, 1000, 3000]
+  slope_min_n: 1000           # fit slopes on n >= this (small graphs are dominated by fixed overhead)

@@ -89,6 +89,22 @@ Test accuracy, mean ± std over 10 seeds. Tuned = best of the same Optuna budget
   many training labels (random split) it lifts bag-of-words to about the level of label propagation; with only 140
   labels it barely helps ([thesis-protocol version: `results/label_leak_fix.md`](results/label_leak_fix.md)).
 
+## Runtime scaling
+
+![Runtime per phase on Erdős–Rényi graphs, log-log](results/figures/runtime_scaling.png)
+
+Medians of 5 repeats after a warm-up, one CPU thread, each phase timed separately; slopes in
+[`results/runtime_slopes.md`](results/runtime_slopes.md), plots in
+[`notebooks/02_runtime_scaling.ipynb`](notebooks/02_runtime_scaling.ipynb).
+- **At fixed average degree, both methods are linear in the number of nodes.** A node2vec epoch is dominated by
+  skip-gram training (walk generation is under 1% of it); a full-batch GraphSAGE epoch is orders of magnitude
+  cheaper. With neighbour sampling, GraphSAGE's per-epoch cost grows faster than linearly over this range because
+  small graphs cap each batch's sampled neighbourhood; the slope falls towards 1 as graphs get larger.
+- **node2vec's cost doesn't depend on the number of edges** (fixed n, growing density: flat), because it does a
+  fixed amount of walking per node. Full-batch GraphSAGE's cost follows the number of edges.
+- **This explains the thesis's runtime figure.** With p = 0.1 fixed, edges grow like n², so full-batch GraphSAGE
+  looked roughly quadratic in n, while node2vec's "linear in n" was genuine (it ignores density).
+
 ## Quick start
 
 ```bash
@@ -139,8 +155,11 @@ stack and compared with the thesis's Table 2.1, column by column.
 plus label propagation and Correct & Smooth. `uv run python scripts/run_label_leak_fix.py` →
 [`results/label_leak_fix.md`](results/label_leak_fix.md).
 
-**Runtime scaling on Erdős–Rényi graphs.** Still the thesis version, in `legacy/experiment_two/`; it will be
-redone (see *Changes since the thesis*).
+**Runtime scaling on Erdős–Rényi graphs.** One factor at a time: fixed average degree (5, 20) with n from 10² to
+10⁵ (node2vec to 3·10⁴), fixed n with growing density, and the thesis's fixed p = 0.1.
+`uv run python scripts/run_scaling.py` → `results/runtime.csv` (every repeat), `results/runtime_summary.csv`
+(median, IQR) and [`results/runtime_slopes.md`](results/runtime_slopes.md). The thesis version is in
+`legacy/experiment_two/`.
 
 ## Reproducibility
 
@@ -169,8 +188,9 @@ An honest changelog. The thesis version stays available as `v1.0-thesis`.
   different random 80/20 split, with one seed. Now one split function feeds every method, there are two standard
   schemes, and results are 10 seeds with mean ± std.
 - **Stronger baselines.** Label propagation, Correct & Smooth and supervised GraphSAGE were added.
-- **Runtime study confound (still to fix).** The Erdős–Rényi graphs used a fixed edge probability p = 0.1, so graphs
-  got denser as they grew and node count was confounded with edge count. The redo will vary one factor at a time.
+- **Runtime study confound fixed.** The thesis's Erdős–Rényi graphs used a fixed edge probability p = 0.1, so graphs
+  got denser as they grew and node count was confounded with edge count. The redo varies one factor at a time,
+  times phases separately, and repeats every measurement (see *Runtime scaling*).
 - **Engineering.** Notebooks became a package plus scripts, the environment is pinned with uv, tests run in CI, and
   Windows-only paths are gone.
 
