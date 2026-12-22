@@ -102,7 +102,7 @@ def main():
                         for ph, vs in t.items() for i, v in enumerate(vs)]
                 pd.DataFrame(rows).to_csv(timing_csv, mode="a", header=False, index=False)
                 print(f"  {name} ours p={p} q={q}: walks {np.median(t['walks']):.2f}s  "
-                      f"skip-gram epoch {np.median(t['skipgram_epoch']):.2f}s", flush=True)
+                      f"epoch incl. walks {np.median(t['epoch_incl_walks']):.2f}s", flush=True)
         raw = pd.read_csv(timing_csv)
         raw = raw[(raw.repeat >= 0) & (raw.run_id == raw.groupby(["graph", "tool", "p", "q", "phase"]).run_id.transform("max"))]
         summ = raw.groupby(["graph", "n", "num_edges", "tool", "p", "q", "phase"]).seconds.agg(
