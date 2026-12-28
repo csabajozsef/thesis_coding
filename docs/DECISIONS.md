@@ -263,4 +263,6 @@ Format: **D** = decision (what, why, alternatives considered), **U** = update (w
   paths or personal details beyond what README/CLAUDE.md already show (supervisor's name). `docs/` removed from
   `.gitignore`; all four files committed; README links the report and logs. Earlier entries keep their wording
   ("private") as history.
-
+- **U (2026-12-28): "yes"** to closing the roadmap: 0.4 marked won't do, version bumped to 1.2.0, one PR merged,
+  release v1.2.0 published. **D:** minor version, because it adds experiments, the site and the report without
+  changing the protocol.
