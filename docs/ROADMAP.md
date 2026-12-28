@@ -48,7 +48,8 @@ site. Built from `docs/THESIS_MAP.md` (what exists) and a literature/tooling rev
   - **Done when:** the three files are on `main`.
   - **You'll learn:** the full branch → commit → push → PR → merge loop. This is the loop you'll repeat ~25 times.
 
-- [ ] **0.4 Turn the roadmap into GitHub issues** (optional, recommended) · S
+- [x] **0.4 Turn the roadmap into GitHub issues** (optional) · S — **won't do** (closed 2026-12-28): its purpose was
+  tracking Phase 1–2, which was finished without issues; this file and the PRs are the record.
   - Claude Code drafts one `gh issue create` command per Phase 1–2 item (title, body = Goal + Done when, label
     `phase-1` / `phase-2`). You review and run them. Link each PR to its issue with `Closes #N`.
   - **Done when:** issues exist and are on a GitHub Project board (To do / In progress / Done).
@@ -564,3 +565,9 @@ READMEs worth imitating: PyTorch Geometric, `LUOyk1999/tunedGNN`, `yandex-resear
 - **Status:** every roadmap item is done except optional 0.4 (roadmap → GitHub issues). Parking lot: time-series
   graphs, graph classification, LSTM aggregator, `torch.compile`, LLM node features.
 
+### 2026-12-28 — roadmap closed, release v1.2.0
+- **Changed:** 0.4 closed as won't do; version 1.2.0 in `CITATION.cff`, `pyproject.toml` and `uv.lock` (branch
+  `chore/release-1.2.0`); release v1.2.0 covers everything merged since v1.1.0 (3.2–3.10, Phase 4, public docs).
+- **Learned:** the version lives in three files; `uv lock` updates the lock after `pyproject.toml` changes.
+- **Next:** nothing left on the roadmap. Parking-lot ideas are follow-up projects (first candidate: time-series
+  graphs).
